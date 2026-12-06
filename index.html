@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>IA de Desahogo con Neuro Cian</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#284D54"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="IA Desahogo"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head><body><title>IA de Desahogo con Neuro Cian</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 
@@ -149,8 +149,9 @@ h2{color:var(--h2)}
 @media (max-width:820px){#appx .main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 #appx .side{grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start}
 #appx .avatar{aspect-ratio:1/1}
-#appx .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
-#appx .stage{padding:6px 8px;font-size:.8rem}
+#appx .stages{grid-template-columns:1fr;gap:4px}
+#appx .stage{padding:5px 8px;font-size:.8rem;gap:6px;line-height:1.15}
+#appx .stage i{width:20px;height:20px;flex:none}
 #appx .msg{max-width:92%}}
 :root{--me:var(--cian-oscuro);--me-fg:var(--blanco);--bot:var(--menta);--bot-fg:var(--cian-oscuro)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--me:var(--cian-claro);--me-fg:var(--cian-oscuro);--bot:var(--cian-profundo);--bot-fg:var(--blanco)}}
@@ -190,9 +191,27 @@ section[id]{scroll-margin-top:84px}
 .post .btn{text-decoration:none;font-size:.88rem;padding:9px 14px;display:inline-block}
 .post .btn.ghost{color:var(--fg)}
 .post .note{color:inherit;opacity:.8}
+.social{text-align:center;padding:22px 0 10px}
+.social h2{margin:0 0 4px}
+.soc-sub{margin:0 0 12px;color:var(--muted)}
+.soc-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.soc-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:var(--cian-oscuro);color:#fff;font-weight:800;text-decoration:none;min-height:44px}
+.soc-btn:hover,.soc-btn:focus-visible{background:var(--cian-profundo)}
+.soc-btn span{font-weight:900}
 footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
 [dir=rtl] .about{direction:rtl}
-#appx .vrow{display:flex;margin:0 0 8px}
+#appx .vrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+#appx #x_pulse{font-size:.92rem;padding:9px 14px}
+#appx .pz-ov{position:absolute;inset:0;z-index:7;background:var(--bg);display:grid;align-content:start;justify-items:center;gap:10px;padding:16px;overflow:auto;color:var(--fg)}
+#appx .pz-top{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%}
+#appx .pz-top h3{margin:0}
+#appx .pz-ov canvas{width:min(210px,56vw);height:auto;aspect-ratio:1}
+#appx .pz-st{font-weight:800;min-height:1.4em;text-align:center}
+#appx .pz-bar{width:min(320px,80%);height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+#appx .pz-bar i{display:block;height:100%;width:0;background:var(--cian-vivo)}
+#appx .pz-res{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+#appx .pz-res figure{margin:0;display:grid;gap:3px;text-align:center;justify-items:center}
+#appx .pz-res canvas{width:min(130px,34vw)}
 #appx #x_vchat{font-size:.92rem;padding:9px 14px}
 #appx #x_vchat.on{background:var(--btn);color:var(--btn-fg);border-color:var(--btn)}
 @media (max-width:640px){header{position:static}}
@@ -204,6 +223,7 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
   <header>
     <div class="brand">IA DESAHOGO <span>· con Neuro Cian</span></div>
     <nav aria-label="Menu"><a href="#video" id="nav-vid">Video</a><a href="#hablar" id="nav-app">Hablar</a><a href="#suscribete" id="nav-news">Boletín</a><a href="#blog" id="nav-blog">Blog</a></nav>
+    <button class="chip" id="instbtn" type="button" hidden></button>
     <div id="langs" role="group" aria-label="Idioma / Language">
       <button class="chip" data-l="es" aria-pressed="true">Español</button><button class="chip" data-l="en" aria-pressed="false">English</button><button class="chip" data-l="zh" aria-pressed="false">中文</button><button class="chip" data-l="ar" aria-pressed="false">العربية</button><button class="chip" data-l="hi" aria-pressed="false">हिन्दी</button><button class="chip" data-l="ru" aria-pressed="false">Русский</button>
     </div>
@@ -271,7 +291,7 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
       <div class="log" id="x_log" aria-live="polite"></div>
       <div>
         <div id="x_dock"></div>
-        <div class="vrow"><button class="btn ghost" id="x_vchat" hidden aria-pressed="false"></button></div>
+        <div class="vrow"><button class="btn ghost" id="x_vchat" hidden aria-pressed="false"></button><button class="btn ghost" id="x_pulse" hidden></button></div>
         <div class="composer">
           <textarea id="x_inp" rows="1" maxlength="1500" placeholder="Escribe aquí…" aria-label="Tu mensaje"></textarea>
           <button class="btn ghost" id="x_mic" hidden aria-label="Dictar">🎤</button>
@@ -318,6 +338,14 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
     <div class="posts" id="posts"></div>
   </section>
 
+  <section class="social" id="social" aria-labelledby="soc-h">
+    <h2 id="soc-h">Sígueme</h2>
+    <div class="soc-row">
+      <a class="soc-btn" href="https://www.youtube.com/channel/UC3iKHUfbxGXL9v8VQpL1XkQ" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▶</span> YouTube</a>
+      <a class="soc-btn" href="https://www.tiktok.com/@conocimientoprimordial" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">♪</span> TikTok</a>
+      <a class="soc-btn" href="https://www.facebook.com/share/1APptDbS96/" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">f</span> Facebook</a>
+    </div>
+  </section>
   <footer id="t-foot"></footer>
 </div>
 
@@ -343,7 +371,7 @@ TX.es={dir:"ltr",
  lines:{CO:[["Línea 106 (salud mental, 24 h)","106"],["Emergencias","123"],["Teleorientación MinSalud, opción 4","192"]],US:[["Crisis Text Line (escribe HOME)","741741"],["SAMHSA Helpline (24/7)","1-800-662-4357"],["988 Suicide & Crisis Lifeline","988"],["Emergencias","911"]]},
  nav:["Video","Hablar con Neuro Cian","Boletín","Blog"],
  vid:{h:"Conoce Neuro Cian en 3 minutos",s:"Qué es, por qué importa, cómo se construyó esta página y cómo funciona la app."},
- app:{h:"Habla con Neuro Cian",s:"Una hora al día, gratis y privada. Escribe o dicta; tú decides cómo cerrar.",note:"Esta conversación funciona dentro de esta página."},
+ app:{h:"Habla con Neuro Cian",s:"Si sientes la necesidad de hablar con alguien, sin ser juzgado, expulsar esa explosión de emociones, exponer esos bucles de pensamientos que no te dejan de día y de noche, de parar esas imágenes negativas en tu cabeza, de viajar al pasado una y otra vez, RECUERDA TU NO ERES TUS PENSAMIENTOS , NO ERES TUS EMOCIONES, AL IGUAL QUE EL SCROLL EN TU CELULAR TU DECIDES DONDE PONER TU ATENCION. Recuerda con Neuro Cian también puedes practicar conversaciones difíciles.",note:"Esta conversación funciona dentro de esta página."},
  form:{h:"Recibe artículos y guías de apoyo",s:"Opcional. Te enviaremos artículos científicos sobre salud mental y un PDF corto, personalizado, con consejos tomados solo de guías de la OMS.",name:"Tu nombre",email:"Tu correo",topicsL:"¿Qué te gustaría trabajar? (opcional)",
   topics:["Estrés y ansiedad","Pensamientos que me enganchan","Soledad","Tristeza o poca energía","Actuar según mis valores"],
   consent:"Autorizo el tratamiento de mi nombre y correo para enviarme artículos y guías de apoyo. Puedo pedir que los borren cuando quiera.",
@@ -375,7 +403,7 @@ TX.en={dir:"ltr",
  lines:{CO:[["Line 106 (mental health, 24 h)","106"],["Emergencies","123"],["MinSalud tele-guidance, option 4","192"]],US:[["Crisis Text Line (text HOME)","741741"],["SAMHSA Helpline (24/7)","1-800-662-4357"],["988 Suicide & Crisis Lifeline","988"],["Emergencies","911"]]},
  nav:["Video","Talk to Neuro Cian","Newsletter","Blog"],
  vid:{h:"Meet Neuro Cian in 3 minutes",s:"What it is, why it matters, how this page was built and how the app works."},
- app:{h:"Talk to Neuro Cian",s:"One hour a day, free and private. Type or dictate; you decide how to close.",note:"This conversation runs inside this page."},
+ app:{h:"Talk to Neuro Cian",s:"If you feel the need to talk to someone, without being judged, to let out that explosion of emotions, to expose those loops of thoughts that won't leave you day or night, to stop those negative images in your head, to travel to the past again and again, REMEMBER: YOU ARE NOT YOUR THOUGHTS, YOU ARE NOT YOUR EMOTIONS. JUST LIKE SCROLLING ON YOUR PHONE, YOU DECIDE WHERE TO PUT YOUR ATTENTION. Remember, with Neuro Cian you can also practice difficult conversations.",note:"This conversation runs inside this page."},
  form:{h:"Get articles and support guides",s:"Optional. We'll send you science articles on mental health and a short personalized PDF with tips taken only from WHO guides.",name:"Your name",email:"Your email",topicsL:"What would you like to work on? (optional)",
   topics:["Stress and anxiety","Thoughts that hook me","Loneliness","Sadness or low energy","Acting on my values"],
   consent:"I authorize the use of my name and email to send me articles and support guides. I can ask for them to be deleted at any time.",
@@ -407,7 +435,7 @@ TX.zh={dir:"ltr",
  lines:{CO:[["106 热线（心理健康，24 小时）","106"],["紧急电话","123"],["卫生部电话指导，选项 4","192"]],US:[["Crisis Text Line（发送 HOME）","741741"],["SAMHSA 热线（24/7）","1-800-662-4357"],["988 自杀与危机热线","988"],["紧急电话","911"]]},
  nav:["视频","与 Neuro Cian 交谈","订阅","博客"],
  vid:{h:"3 分钟认识 Neuro Cian",s:"它是什么、为什么重要、这个网页如何开发，以及应用如何运作。"},
- app:{h:"与 Neuro Cian 交谈",s:"每天一小时，免费且私密。可输入或语音；如何结束由你决定。",note:"这段对话就在本页面内进行。"},
+ app:{h:"与 Neuro Cian 交谈",s:"如果你需要和某人倾诉，不被评判，释放那股情绪的爆发，说出那些白天黑夜都不放过你的念头循环，停下脑海里那些负面画面，不再一次次回到过去，请记住：你不是你的想法，你不是你的情绪。就像刷手机一样，你决定把注意力放在哪里。请记住，和 Neuro Cian 你还可以练习艰难的对话。",note:"这段对话就在本页面内进行。"},
  form:{h:"获取文章与支持指南",s:"可选。我们会发送心理健康科普文章，以及一份仅基于世卫组织指南、为你定制的简短 PDF。",name:"你的名字",email:"你的邮箱",topicsL:"你想关注什么？（可选）",
   topics:["压力与焦虑","被困扰的念头","孤独","悲伤或精力不足","按照价值观行动"],
   consent:"我同意使用我的姓名和邮箱向我发送文章和支持指南。我可以随时要求删除。",
@@ -439,7 +467,7 @@ TX.ar={dir:"rtl",
  lines:{CO:[["خط 106 (الصحة النفسية، 24 ساعة)","106"],["الطوارئ","123"],["الإرشاد الهاتفي لوزارة الصحة، الخيار 4","192"]],US:[["Crisis Text Line (أرسل HOME)","741741"],["خط SAMHSA (24/7)","1-800-662-4357"],["خط 988 للانتحار والأزمات","988"],["الطوارئ","911"]]},
  nav:["فيديو","تحدّث مع Neuro Cian","النشرة","المدوّنة"],
  vid:{h:"تعرّف على Neuro Cian في 3 دقائق",s:"ما هي، ولماذا هي مهمة، وكيف بُنيت هذه الصفحة، وكيف يعمل التطبيق."},
- app:{h:"تحدّث مع Neuro Cian",s:"ساعة كل يوم، مجانًا وبخصوصية. اكتب أو أملِ صوتيًا؛ وأنت تقرر كيف تختم.",note:"تعمل هذه المحادثة داخل هذه الصفحة."},
+ app:{h:"تحدّث مع Neuro Cian",s:"إذا شعرتَ بالحاجة إلى التحدث مع أحد دون أن يُحكم عليك، وإلى إخراج انفجار المشاعر هذا، وكشف حلقات الأفكار التي لا تتركك ليلًا ولا نهارًا، وإيقاف تلك الصور السلبية في رأسك، والكفّ عن السفر إلى الماضي مرارًا وتكرارًا، فتذكّر: أنت لستَ أفكارك، ولستَ مشاعرك. وكما في التمرير على هاتفك، أنت من يقرّر أين يضع انتباهه. وتذكّر أنه يمكنك مع Neuro Cian أيضًا التدرّب على المحادثات الصعبة.",note:"تعمل هذه المحادثة داخل هذه الصفحة."},
  form:{h:"احصل على مقالات وأدلة دعم",s:"اختياري. سنرسل لك مقالات علمية عن الصحة النفسية وملف PDF قصيرًا مخصصًا لك بنصائح مأخوذة من أدلة منظمة الصحة العالمية فقط.",name:"اسمك",email:"بريدك الإلكتروني",topicsL:"ما الذي تودّ العمل عليه؟ (اختياري)",
   topics:["التوتر والقلق","الأفكار التي تعلق بي","الوحدة","الحزن أو قلة الطاقة","التصرف وفق قيمي"],
   consent:"أوافق على استخدام اسمي وبريدي لإرسال مقالات وأدلة دعم إليّ. يمكنني طلب حذفها في أي وقت.",
@@ -471,7 +499,7 @@ TX.hi={dir:"ltr",
  lines:{CO:[["लाइन 106 (मानसिक स्वास्थ्य, 24 घंटे)","106"],["आपातकाल","123"],["स्वास्थ्य मंत्रालय टेली-मार्गदर्शन, विकल्प 4","192"]],US:[["Crisis Text Line (HOME भेजें)","741741"],["SAMHSA हेल्पलाइन (24/7)","1-800-662-4357"],["988 सुसाइड एंड क्राइसिस लाइफ़लाइन","988"],["आपातकाल","911"]]},
  nav:["वीडियो","Neuro Cian से बात करें","न्यूज़लेटर","ब्लॉग"],
  vid:{h:"3 मिनट में Neuro Cian से मिलिए",s:"यह क्या है, क्यों ज़रूरी है, यह पेज कैसे बना और ऐप कैसे काम करता है।"},
- app:{h:"Neuro Cian से बात करें",s:"रोज़ एक घंटा, मुफ़्त और निजी। लिखें या बोलकर लिखवाएँ; कैसे समाप्त करना है, आप तय करते हैं।",note:"यह बातचीत इसी पेज के अंदर चलती है।"},
+ app:{h:"Neuro Cian से बात करें",s:"अगर आपको किसी से बात करने की ज़रूरत महसूस हो, बिना जज किए जाने के, भावनाओं के उस विस्फोट को बाहर निकालने की, उन विचारों के चक्रों को सामने रखने की जो दिन-रात आपका पीछा नहीं छोड़ते, अपने सिर में चलती नकारात्मक छवियों को रोकने की, बार-बार अतीत में लौटने से रुकने की, तो याद रखें: आप अपने विचार नहीं हैं, आप अपनी भावनाएँ नहीं हैं। जैसे फ़ोन पर स्क्रॉल करते हुए, आप तय करते हैं कि अपना ध्यान कहाँ लगाना है। याद रखें, Neuro Cian के साथ आप कठिन बातचीतों का अभ्यास भी कर सकते हैं।",note:"यह बातचीत इसी पेज के अंदर चलती है।"},
  form:{h:"लेख और सहायता गाइड पाएँ",s:"वैकल्पिक। हम मानसिक स्वास्थ्य पर वैज्ञानिक लेख और केवल WHO गाइड से लिए सुझावों वाला एक छोटा, आपके लिए बनाया PDF भेजेंगे।",name:"आपका नाम",email:"आपका ईमेल",topicsL:"आप किस पर काम करना चाहेंगे? (वैकल्पिक)",
   topics:["तनाव और चिंता","विचार जो उलझा देते हैं","अकेलापन","उदासी या कम ऊर्जा","अपने मूल्यों के अनुसार कार्य"],
   consent:"मैं अपना नाम और ईमेल लेख और सहायता गाइड भेजने के लिए उपयोग करने की अनुमति देता/देती हूँ। मैं कभी भी इन्हें हटाने को कह सकता/सकती हूँ।",
@@ -503,7 +531,7 @@ TX.ru={dir:"ltr",
  lines:{CO:[["Линия 106 (психическое здоровье, 24 ч)","106"],["Экстренные службы","123"],["Телеконсультация Минздрава, вариант 4","192"]],US:[["Crisis Text Line (отправьте HOME)","741741"],["Линия SAMHSA (24/7)","1-800-662-4357"],["988 Suicide & Crisis Lifeline","988"],["Экстренные службы","911"]]},
  nav:["Видео","Поговорить с Neuro Cian","Рассылка","Блог"],
  vid:{h:"Знакомство с Neuro Cian за 3 минуты",s:"Что это, почему важно, как создана эта страница и как работает приложение."},
- app:{h:"Поговорите с Neuro Cian",s:"Один час в день, бесплатно и конфиденциально. Пишите или диктуйте; как завершить, решаете вы.",note:"Этот разговор идёт прямо на этой странице."},
+ app:{h:"Поговорите с Neuro Cian",s:"Если вам нужно с кем-то поговорить, не опасаясь осуждения, выплеснуть этот взрыв эмоций, выложить петли мыслей, которые не отпускают ни днём, ни ночью, остановить негативные образы в голове, перестать снова и снова возвращаться в прошлое, ПОМНИТЕ: ВЫ — НЕ ВАШИ МЫСЛИ, ВЫ — НЕ ВАШИ ЭМОЦИИ. КАК И ПРИ ПРОКРУТКЕ ЛЕНТЫ В ТЕЛЕФОНЕ, ВЫ САМИ РЕШАЕТЕ, КУДА НАПРАВИТЬ ВНИМАНИЕ. Помните, с Neuro Cian вы также можете репетировать трудные разговоры.",note:"Этот разговор идёт прямо на этой странице."},
  form:{h:"Получайте статьи и руководства по поддержке",s:"По желанию. Мы будем присылать научные статьи о психическом здоровье и короткий персональный PDF с советами только из руководств ВОЗ.",name:"Ваше имя",email:"Ваша почта",topicsL:"Над чем вы хотели бы поработать? (необязательно)",
   topics:["Стресс и тревога","Мысли, которые цепляют","Одиночество","Грусть или нехватка сил","Действовать согласно моим ценностям"],
   consent:"Я разрешаю использовать моё имя и почту, чтобы присылать мне статьи и руководства. Я могу в любой момент попросить их удалить.",
@@ -610,21 +638,21 @@ function buildGuidePDF(opts){ /* opts: name, topics (indices), lang ("es"|"en") 
 /* ---------------- Textos ---------------- */
 var L={
  es:{lang:"es-CO",sub:"con Neuro Cian",ph:"Escribe aquí…",send:"Enviar",foot:"Es un acompañante de IA. No reemplaza a un profesional. Tú decides siempre.",
-  stages:[["DILO","Dilo"],["MIRALO","Míralo"],["APRENDE","Aprende"],["PAZ","Paz"]],
+  stages:[["DILO","Desahógate"],["APRENDE","¿Qué aprendiste?"],["PAZ","Paz interior"]],
   hi:"Hola, soy Neuro Cian. Soy una IA, no una persona, y este es tu espacio para decir lo que necesitas decir sin que nadie te juzgue. Tienes una hora al día.\n\n¿Con quién te gustaría hablar hoy (tu mamá, tu papá, una pareja, un amigo, alguien que ya no está) y cómo es esa persona? Si prefieres, empieza directamente por lo que necesitas sacar.",
-  next:"Ya me desahogué → Míralo",nextA:"Ver qué me corresponde → Aprende",nextP:"Cerrar en paz → Paz",back:"← Etapa anterior",
-  fail:"No pude responder ahora. Puedes intentar de nuevo o pasar a la etapa de Paz.",
+  next:"Ya me desahogué → ¿Qué aprendiste?",nextA:"",nextP:"Cerrar en paz → Paz interior",back:"← Etapa anterior",
+  fail:"No pude responder ahora. Puedes intentar de nuevo o pasar a la etapa de Paz interior.",
   consentNeed:"Para responderte necesito tu permiso para usar la IA. Puedes tocar Enviar otra vez y aceptarlo.",
   warn:"Quedan pocos minutos de tu hora de hoy. Si quieres, podemos empezar a cerrar en paz para que nada quede a la mitad.",
-  over:"Tu hora de hoy terminó. Mañana tendrás otra hora. Puedes cerrar con una práctica de Paz ahora. Si estás en peligro, la ayuda siempre está disponible abajo.",
+  over:"Tu hora de hoy terminó. Mañana tendrás otra hora. Puedes cerrar con una práctica de Paz interior ahora. Si estás en peligro, la ayuda siempre está disponible abajo.",
   sosH:"Si necesitas ayuda ahora",sosNote:"Esta app no reemplaza a un psicólogo ni a un servicio de emergencia.",
-  pazH:"Cierra como tú prefieras. Todo es opción tuya.",
-  opts:[["breath","Respiración"],["auto","Entrenamiento autógeno"],["flower","Flor de Loto"],["vidya","Parábola de Vidya y Amrit"],["acantilado","Parábola del acantilado"],["sacerdote","Parábola del Hombre y el sacerdote"],["tesoro","Parábola del tesoro escondido"],["joven","Parábola del joven y el Sabio"],["gemelos","Parábola de los hermanos gemelos"],["nature","Sonidos de la naturaleza"],["tone","Tono suave 432 Hz"],["silence","Silencio"],["bye","Despedirme"]],
+  pazH:"Ahora te ofrezco herramientas que pueden ayudarte a redescubrir tu verdadera naturaleza y conservar tu estado de paz interior, Amor y Alegría,  si así lo eliges, como actividad de cierre luego de tu desahogo emocional con Neuro Cian, te ofrezco lo siguiente: ",
+  opts:[["breath","Respiración"],["yt","Entrenamiento Autógeno y Practica Flor de Loto"],["vidya","Parábola de Vidya y Amrit"],["acantilado","Parábola del acantilado"],["sacerdote","Parábola del Hombre y el sacerdote"],["tesoro","Parábola del tesoro escondido"],["joven","Parábola del joven y el Sabio"],["gemelos","Parábola de los hermanos gemelos"],["nature","Sonidos de la naturaleza"],["bye","Despedirme"]],
   autoT:"Entrenamiento autógeno de Schultz",autoWarn:"Si sientes mareo o incomodidad, abre los ojos y para.",nextP2:"Siguiente",prevP:"Anterior",done:"Listo",
   flowerT:"Flor de Loto",breathT:"Respiración 4-6",inh:"Inhala",exh:"Exhala",parNew:"Otra parábola",stop:"Parar",
   toneNote:"Es solo un sonido relajante si te gusta. No es un tratamiento: la evidencia sobre estas frecuencias es débil.",
   saveQ:"¿Quieres guardar esta conversación en este dispositivo?",save:"Guardar",del:"Borrar todo",saved:"Guardada en este dispositivo.",deleted:"Conversación borrada.",
-  rehearsal:"Recuerda: este espacio también es un ensayo. Al desahogarte aquí y hacerte responsable de tus palabras y silencios, es más probable que la conversación real sea un diálogo y no una confrontación.",
+  rehearsal:"Este espacio también es un ensayo, para practicar esa conversación difícil. Al desahogarte aquí y ahora, al  hacerte responsable de tus elecciones de pensamientos, de tus palabras, acciones y silencios, de observar que pensamientos negativos aceptaste, estas desarrollando tus mejores cualidades, porque ahora puedes verlo, RECUERDA NADIE TE DEBE NADA Y TU NO LE DEBES NADA A NADIE,  solo asume la tarea de CAMBIAR LO NEGATIVO POR LO POSITIVO. Ahora es más probable que la conversación real  con la persona o personas con las que deseas comunicarte, sea un dialogo y no una confrontación. RECUERDA LO IMPORTANTE AQUI NO ES ESPERAR QUE EL OTRO CAMBIE, SOLO PERMANECE EN PAZ INTERIOR, EN ALEGRIA, EN AMOR,  VIVE EN LO POSITIVO, Y TU VIDA CAMBIARA, PUEDE INCLUSO QUE TU SITUCION NO CAMBIE, PERO TU, APRENDERAS A VER TODO DE MANERA DIFERENTE CUANDO VIVES EN AMOR Y ALEGRIA, TODO SE TRASFORMA, RECUERDA  solo  Tú eliges como quieres vivir.",
   safeMsg:"Gracias por contármelo. Me preocupa tu seguridad y estoy aquí contigo. Esto es lo más importante ahora:",
   safeBack:"Estoy mejor, continuar",listen:"Mic",
   steps1:"No te quedes sola/o: busca ahora a alguien de confianza que esté cerca.",
@@ -637,21 +665,21 @@ var L={
   gate:{h:"Antes de empezar",p:"IA de Desahogo es un acompañante, no una persona. No es psicóloga, médica ni abogada; no diagnostica y no reemplaza la ayuda profesional. Tú decides siempre.",p2:"Lo que escribas se envía a un servicio de IA de terceros (Gemini de Google) para generar las respuestas. No lo guardamos en ningún servidor propio. En este dispositivo solo se guarda el tiempo usado hoy y, si tú lo eliges al final, la conversación.",c1:"Tengo 18 años o más.",c2:"Entiendo y acepto que mis mensajes se procesen con IA.",go:"Empezar",n:"Si estás en peligro ahora: Colombia 106 o 123. EE.UU.: texto HOME al 741741 o 988."}
  },
  en:{lang:"en-US",sub:"with Neuro Cian",ph:"Type here…",send:"Send",foot:"An AI companion. Not a substitute for a professional. You always decide.",
-  stages:[["DILO","Say it"],["MIRALO","Look at it"],["APRENDE","Learn"],["PAZ","Peace"]],
+  stages:[["DILO","Let it out"],["APRENDE","What did you learn?"],["PAZ","Inner peace"]],
   hi:"Hi, I'm Neuro Cian. I'm an AI, not a person, and this is your space to say what you need to say without being judged. You have one hour a day.\n\nWho would you like to talk to today (your mom, your dad, a partner, a friend, someone who is gone) and what are they like? Or just start with whatever you need to get out.",
-  next:"I let it out → Look at it",nextA:"What was mine → Learn",nextP:"Close in peace → Peace",back:"← Previous stage",
-  fail:"I couldn't answer right now. You can try again or move to the Peace stage.",
+  next:"I let it out → What did you learn?",nextA:"",nextP:"Close in peace → Inner peace",back:"← Previous stage",
+  fail:"I couldn't answer right now. You can try again or move to the Inner peace stage.",
   consentNeed:"I need your permission to use the AI to answer. Tap Send again and allow it.",
   warn:"There are a few minutes left in today's hour. We can start closing in peace so nothing is left half-done.",
-  over:"Today's hour is over. You'll have another one tomorrow. You can close with a Peace practice now. If you're in danger, help is always available below.",
+  over:"Today's hour is over. You'll have another one tomorrow. You can close with an Inner peace practice now. If you're in danger, help is always available below.",
   sosH:"If you need help now",sosNote:"This app does not replace a therapist or emergency services.",
-  pazH:"Close however you prefer. Everything is your choice.",
-  opts:[["breath","Breathing"],["auto","Autogenic training"],["flower","Lotus Flower"],["nature","Nature sounds"],["tone","Soft 432 Hz tone"],["silence","Silence"],["bye","Say goodbye"]],
+  pazH:"Now I offer you tools that can help you rediscover your true nature and keep your state of inner peace, Love and Joy, if you so choose, as a closing activity after your emotional release with Neuro Cian. I offer you the following:",
+  opts:[["breath","Breathing"],["yt","Autogenic Training and Lotus Flower Practice"],["nature","Nature sounds"],["bye","Say goodbye"]],
   autoT:"Schultz autogenic training",autoWarn:"If you feel dizzy or uncomfortable, open your eyes and stop.",nextP2:"Next",prevP:"Back",done:"Done",
   flowerT:"Lotus Flower",breathT:"4-6 breathing",inh:"Inhale",exh:"Exhale",parNew:"Another parable",stop:"Stop",
   toneNote:"Just a relaxing sound if you like it. Not a treatment: evidence for these frequencies is weak.",
   saveQ:"Do you want to save this conversation on this device?",save:"Save",del:"Delete all",saved:"Saved on this device.",deleted:"Conversation deleted.",
-  rehearsal:"Remember: this space is also a rehearsal. By letting it out here and owning your words and silences, the real conversation is more likely to be a dialogue, not a confrontation.",
+  rehearsal:"This space is also a rehearsal, to practice that difficult conversation. By letting it out here and now, by taking responsibility for your choices of thoughts, your words, actions and silences, by observing which negative thoughts you accepted, you are developing your best qualities, because now you can see it. REMEMBER NOBODY OWES YOU ANYTHING AND YOU OWE NOTHING TO ANYONE; just take on the task of CHANGING THE NEGATIVE INTO THE POSITIVE. Now it is more likely that the real conversation with the person or people you want to communicate with will be a dialogue and not a confrontation. REMEMBER, WHAT MATTERS HERE IS NOT WAITING FOR THE OTHER TO CHANGE: JUST STAY IN INNER PEACE, IN JOY, IN LOVE. LIVE IN THE POSITIVE AND YOUR LIFE WILL CHANGE. YOUR SITUATION MAY EVEN NOT CHANGE, BUT YOU WILL LEARN TO SEE EVERYTHING DIFFERENTLY; WHEN YOU LIVE IN LOVE AND JOY, EVERYTHING TRANSFORMS. REMEMBER: only you choose how you want to live.",
   safeMsg:"Thank you for telling me. I'm worried about your safety and I'm here with you. This matters most right now:",
   safeBack:"I'm better, continue",listen:"Mic",
   steps1:"Don't stay alone: reach out now to someone you trust who is nearby.",
@@ -663,7 +691,7 @@ var L={
  }
 };
 L.en.lines={CO:TX.en.lines.CO,US:TX.en.lines.US,XX:[["International helpline directory","findahelpline.com"],["Your country's emergency number","local number"]]};
-var STAGES=["DILO","MIRALO","APRENDE","PAZ"];
+var STAGES=["DILO","APRENDE","PAZ"];
 
 /* Textos fijos de práctica (autógeno de Schultz: versión aportada por la usuaria) */
 var AUTO={es:[["El cuerpo está relajado, sin pensamientos, estoy absolutamente relajado (tranquilo).","1"],["El brazo derecho está pesado.","5-7"],["El brazo izquierdo está pesado.","5-7"],["Los brazos están pesados.","1"],["La pierna derecha está pesada.","5-7"],["La pierna izquierda está pesada.","5-7"],["Las piernas están pesadas.","1"],["Los brazos y las piernas están pesados.","1"],["El brazo derecho está caliente.","5-7"],["El brazo izquierdo está caliente.","5-7"],["Los brazos están calientes.","1"],["La pierna derecha está caliente.","5-7"],["La pierna izquierda está caliente.","5-7"],["Las piernas están calientes.","1"],["Los brazos y las piernas están calientes.","1"],["Respiro suavemente y con calma.","5-7"],["Se siente calor en el plexo solar.","5-7"],["Los músculos de la cara y de los ojos están relajados.","5-7"],["La frente agradablemente fresca.","5-7"]],
@@ -760,7 +788,7 @@ setInterval(function(){
   if(!started||document.hidden)return;
   if(used<DAY){used++; if(used%10===0)saveUsed(); renderTimer();
     if(used>=DAY-300&&!warned){warned=true;add("sys",T().warn)}
-    if(used>=DAY){saveUsed();add("sys",T().over);if(stage<3)gotoStage(3,true);}
+    if(used>=DAY){saveUsed();add("sys",T().over);if(stage<2)gotoStage(2,true);}
   }
 },1000);
 function timeUp(){return used>=DAY}
@@ -776,13 +804,13 @@ function renderDock(){
   dock.innerHTML="";
   if(safeMode){return}
   var a=el("div","actions");a.style.marginBottom="8px";
-  if(stage>0&&stage<3){var bb=el("button","btn ghost",T().back);bb.onclick=function(){gotoStage(stage-1,false)};a.appendChild(bb)}
-  if(stage<3){var nx=el("button","btn ghost",[T().next,T().nextA,T().nextP][stage]);nx.onclick=function(){gotoStage(stage+1,false)};a.appendChild(nx)}
+  if(stage>0&&stage<2){var bb=el("button","btn ghost",T().back);bb.onclick=function(){gotoStage(stage-1,false)};a.appendChild(bb)}
+  if(stage<2){var nx=el("button","btn ghost",[T().next,T().nextP][stage]);nx.onclick=function(){gotoStage(stage+1,false)};a.appendChild(nx)}
   dock.appendChild(a);
 }
 var STAGE_INTRO={
- es:["Estoy aquí. Te escucho. Dilo con tus propias palabras.","Cuando quieras, miramos juntos qué ocurrió: qué pasó, qué pensaste, qué sentiste, qué hiciste y qué necesitabas. ¿Por dónde quieres empezar?","Ahora veamos, sin culpas, qué parte estaba bajo tu control y qué parte no. ¿Qué crees que aprendiste de esto?",""],
- en:["I'm here. I'm listening. Say it in your own words.","Whenever you want, we can look at what happened together: what happened, what you thought, felt, did and needed. Where do you want to start?","Now let's see, without blame, which part was in your control and which was not. What do you think you learned from this?",""]};
+ es:["Estoy aquí. Te escucho. Desahógate con tus propias palabras.","Como te sentiste expresando tus emociones, pensamientos , imágenes del pasado, tuyas o de otras personas, ¿Qué aprendiste al desahogarte?, Recuerda que no eres tus pensamientos, a todos  nos llegan malos pensamientos, nuestra función es elegir a que le damos nuestra atención,  estamos eligiendo cada día, cada minuto, elegimos concentrar nuestra atención en lo positivo o seguir en un sufrimiento constante aceptando los malos pensamientos, si te equivocaste, si caíste, PARATE Y SIGUE, desarrollar nuestras mejores cualidades humanas es nuestra tarea, amarnos y amar a otros pese a su comportamiento es nuestra naturaleza, NO MIRES A OTROS SOLO CENTRATE EN SER UN SER HUMANO, LIBRE, para no prestar no prestar atención a tus pensamientos negativos. Haz este ejercicio, si estabas hablando conmigo, de donde vino esa imagen negativa que no pediste, esa emoción y ese pensamiento si estabas hablando conmigo, TU NO ERES LOS PENSAMIENTOS, TUS EMOCIONES",""],
+ en:["I'm here. I'm listening. Let it out in your own words.","How did you feel expressing your emotions, thoughts, images from the past, yours or other people's? What did you learn from letting it out? Remember that you are not your thoughts. Bad thoughts come to all of us; our job is to choose what we give our attention to. We are choosing every day, every minute: we choose to focus our attention on the positive, or to stay in constant suffering by accepting the bad thoughts. If you made a mistake, if you fell, GET UP AND KEEP GOING. Developing our best human qualities is our task; loving ourselves and loving others despite their behavior is our nature. DON'T LOOK AT OTHERS, JUST FOCUS ON BEING A HUMAN BEING, FREE, so you don't pay attention to your negative thoughts. Do this exercise: if you were talking with me, where did that negative image you didn't ask for come from, that emotion and that thought, if you were talking with me? YOU ARE NOT YOUR THOUGHTS, YOUR EMOTIONS.",""]};
 /* ===== Idiomas adicionales de la app: chino, árabe, hindi y ruso (revisar con hablantes nativos antes de publicar) ===== */
 var EX={
  es:{other:"Otro país",timer:"Tiempo que te queda hoy",silence:"Un momento de silencio. Quédate el tiempo que quieras.",bye:"Gracias por confiar en este espacio. Espero que encuentres paz. Cuídate mucho.",rep:"Repite en silencio:",once:"vez",times:"veces",ai:"español"},
@@ -797,65 +825,65 @@ function mkL(l,o){var x=Object.assign({},L.en,o);x.ex=EX[l];return x}
 var XXL={zh:[["国际求助热线目录","findahelpline.com"],["你所在国家的紧急电话","本地号码"]],ar:[["دليل دولي لخطوط المساعدة","findahelpline.com"],["رقم الطوارئ في بلدك","رقم محلي"]],hi:[["हेल्पलाइनों की अंतरराष्ट्रीय निर्देशिका","findahelpline.com"],["आपके देश की आपातकालीन सेवा","स्थानीय नंबर"]],ru:[["Международный справочник линий помощи","findahelpline.com"],["Экстренная служба вашей страны","местный номер"]]};
 function linesOf(l){return {CO:TX[l].lines.CO,US:TX[l].lines.US,XX:XXL[l]}}
 L.zh=mkL("zh",{lang:"zh-CN",sub:"与 Neuro Cian 一起",ph:"在这里输入…",send:"发送",foot:"这是 AI 陪伴者，不能替代专业人士。始终由你决定。",
- stages:[["DILO","倾诉"],["MIRALO","审视"],["APRENDE","领悟"],["PAZ","平静"]],
+ stages:[["DILO","倾诉"],["APRENDE","你学到了什么？"],["PAZ","内心平静"]],
  hi:"你好，我是 Neuro Cian。我是 AI，不是真人，这里是你可以毫无顾忌地说出心里话、不被任何人评判的空间。你每天有一小时。\n\n今天你想对谁说话（妈妈、爸爸、伴侣、朋友、已经离开的人），他/她是怎样的人？或者直接从你想倾吐的开始。",
- next:"我已倾诉 → 审视",nextA:"看看哪些属于我 → 领悟",nextP:"在平静中结束 → 平静",back:"← 上一阶段",
+ next:"我已倾诉 → 你学到了什么？",nextA:"",nextP:"在平静中结束 → 内心平静",back:"← 上一阶段",
  fail:"我现在无法回应。你可以再试一次，或进入“平静”阶段。",consentNeed:"我需要你的许可才能使用 AI 回复。请再次点击发送并允许。",
  warn:"今天的一小时只剩几分钟了。如果你愿意，我们可以开始在平静中收尾，不让任何事悬而未决。",
  over:"今天的一小时已结束。明天你会有新的一小时。现在你可以用一个“平静”练习收尾。如果你处于危险中，下方随时有求助渠道。",
- sosH:"如果你现在需要帮助",sosNote:"本应用不能替代心理咨询师或紧急服务。",pazH:"按你喜欢的方式收尾。一切由你选择。",
- opts:[["breath","呼吸"],["auto","自律训练"],["flower","莲花"],["nature","自然的声音"],["tone","柔和的 432 Hz 音调"],["silence","安静"],["bye","道别"]],
+ sosH:"如果你现在需要帮助",sosNote:"本应用不能替代心理咨询师或紧急服务。",pazH:"现在，我为你提供一些工具，帮助你重新发现你真实的本性，并保持内心的平静、爱与喜悦。如果你愿意，作为与 Neuro Cian 倾诉之后的收尾活动，我为你提供以下内容：",
+ opts:[["breath","呼吸"],["yt","自律训练与莲花练习"],["nature","自然的声音"],["bye","道别"]],
  autoT:"舒尔茨自律训练",autoWarn:"如果感到头晕或不适，请睁开眼睛并停止。",nextP2:"下一步",prevP:"上一步",done:"完成",flowerT:"莲花",breathT:"4-6 呼吸",inh:"吸气",exh:"呼气",parNew:"再来一则寓言",stop:"停止",
  toneNote:"如果你喜欢，这只是一个放松的声音，并非治疗：这些频率的证据并不充分。",saveQ:"要把这次对话保存在这台设备上吗？",save:"保存",del:"全部删除",saved:"已保存在这台设备上。",deleted:"对话已删除。",
- rehearsal:"请记住：这里也是一次演练。在这里倾诉并为自己的话语和沉默负责，真实的对话更可能成为交流而不是对抗。",
+ rehearsal:"这个空间也是一次演练，用来练习那场艰难的对话。在这里、在此刻倾诉，为自己对想法的选择、言语、行动和沉默负责，观察你接受了哪些负面想法，你就是在培养自己最好的品质，因为现在你能看见它了。请记住：没有人欠你什么，你也不欠任何人什么，只需承担起把消极变为积极的任务。现在，你与想沟通的人之间的真实对话，更可能成为交流而不是对抗。请记住：这里重要的不是等待对方改变，而是保持内心的平静、喜悦与爱，活在积极之中，你的生活就会改变。你的处境甚至可能没有改变，但当你活在爱与喜悦中，你会学会以不同的方式看待一切，一切都会转变。请记住：你自己选择想要怎样生活。",
  safeMsg:"谢谢你告诉我。我很担心你的安全，我在这里陪着你。现在最重要的是：",safeBack:"我好些了，继续",listen:"麦克风",
  steps1:"不要独自一人：现在就联系身边你信任的人。",steps2:"把可能用来伤害自己的东西（药物、武器、农药）移开；请别人替你保管。",steps3:"拨打你所在国家的求助热线或紧急电话。谈论这件事是可以的，自杀是可以预防的。",steps4:"如果你已经伤害了自己或服了药物：立即拨打紧急电话（哥伦比亚 123，美国 911），不要等待。",
  lines:linesOf("zh"),
  gate:{h:"开始之前",p:"IA de Desahogo 是陪伴者，不是真人。它不是心理学家、医生或律师，不做诊断，也不能替代专业帮助。始终由你决定。",p2:"你写的内容会发送给 第三方 AI 服务（Google Gemini）以生成回复。我们不会保存在自己的服务器上。本设备只保存今天已用的时间，以及（如果你在结束时选择）对话内容。",c1:"我已年满 18 岁。",c2:"我理解并同意我的消息由 AI 处理。",go:"开始",n:"如果你现在处于危险中：哥伦比亚 106 或 123；美国发送 HOME 到 741741 或拨打 988。"}});
 L.ar=mkL("ar",{lang:"ar-SA",sub:"مع Neuro Cian",ph:"اكتب هنا…",send:"إرسال",foot:"هذا رفيق ذكاء اصطناعي ولا يحل محل المختص. القرار لك دائمًا.",
- stages:[["DILO","قُلها"],["MIRALO","انظر إليها"],["APRENDE","تعلّم"],["PAZ","سلام"]],
+ stages:[["DILO","فرّغ ما بداخلك"],["APRENDE","ماذا تعلّمت؟"],["PAZ","السلام الداخلي"]],
  hi:"مرحبًا، أنا Neuro Cian. أنا ذكاء اصطناعي ولست شخصًا، وهذه مساحتك لتقول ما تحتاج قوله دون أن يحكم عليك أحد. لديك ساعة كل يوم.\n\nمع من تودّ التحدث اليوم (أمك، أبوك، شريك، صديق، شخص رحل) وكيف هو؟ أو ابدأ مباشرة بما تحتاج إلى إخراجه.",
- next:"فرّغت ما بداخلي ← انظر إليها",nextA:"ما الذي يخصّني ← تعلّم",nextP:"أختم بسلام ← سلام",back:"المرحلة السابقة",
+ next:"فرّغت ما بداخلي ← ماذا تعلّمت؟",nextA:"",nextP:"أختم بسلام ← السلام الداخلي",back:"المرحلة السابقة",
  fail:"لم أتمكن من الرد الآن. يمكنك المحاولة مرة أخرى أو الانتقال إلى مرحلة السلام.",consentNeed:"أحتاج إذنك لاستخدام الذكاء الاصطناعي في الرد. اضغط إرسال مرة أخرى ووافق.",
  warn:"بقيت دقائق قليلة من ساعتك اليوم. إن أردت، نبدأ بالختام بسلام حتى لا يبقى شيء ناقصًا.",
  over:"انتهت ساعتك اليوم. ستحصل على ساعة أخرى غدًا. يمكنك الآن أن تختم بتمرين سلام. وإذا كنت في خطر فالمساعدة متاحة دائمًا أدناه.",
- sosH:"إذا كنت بحاجة إلى مساعدة الآن",sosNote:"هذا التطبيق لا يحل محل المعالج النفسي أو خدمات الطوارئ.",pazH:"اختم كما تحب. كل شيء باختيارك.",
- opts:[["breath","التنفس"],["auto","التدريب الذاتي"],["flower","زهرة اللوتس"],["nature","أصوات الطبيعة"],["tone","نغمة هادئة 432 هرتز"],["silence","صمت"],["bye","وداع"]],
+ sosH:"إذا كنت بحاجة إلى مساعدة الآن",sosNote:"هذا التطبيق لا يحل محل المعالج النفسي أو خدمات الطوارئ.",pazH:"أقدّم لك الآن أدوات يمكن أن تساعدك على إعادة اكتشاف طبيعتك الحقيقية والحفاظ على حالة السلام الداخلي والمحبة والفرح، إن اخترتَ ذلك، كنشاط ختامي بعد تفريغ مشاعرك مع Neuro Cian. أقدّم لك ما يلي:",
+ opts:[["breath","التنفس"],["yt","التدريب الذاتي وممارسة زهرة اللوتس"],["nature","أصوات الطبيعة"],["bye","وداع"]],
  autoT:"التدريب الذاتي لشولتز",autoWarn:"إذا شعرت بدوار أو انزعاج فافتح عينيك وتوقف.",nextP2:"التالي",prevP:"السابق",done:"تم",flowerT:"زهرة اللوتس",breathT:"تنفس 4-6",inh:"شهيق",exh:"زفير",parNew:"حكاية أخرى",stop:"إيقاف",
  toneNote:"مجرد صوت مريح إن أعجبك. ليس علاجًا: الأدلة على هذه الترددات ضعيفة.",saveQ:"هل تريد حفظ هذه المحادثة على هذا الجهاز؟",save:"حفظ",del:"حذف الكل",saved:"حُفظت على هذا الجهاز.",deleted:"حُذفت المحادثة.",
- rehearsal:"تذكّر: هذه المساحة بروفة أيضًا. حين تفرّغ ما بداخلك هنا وتتحمل مسؤولية كلماتك وصمتك، يزداد احتمال أن تكون المحادثة الحقيقية حوارًا لا مواجهة.",
+ rehearsal:"هذه المساحة أيضًا بروفة، لتتدرّب على تلك المحادثة الصعبة. حين تفرّغ ما بداخلك هنا والآن، وتتحمّل مسؤولية اختياراتك من الأفكار وكلماتك وأفعالك وصمتك، وتلاحظ أي أفكار سلبية قبلتَها، فأنت تنمّي أفضل صفاتك، لأنك الآن تستطيع أن تراها. تذكّر: لا أحد مدين لك بشيء وأنت لست مدينًا لأحد بشيء، فقط تحمّل مهمة تحويل السلبي إلى إيجابي. والآن يصبح أرجح أن تكون المحادثة الحقيقية مع من تريد التواصل معهم حوارًا لا مواجهة. تذكّر: المهم هنا ليس انتظار أن يتغيّر الآخر، بل ابقَ في سلام داخلي وفرح ومحبة، وعِش في الإيجابية وستتغيّر حياتك. قد لا يتغيّر وضعك حتى، لكنك ستتعلّم أن ترى كل شيء بشكل مختلف؛ فحين تعيش في المحبة والفرح يتحوّل كل شيء. تذكّر: أنت وحدك من يختار كيف يريد أن يعيش.",
  safeMsg:"شكرًا لأنك أخبرتني. أنا قلق على سلامتك وأنا هنا معك. هذا هو الأهم الآن:",safeBack:"أنا أفضل، تابع",listen:"ميكروفون",
  steps1:"لا تبقَ وحدك: تواصل الآن مع شخص تثق به قريب منك.",steps2:"أبعد كل ما قد تؤذي به نفسك (أدوية، أسلحة، مبيدات)؛ واطلب من أحدهم الاحتفاظ بها.",steps3:"اتصل بخط المساعدة في بلدك أو بالطوارئ. لا بأس بالحديث عن هذا، والانتحار يمكن الوقاية منه.",steps4:"إذا كنت قد آذيت نفسك أو تناولت شيئًا: اتصل بالطوارئ الآن (123 في كولومبيا، 911 في الولايات المتحدة) ولا تنتظر.",
  lines:linesOf("ar"),
  gate:{h:"قبل أن نبدأ",p:"IA de Desahogo رفيق وليس شخصًا. ليس معالجًا نفسيًا ولا طبيبًا ولا محاميًا، ولا يشخّص ولا يحل محل المساعدة المتخصصة. القرار لك دائمًا.",p2:"ما تكتبه يُرسل إلى خدمة ذكاء اصطناعي تابعة لجهة خارجية (Google Gemini) لتوليد الردود. لا نحفظه على أي خادم خاص بنا. على هذا الجهاز نحفظ فقط وقت اليوم المستخدم، والمحادثة إن اخترت ذلك في النهاية.",c1:"عمري 18 عامًا أو أكثر.",c2:"أفهم وأوافق على معالجة رسائلي بالذكاء الاصطناعي.",go:"ابدأ",n:"إذا كنت في خطر الآن: كولومبيا 106 أو 123. الولايات المتحدة: أرسل HOME إلى 741741 أو اتصل بـ 988."}});
 L.hi=mkL("hi",{lang:"hi-IN",sub:"Neuro Cian के साथ",ph:"यहाँ लिखें…",send:"भेजें",foot:"यह AI साथी है, किसी पेशेवर की जगह नहीं। फ़ैसला हमेशा आपका है।",
- stages:[["DILO","कहें"],["MIRALO","देखें"],["APRENDE","सीखें"],["PAZ","शांति"]],
+ stages:[["DILO","मन हल्का करें"],["APRENDE","आपने क्या सीखा?"],["PAZ","आंतरिक शांति"]],
  hi:"नमस्ते, मैं Neuro Cian हूँ। मैं AI हूँ, इंसान नहीं, और यह आपकी वह जगह है जहाँ आप जो कहना चाहते हैं, बिना किसी के आँके कह सकते हैं। आपके पास हर दिन एक घंटा है।\n\nआज आप किससे बात करना चाहेंगे (माँ, पिता, साथी, दोस्त, कोई जो अब नहीं है) और वह कैसा/कैसी है? या सीधे वहीं से शुरू करें जो बाहर निकालना है।",
- next:"मन हल्का हुआ → देखें",nextA:"मेरा क्या हिस्सा था → सीखें",nextP:"शांति से समाप्त करें → शांति",back:"← पिछला चरण",
+ next:"मन हल्का हुआ → आपने क्या सीखा?",nextA:"",nextP:"शांति से समाप्त करें → आंतरिक शांति",back:"← पिछला चरण",
  fail:"मैं अभी जवाब नहीं दे सका। आप फिर कोशिश कर सकते हैं या शांति चरण पर जा सकते हैं।",consentNeed:"जवाब देने के लिए मुझे AI इस्तेमाल करने की आपकी अनुमति चाहिए। फिर से भेजें दबाएँ और अनुमति दें।",
  warn:"आज के एक घंटे में कुछ ही मिनट बचे हैं। चाहें तो हम शांति से समाप्त करना शुरू कर सकते हैं ताकि कुछ अधूरा न रहे।",
  over:"आज का एक घंटा पूरा हुआ। कल आपको फिर एक घंटा मिलेगा। अभी आप शांति अभ्यास से समाप्त कर सकते हैं। अगर आप ख़तरे में हैं, तो मदद नीचे हमेशा उपलब्ध है।",
- sosH:"अगर आपको अभी मदद चाहिए",sosNote:"यह ऐप किसी चिकित्सक या आपातकालीन सेवा की जगह नहीं लेता।",pazH:"जैसे चाहें वैसे समाप्त करें। सब कुछ आपकी पसंद है।",
- opts:[["breath","साँस"],["auto","ऑटोजेनिक प्रशिक्षण"],["flower","कमल का फूल"],["nature","प्रकृति की ध्वनियाँ"],["tone","हल्की 432 Hz ध्वनि"],["silence","मौन"],["bye","विदा"]],
+ sosH:"अगर आपको अभी मदद चाहिए",sosNote:"यह ऐप किसी चिकित्सक या आपातकालीन सेवा की जगह नहीं लेता।",pazH:"अब मैं आपको ऐसे साधन देती हूँ जो आपको अपने सच्चे स्वभाव को फिर से खोजने और आंतरिक शांति, प्रेम और आनंद की अवस्था बनाए रखने में मदद कर सकते हैं। यदि आप चाहें, तो Neuro Cian के साथ अपने भावनात्मक विरेचन के बाद समापन गतिविधि के रूप में मैं आपको यह प्रदान करती हूँ:",
+ opts:[["breath","साँस"],["yt","ऑटोजेनिक प्रशिक्षण और कमल का फूल अभ्यास"],["nature","प्रकृति की ध्वनियाँ"],["bye","विदा"]],
  autoT:"शुल्ज़ का ऑटोजेनिक प्रशिक्षण",autoWarn:"अगर चक्कर या बेचैनी लगे तो आँखें खोलें और रुक जाएँ।",nextP2:"आगे",prevP:"पीछे",done:"पूरा",flowerT:"कमल का फूल",breathT:"4-6 साँस",inh:"साँस लें",exh:"साँस छोड़ें",parNew:"एक और दृष्टांत",stop:"रोकें",
  toneNote:"अगर पसंद आए तो बस एक आरामदायक ध्वनि। यह इलाज नहीं है: इन आवृत्तियों के प्रमाण कमज़ोर हैं।",saveQ:"क्या आप यह बातचीत इस डिवाइस पर सहेजना चाहते हैं?",save:"सहेजें",del:"सब हटाएँ",saved:"इस डिवाइस पर सहेज ली गई।",deleted:"बातचीत हटा दी गई।",
- rehearsal:"याद रखें: यह जगह एक अभ्यास भी है। यहाँ मन हल्का करके और अपने शब्दों व चुप्पियों की ज़िम्मेदारी लेकर, असली बातचीत के टकराव की जगह संवाद बनने की संभावना ज़्यादा होती है।",
+ rehearsal:"यह जगह भी एक अभ्यास है, उस कठिन बातचीत का अभ्यास करने के लिए। यहाँ और अभी मन हल्का करके, अपने विचारों के चुनाव, अपने शब्दों, कार्यों और चुप्पियों की ज़िम्मेदारी लेकर, यह देखकर कि आपने कौन-से नकारात्मक विचार स्वीकार किए, आप अपने सर्वोत्तम गुण विकसित कर रहे हैं, क्योंकि अब आप उसे देख सकते हैं। याद रखिए: कोई आपका कुछ नहीं देता और आप किसी के कुछ नहीं देते; बस नकारात्मक को सकारात्मक में बदलने का काम अपनाइए। अब इसकी संभावना ज़्यादा है कि जिन लोगों से आप बात करना चाहते हैं उनसे असली बातचीत संवाद बने, टकराव नहीं। याद रखिए: यहाँ महत्वपूर्ण यह नहीं कि दूसरा बदले; बस आंतरिक शांति, आनंद और प्रेम में रहिए, सकारात्मकता में जिएँ, और आपका जीवन बदल जाएगा। हो सकता है आपकी परिस्थिति न बदले, पर आप हर चीज़ को अलग ढंग से देखना सीख जाएँगे; जब आप प्रेम और आनंद में जीते हैं तो सब कुछ बदल जाता है। याद रखिए: आप ही चुनते हैं कि आप कैसे जीना चाहते हैं।",
  safeMsg:"बताने के लिए शुक्रिया। मुझे आपकी सुरक्षा की चिंता है और मैं आपके साथ हूँ। अभी सबसे ज़रूरी यह है:",safeBack:"मैं बेहतर हूँ, जारी रखें",listen:"माइक",
  steps1:"अकेले न रहें: अभी अपने पास मौजूद किसी भरोसेमंद व्यक्ति से संपर्क करें।",steps2:"जिससे आप ख़ुद को नुकसान पहुँचा सकते हैं (दवाएँ, हथियार, कीटनाशक) उसे दूर रखें; किसी से उसे सँभालकर रखने को कहें।",steps3:"अपने देश की हेल्पलाइन या आपातकालीन सेवा को कॉल करें। इस बारे में बात करना ठीक है, और आत्महत्या को रोका जा सकता है।",steps4:"अगर आप ख़ुद को चोट पहुँचा चुके हैं या कुछ खा/पी लिया है: अभी आपातकालीन सेवा को कॉल करें (कोलंबिया में 123, अमेरिका में 911), इंतज़ार न करें।",
  lines:linesOf("hi"),
  gate:{h:"शुरू करने से पहले",p:"IA de Desahogo एक साथी है, इंसान नहीं। यह मनोवैज्ञानिक, डॉक्टर या वकील नहीं है; निदान नहीं करता और पेशेवर मदद की जगह नहीं लेता। फ़ैसला हमेशा आपका है।",p2:"आप जो लिखते हैं वह जवाब बनाने के लिए एक तृतीय-पक्ष AI सेवा (Google Gemini) को भेजा जाता है। हम इसे अपने किसी सर्वर पर नहीं रखते। इस डिवाइस पर केवल आज का इस्तेमाल किया समय और, अगर आप अंत में चुनें, बातचीत सहेजी जाती है।",c1:"मेरी उम्र 18 वर्ष या उससे अधिक है।",c2:"मैं समझता/समझती हूँ और स्वीकार करता/करती हूँ कि मेरे संदेश AI से प्रोसेस होंगे।",go:"शुरू करें",n:"अगर आप अभी ख़तरे में हैं: कोलंबिया 106 या 123। अमेरिका: 741741 पर HOME भेजें या 988।"}});
 L.ru=mkL("ru",{lang:"ru-RU",sub:"с Neuro Cian",ph:"Пишите здесь…",send:"Отправить",foot:"ИИ-собеседник. Не заменяет специалиста. Решаете всегда вы.",
- stages:[["DILO","Скажи"],["MIRALO","Посмотри"],["APRENDE","Пойми"],["PAZ","Покой"]],
+ stages:[["DILO","Выговорись"],["APRENDE","Что ты понял(а)?"],["PAZ","Внутренний покой"]],
  hi:"Здравствуйте, я Neuro Cian. Я ИИ, а не человек, и это ваше место, чтобы сказать то, что нужно, без осуждения. У вас есть один час в день.\n\nС кем вы хотели бы поговорить сегодня (мама, папа, партнёр, друг, тот, кого уже нет) и каков этот человек? Или просто начните с того, что нужно выплеснуть.",
- next:"Я выговорился → Посмотри",nextA:"Что было моим → Пойми",nextP:"Завершить в покое → Покой",back:"← Предыдущий этап",
+ next:"Я выговорился → Что ты понял(а)?",nextA:"",nextP:"Завершить в покое → Внутренний покой",back:"← Предыдущий этап",
  fail:"Сейчас не получилось ответить. Попробуйте ещё раз или перейдите к этапу «Покой».",consentNeed:"Мне нужно ваше разрешение на использование ИИ для ответа. Нажмите «Отправить» ещё раз и разрешите.",
  warn:"В сегодняшнем часе осталось несколько минут. Если хотите, начнём спокойно завершать, чтобы ничего не осталось на полпути.",
  over:"Сегодняшний час закончился. Завтра будет новый. Сейчас можно завершить практикой «Покой». Если вы в опасности, помощь всегда доступна ниже.",
- sosH:"Если вам нужна помощь прямо сейчас",sosNote:"Это приложение не заменяет психолога или экстренные службы.",pazH:"Завершите так, как вам хочется. Всё на ваш выбор.",
- opts:[["breath","Дыхание"],["auto","Аутогенная тренировка"],["flower","Цветок лотоса"],["nature","Звуки природы"],["tone","Мягкий тон 432 Гц"],["silence","Тишина"],["bye","Попрощаться"]],
+ sosH:"Если вам нужна помощь прямо сейчас",sosNote:"Это приложение не заменяет психолога или экстренные службы.",pazH:"Теперь я предлагаю вам инструменты, которые помогут заново открыть вашу истинную природу и сохранить состояние внутреннего покоя, Любви и Радости. Если вы выберете, в качестве завершающего занятия после эмоционального выговора с Neuro Cian я предлагаю вам следующее:",
+ opts:[["breath","Дыхание"],["yt","Аутогенная тренировка и практика «Цветок лотоса»"],["nature","Звуки природы"],["bye","Попрощаться"]],
  autoT:"Аутогенная тренировка Шульца",autoWarn:"Если почувствуете головокружение или дискомфорт, откройте глаза и остановитесь.",nextP2:"Далее",prevP:"Назад",done:"Готово",flowerT:"Цветок лотоса",breathT:"Дыхание 4-6",inh:"Вдох",exh:"Выдох",parNew:"Другая притча",stop:"Стоп",
  toneNote:"Просто расслабляющий звук, если нравится. Это не лечение: доказательств для этих частот мало.",saveQ:"Сохранить этот разговор на этом устройстве?",save:"Сохранить",del:"Удалить всё",saved:"Сохранено на этом устройстве.",deleted:"Разговор удалён.",
- rehearsal:"Помните: это место также репетиция. Выговорившись здесь и взяв ответственность за свои слова и молчание, вы повышаете шанс, что настоящий разговор станет диалогом, а не конфронтацией.",
+ rehearsal:"Это место — тоже репетиция, чтобы потренировать тот трудный разговор. Выговариваясь здесь и сейчас, беря ответственность за свой выбор мыслей, свои слова, действия и молчание, замечая, какие негативные мысли вы приняли, вы развиваете свои лучшие качества, ведь теперь вы это видите. ПОМНИТЕ: НИКТО ВАМ НИЧЕГО НЕ ДОЛЖЕН, И ВЫ НИКОМУ НИЧЕГО НЕ ДОЛЖНЫ; просто возьмите на себя задачу ПРЕВРАЩАТЬ НЕГАТИВНОЕ В ПОЗИТИВНОЕ. Теперь больше шансов, что настоящий разговор с человеком или людьми, с которыми вы хотите общаться, станет диалогом, а не конфронтацией. ПОМНИТЕ: ВАЖНО НЕ ЖДАТЬ, ЧТО ДРУГОЙ ИЗМЕНИТСЯ, А ОСТАВАТЬСЯ В ВНУТРЕННЕМ МИРЕ, В РАДОСТИ, В ЛЮБВИ. ЖИВИТЕ В ПОЗИТИВЕ, И ВАША ЖИЗНЬ ИЗМЕНИТСЯ. Возможно, ваша ситуация даже не изменится, но вы научитесь видеть всё иначе; когда вы живёте в любви и радости, всё преображается. ПОМНИТЕ: только вы выбираете, как хотите жить.",
  safeMsg:"Спасибо, что рассказали. Я переживаю за вашу безопасность и я рядом. Сейчас самое важное:",safeBack:"Мне лучше, продолжить",listen:"Микрофон",
  steps1:"Не оставайтесь одни: прямо сейчас свяжитесь с кем-то, кому вы доверяете и кто рядом.",steps2:"Уберите то, чем можно навредить себе (лекарства, оружие, пестициды); попросите кого-то сохранить это у себя.",steps3:"Позвоните на линию помощи в вашей стране или в экстренную службу. Говорить об этом можно, а суицид можно предотвратить.",steps4:"Если вы уже навредили себе или приняли что-то: НЕМЕДЛЕННО звоните в экстренные службы (123 в Колумбии, 911 в США) и не ждите.",
  lines:linesOf("ru"),
@@ -873,10 +901,10 @@ FLOWER.zh=["想象你正在自己内心的太阳神经丛里种下一颗种子�
 FLOWER.ar=["تخيّل أنك تزرع بذرة داخل نفسك، في الضفيرة الشمسية. وهذه البذرة الصغيرة تنمو بقوة حبّك، المتشكّلة من أفكارك الإيجابية. وبهذه الطريقة تتحكّم في نموّ هذه الزهرة، وتتخلّص من الأفكار السلبية التي تدور باستمرار في ذهنك... كلما منحتَ هذه الزهرة الصغيرة مزيدًا من الحب، واعتنيتَ بها ذهنيًا، وحميتَها من التأثيرات السلبية للمحيط، ازدادت الزهرة نموًا. تتغذّى هذه الزهرة على طاقة الحب، على طاقة الحب الداخلية. وكلما بقي الإنسان أطول في حالة الحب تجاه الجميع، وتجاه كل ما يحيط به، كبرت الزهرة أكثر."];
 FLOWER.hi=["कल्पना कीजिए कि आप अपने भीतर, सौर जालिका (सोलर प्लेक्सस) में एक बीज बो रहे हैं। और यह छोटा-सा बीज आपके प्रेम की शक्ति से बढ़ता है, जो आपके सकारात्मक विचारों से बनी है। इस तरह, आप इस फूल की वृद्धि को नियंत्रित करते हैं, और अपने मन में लगातार घूमते नकारात्मक विचारों से छुटकारा पाते हैं... आप इस छोटे फूल को जितना अधिक प्रेम देते हैं, मन से उसकी देखभाल करते हैं, उसे आसपास के नकारात्मक प्रभावों से बचाते हैं, फूल उतना ही अधिक बढ़ता है। यह फूल प्रेम की ऊर्जा से, प्रेम की आंतरिक ऊर्जा से पोषित होता है। और जितना अधिक कोई व्यक्ति सबके प्रति, अपने आसपास के हर किसी और हर चीज़ के प्रति प्रेम की अवस्था में रहता है, फूल उतना ही बड़ा होता है।"];
 FLOWER.ru=["Представьте, что вы сажаете семя внутри себя, в солнечном сплетении. И это маленькое семя растёт благодаря силе вашей Любви, образованной вашими положительными мыслями. Таким образом вы управляете ростом этого цветка, избавляясь от негативных мыслей, которые постоянно кружатся в вашем уме... Чем больше Любви вы отдаёте этому маленькому цветку, мысленно заботитесь о нём, защищаете его от негативных влияний окружения, тем больше растёт цветок. Этот цветок питается энергией Любви, внутренней энергией Любви. И чем дольше человек пребывает в состоянии Любви ко всем, ко всем и ко всему, что его окружает, тем больше цветок."];
-STAGE_INTRO.zh=["我在这里，我在听。用你自己的话说出来吧。","你想的时候，我们一起看看发生了什么：发生了什么事、你怎么想、有什么感受、做了什么、需要什么。你想从哪里开始？","现在我们不带责备地看看：哪部分在你的掌控中，哪部分不在。你觉得自己从中学到了什么？",""];
-STAGE_INTRO.ar=["أنا هنا. أستمع إليك. قلها بكلماتك أنت.","حين تريد، ننظر معًا إلى ما حدث: ماذا حدث، وماذا فكرت، وماذا شعرت، وماذا فعلت، وماذا كنت تحتاج. من أين تريد أن تبدأ؟","الآن لننظر دون لوم: أي جزء كان في يدك وأيّ جزء لم يكن. ماذا تظن أنك تعلّمت من هذا؟",""];
-STAGE_INTRO.hi=["मैं यहाँ हूँ। मैं सुन रही हूँ। अपने शब्दों में कहिए।","जब चाहें, हम साथ मिलकर देखें कि क्या हुआ: क्या हुआ, आपने क्या सोचा, क्या महसूस किया, क्या किया और आपको क्या चाहिए था। कहाँ से शुरू करना चाहेंगे?","अब बिना दोष दिए देखें कि कौन-सा हिस्सा आपके नियंत्रण में था और कौन-सा नहीं। आपको क्या लगता है कि आपने इससे क्या सीखा?",""];
-STAGE_INTRO.ru=["Я здесь. Я слушаю. Скажите своими словами.","Когда захотите, посмотрим вместе, что произошло: что случилось, что вы думали, чувствовали, делали и что вам было нужно. С чего хотите начать?","Теперь посмотрим без вины: какая часть была под вашим контролем, а какая нет. Чему, по-вашему, вы научились?",""];
+STAGE_INTRO.zh=["我在这里，我在听。用你自己的话说出来吧。","你在表达你的情绪、想法、过去的画面（你的或别人的）时感觉如何？倾诉之后，你学到了什么？请记住，你不是你的想法。我们每个人都会有不好的念头，我们的任务是选择把注意力放在哪里。我们每天、每分钟都在选择：把注意力集中在积极的事物上，还是接受那些不好的念头、继续持续地受苦。如果你犯了错、跌倒了，站起来，继续前行。培养我们最好的人性品质是我们的任务；爱自己、也爱他人（不论他们的行为如何）是我们的本性。不要看别人，只专注于做一个自由的人，这样你就不会去关注自己的负面想法。做这个练习：如果你刚才是在和我说话，那个你没有要求的负面画面、那种情绪和那个想法是从哪里来的？你不是你的想法，也不是你的情绪。",""];
+STAGE_INTRO.ar=["أنا هنا. أستمع إليك. قلها بكلماتك أنت.","كيف شعرتَ وأنت تعبّر عن مشاعرك وأفكارك وصور الماضي، سواء كانت لك أو لغيرك؟ ماذا تعلّمتَ من التفريغ؟ تذكّر أنك لستَ أفكارك. تأتينا جميعًا أفكار سيئة، ومهمتنا أن نختار أين نضع انتباهنا. نحن نختار كل يوم وكل دقيقة: أن نركّز انتباهنا على الإيجابي، أو أن نبقى في معاناة دائمة بقبول الأفكار السيئة. إن أخطأتَ أو سقطتَ، انهض وواصل. تنمية أفضل صفاتنا الإنسانية هي مهمتنا، وحبّ أنفسنا وحبّ الآخرين رغم تصرفاتهم هو طبيعتنا. لا تنظر إلى الآخرين، ركّز فقط على أن تكون إنسانًا حرًّا، حتى لا تنتبه لأفكارك السلبية. افعل هذا التمرين: إن كنتَ تتحدث معي، فمن أين جاءت تلك الصورة السلبية التي لم تطلبها، وتلك المشاعر وتلك الفكرة؟ أنت لستَ أفكارك ولا مشاعرك.",""];
+STAGE_INTRO.hi=["मैं यहाँ हूँ। मैं सुन रही हूँ। अपने शब्दों में कहिए।","अपनी भावनाओं, विचारों और अतीत की छवियों (अपनी या दूसरों की) को व्यक्त करते हुए आपको कैसा लगा? खुलकर कहने से आपने क्या सीखा? याद रखिए, आप अपने विचार नहीं हैं। बुरे विचार हम सबके मन में आते हैं; हमारा काम है यह चुनना कि हम किस पर ध्यान दें। हम हर दिन, हर पल चुन रहे हैं: सकारात्मक पर ध्यान लगाना, या बुरे विचारों को मानकर लगातार दुख में रहना। अगर आपसे गलती हुई, अगर आप गिर गए, तो उठिए और आगे बढ़िए। अपने सर्वोत्तम मानवीय गुणों को विकसित करना हमारा काम है; खुद से और दूसरों से, उनके व्यवहार के बावजूद, प्रेम करना हमारा स्वभाव है। दूसरों को मत देखिए, बस एक स्वतंत्र इंसान बनने पर ध्यान दीजिए, ताकि आप अपने नकारात्मक विचारों पर ध्यान न दें। यह अभ्यास कीजिए: अगर आप मुझसे बात कर रहे थे, तो वह नकारात्मक छवि, जो आपने नहीं माँगी थी, वह भावना और वह विचार कहाँ से आए? आप अपने विचार नहीं हैं, न अपनी भावनाएँ।",""];
+STAGE_INTRO.ru=["Я здесь. Я слушаю. Скажите своими словами.","Что вы почувствовали, выражая свои эмоции, мысли, образы прошлого — свои или чужие? Чему вы научились, выговорившись? Помните: вы — не ваши мысли. Плохие мысли приходят ко всем; наша задача — выбирать, чему уделять внимание. Мы выбираем каждый день, каждую минуту: сосредоточить внимание на хорошем или оставаться в постоянном страдании, принимая плохие мысли. Если вы ошиблись, если упали — вставайте и идите дальше. Развивать лучшие человеческие качества — наша задача; любить себя и других, несмотря на их поведение, — наша природа. НЕ СМОТРИТЕ НА ДРУГИХ, ПРОСТО СОСРЕДОТОЧЬТЕСЬ НА ТОМ, ЧТОБЫ БЫТЬ СВОБОДНЫМ ЧЕЛОВЕКОМ, чтобы не обращать внимания на свои негативные мысли. Сделайте это упражнение: если вы говорили со мной, откуда пришёл тот негативный образ, который вы не просили, эта эмоция и эта мысль? ВЫ — НЕ ВАШИ МЫСЛИ И НЕ ВАШИ ЭМОЦИИ.",""];
 /* Parábolas originales (mismo mensaje que las de es/en) */
 var PARX={
  zh:[{t:"从前有一只狐狸，每次被伤害，就把一块石头放进背包。多年过去，背包重得它无法再穿过森林。一只老猫头鹰问它：“现在是谁逼你背着它？”狐狸沉默了，那天夜里它把一块重负留在了水边。它没有忘记它，只是不再背着它。",m:"记住，并不等于永远背负。"},
@@ -956,27 +984,46 @@ function playUrl(u){return new Promise(function(res,rej){var a=new Audio(u);clon
 /* UNA sola voz: con servidor de voz, cada respuesta sale en un solo audio con la misma voz.
    Si falla, reintenta una vez; si vuelve a fallar, esa respuesta y el resto de la sesión usan la voz del navegador (un solo cambio, sin ir y venir). */
 var voiceDown=false;
+function chunkVoice(t,max){
+  var out=[],rest=t.replace(/\s+/g," ").trim();
+  while(rest.length>max){
+    var c=rest.slice(0,max), k=Math.max(c.lastIndexOf(". "),c.lastIndexOf("? "),c.lastIndexOf("! "),c.lastIndexOf("… "),c.lastIndexOf("。"));
+    if(k<max*0.4)k=Math.max(c.lastIndexOf(", "),c.lastIndexOf(" "));
+    if(k<1)k=max-1;
+    out.push(rest.slice(0,k+1).trim()); rest=rest.slice(k+1).trim();
+  }
+  if(rest)out.push(rest); return out;
+}
 function cloneSpeak(clean){
   if(!CFG("TTS_ENDPOINT")||voiceDown)return false;
-  var my=++cloneSeq, l=lang, text=trimVoice(clean), ctl=new AbortController(); cloneCtl=ctl;
-  function attempt(ms){
+  var my=++cloneSeq, l=lang, parts=chunkVoice(clean,700), ctl=new AbortController(); cloneCtl=ctl;
+  function attempt(text,ms){
     var tmo=setTimeout(function(){try{ctl.abort()}catch(e){}},ms);
     return hfCall(text,l,ctl.signal).then(function(u){clearTimeout(tmo);return u},function(e){clearTimeout(tmo);throw e});
   }
-  attempt(60000).catch(function(e){
-    if(my!==cloneSeq||(e&&e.status===429))throw e;
-    ctl=new AbortController(); cloneCtl=ctl;
-    return new Promise(function(r){setTimeout(r,1500)}).then(function(){return attempt(40000)});
-  }).then(function(u){
+  function fetchPart(i){
+    return attempt(parts[i],60000).catch(function(e){
+      if(my!==cloneSeq||(e&&e.status===429))throw e;
+      ctl=new AbortController(); cloneCtl=ctl;
+      return new Promise(function(r){setTimeout(r,1500)}).then(function(){return attempt(parts[i],40000)});
+    });
+  }
+  function run(i,pending){
     if(my!==cloneSeq)return;
-    mouth(true);
-    return playUrl(u).catch(function(){}).then(function(){if(my===cloneSeq)mouth(false)});
-  }).catch(function(){
-    if(my!==cloneSeq)return;
-    /* el servidor de voz no respondió: para no ir cambiando de voz, el resto de la sesión se queda con la voz del navegador */
-    voiceDown=true;
-    speakLocal(clean);
-  });
+    if(i>=parts.length){mouth(false);return}
+    pending.then(function(u){
+      if(my!==cloneSeq)return;
+      var nxt=(i+1<parts.length)?fetchPart(i+1):null;
+      if(nxt)nxt.catch(function(){});
+      mouth(true);
+      return playUrl(u).catch(function(){}).then(function(){ if(my!==cloneSeq)return; if(nxt)run(i+1,nxt); else mouth(false) });
+    }).catch(function(){
+      if(my!==cloneSeq)return;
+      voiceDown=true; mouth(false);
+      speakLocal(parts.slice(i).join(" "));
+    });
+  }
+  run(0,fetchPart(0));
   return true;
 }
 
@@ -1084,19 +1131,196 @@ function speakChunks(clean){
     next();
   }catch(e){mouth(false)}
 }
+/* ===== Medidor de pulso con la cámara del celular (PPG) + esfera "aura" =====
+   Todo ocurre en el teléfono: la cámara solo lee el color promedio de la yema del dedo; no se guarda ni se envía ninguna imagen.
+   Es una estimación orientativa (no es un aparato médico). */
+var EXP={
+ es:{pbtn:"💓 Medir mi pulso",pt:"Medir mi pulso",pi1:"Cubre con la yema del dedo el lente de la cámara trasera y la luz (flash), sin apretar fuerte. Quédate quieto unos 30 segundos.",pi2:"Si tu celular no enciende la luz, hazlo frente a una ventana o lámpara bien iluminada.",pgo:"Empezar",pclose:"Cerrar",pcam:"Permite la cámara cuando el navegador te lo pida.",pfinger:"Pon el dedo sobre la cámara y la luz…",pstill:"Detecté tu dedo. Quédate quieto… ",pmeas:"Midiendo… quedan ",ps:" s",pbad:"No logré una lectura clara. Repite con el dedo quieto y bien cubierto.",pnocam:"No pude abrir la cámara. Revisa el permiso del navegador.",pbpm:"lpm",phrv:"Variabilidad (RMSSD)",pb:"Antes",pa:"Después",pdown:"Tu pulso bajó de {a} a {b} lpm.",pup:"Tu pulso subió de {a} a {b} lpm.",psame:"Tu pulso se mantuvo parecido ({a} → {b} lpm).",pdis:"Es una estimación orientativa hecha con la cámara del celular. No es un aparato médico ni un diagnóstico.",pagain:"Medir de nuevo",pfirst:"Guardé esta primera medida como «Antes». Cuando termines de desahogarte, mide otra vez para comparar.",preset:"Empezar de cero",pms:" ms"},
+ en:{pbtn:"💓 Measure my pulse",pt:"Measure my pulse",pi1:"Cover the rear camera lens and the light (flash) with your fingertip, without pressing hard. Stay still for about 30 seconds.",pi2:"If your phone cannot turn on the light, do it in front of a bright window or lamp.",pgo:"Start",pclose:"Close",pcam:"Allow the camera when your browser asks.",pfinger:"Place your finger over the camera and the light…",pstill:"I detected your finger. Stay still… ",pmeas:"Measuring… left: ",ps:" s",pbad:"I could not get a clear reading. Try again with your finger still and fully covering the lens.",pnocam:"I could not open the camera. Check your browser permission.",pbpm:"bpm",phrv:"Variability (RMSSD)",pb:"Before",pa:"After",pdown:"Your pulse went down from {a} to {b} bpm.",pup:"Your pulse went up from {a} to {b} bpm.",psame:"Your pulse stayed similar ({a} → {b} bpm).",pdis:"This is an approximate estimate made with the phone camera. It is not a medical device or a diagnosis.",pagain:"Measure again",pfirst:"I saved this first reading as “Before”. When you finish venting, measure again to compare.",preset:"Start over",pms:" ms"},
+ zh:{pbtn:"💓 测量我的脉搏",pt:"测量我的脉搏",pi1:"用指尖盖住后置摄像头镜头和补光灯（闪光灯），不要用力按压。保持不动约 30 秒。",pi2:"如果手机无法开灯，请在明亮的窗边或灯下进行。",pgo:"开始",pclose:"关闭",pcam:"浏览器询问时请允许使用摄像头。",pfinger:"请把手指放在摄像头和灯上……",pstill:"已检测到手指，请保持不动…… ",pmeas:"测量中，还剩 ",ps:" 秒",pbad:"没有得到清晰的读数。请手指保持不动并完全盖住镜头，再试一次。",pnocam:"无法打开摄像头，请检查浏览器权限。",pbpm:"次/分",phrv:"变异性 (RMSSD)",pb:"之前",pa:"之后",pdown:"你的脉搏从 {a} 降到了 {b} 次/分。",pup:"你的脉搏从 {a} 升到了 {b} 次/分。",psame:"你的脉搏差不多（{a} → {b} 次/分）。",pdis:"这是用手机摄像头做的大致估算，不是医疗设备，也不是诊断。",pagain:"再测一次",pfirst:"我把这次保存为“之前”。倾诉结束后，再测一次来对比。",preset:"重新开始",pms:" 毫秒"},
+ ar:{pbtn:"💓 قِس نبضي",pt:"قِس نبضي",pi1:"غطِّ عدسة الكاميرا الخلفية والضوء (الفلاش) بطرف إصبعك دون ضغط شديد. ابقَ ثابتًا نحو 30 ثانية.",pi2:"إذا لم يُضئ هاتفك الفلاش، افعل ذلك أمام نافذة أو مصباح ساطع.",pgo:"ابدأ",pclose:"إغلاق",pcam:"اسمح بالكاميرا عندما يطلب المتصفح.",pfinger:"ضع إصبعك على الكاميرا والضوء…",pstill:"رصدتُ إصبعك. ابقَ ثابتًا… ",pmeas:"جارٍ القياس… المتبقي ",ps:" ث",pbad:"لم أحصل على قراءة واضحة. أعد المحاولة مع إبقاء الإصبع ثابتًا ومغطّيًا العدسة تمامًا.",pnocam:"تعذّر فتح الكاميرا. تحقّق من إذن المتصفح.",pbpm:"نبضة/د",phrv:"التغيّر (RMSSD)",pb:"قبل",pa:"بعد",pdown:"انخفض نبضك من {a} إلى {b} نبضة/د.",pup:"ارتفع نبضك من {a} إلى {b} نبضة/د.",psame:"بقي نبضك متقاربًا ({a} ← {b} نبضة/د).",pdis:"هذا تقدير تقريبي بكاميرا الهاتف. ليس جهازًا طبيًا ولا تشخيصًا.",pagain:"قِس مرة أخرى",pfirst:"حفظتُ هذه القراءة الأولى باسم «قبل». عندما تنتهي من التفريغ، قِس مرة أخرى للمقارنة.",preset:"ابدأ من جديد",pms:" م ث"},
+ hi:{pbtn:"💓 मेरी नब्ज़ मापें",pt:"मेरी नब्ज़ मापें",pi1:"पीछे के कैमरे के लेंस और लाइट (फ्लैश) को उँगली के सिरे से ढकें, ज़ोर से न दबाएँ। लगभग 30 सेकंड स्थिर रहें।",pi2:"अगर फ़ोन की लाइट नहीं जलती, तो तेज़ रोशनी वाली खिड़की या लैंप के सामने करें।",pgo:"शुरू करें",pclose:"बंद करें",pcam:"ब्राउज़र पूछे तो कैमरे की अनुमति दें।",pfinger:"उँगली को कैमरे और लाइट पर रखें…",pstill:"उँगली मिल गई। स्थिर रहें… ",pmeas:"माप जारी है… बचे: ",ps:" सेकंड",pbad:"साफ़ रीडिंग नहीं मिली। उँगली स्थिर रखकर और लेंस पूरा ढककर फिर कोशिश करें।",pnocam:"कैमरा नहीं खुल सका। ब्राउज़र की अनुमति जाँचें।",pbpm:"धड़कन/मिनट",phrv:"परिवर्तनशीलता (RMSSD)",pb:"पहले",pa:"बाद में",pdown:"आपकी नब्ज़ {a} से घटकर {b} हो गई।",pup:"आपकी नब्ज़ {a} से बढ़कर {b} हो गई।",psame:"आपकी नब्ज़ लगभग वैसी ही रही ({a} → {b})।",pdis:"यह फ़ोन के कैमरे से किया गया अनुमानित माप है। यह कोई चिकित्सा उपकरण या निदान नहीं है।",pagain:"फिर से मापें",pfirst:"मैंने इस पहली रीडिंग को «पहले» के रूप में सहेजा है। मन हल्का करने के बाद तुलना के लिए फिर मापें।",preset:"फिर से शुरू करें",pms:" मि.से."},
+ ru:{pbtn:"💓 Измерить пульс",pt:"Измерить пульс",pi1:"Закройте кончиком пальца объектив задней камеры и подсветку (вспышку), не нажимая сильно. Оставайтесь неподвижны около 30 секунд.",pi2:"Если телефон не включает подсветку, встаньте у яркого окна или лампы.",pgo:"Начать",pclose:"Закрыть",pcam:"Разрешите доступ к камере, когда браузер спросит.",pfinger:"Приложите палец к камере и подсветке…",pstill:"Палец обнаружен. Не двигайтесь… ",pmeas:"Измерение… осталось ",ps:" с",pbad:"Не удалось получить чёткий результат. Повторите, держа палец неподвижно и полностью закрывая объектив.",pnocam:"Не удалось открыть камеру. Проверьте разрешение в браузере.",pbpm:"уд/мин",phrv:"Вариабельность (RMSSD)",pb:"До",pa:"После",pdown:"Ваш пульс снизился с {a} до {b} уд/мин.",pup:"Ваш пульс вырос с {a} до {b} уд/мин.",psame:"Ваш пульс остался похожим ({a} → {b} уд/мин).",pdis:"Это приблизительная оценка по камере телефона. Это не медицинский прибор и не диагноз.",pagain:"Измерить снова",pfirst:"Я сохранила это первое измерение как «До». Когда выговоритесь, измерьте ещё раз для сравнения.",preset:"Начать заново",pms:" мс"}
+};
+Object.keys(EXP).forEach(function(k){Object.assign(EX[k],EXP[k])});
+
+/* --- análisis de la señal (función pura, probada aparte) --- */
+var SNR_MIN=0.5;
+function pulseAnalyze(ts,vs){
+  var n=ts.length; if(n<90)return {ok:false};
+  var fs=30,T0=ts[0],dur=(ts[n-1]-T0)/1000,N=Math.floor(dur*fs); if(N<300)return {ok:false};
+  var y=new Array(N),j=0,i;
+  for(i=0;i<N;i++){var tt=T0+i*1000/fs;while(j<n-2&&ts[j+1]<tt)j++;var a=ts[j],b=ts[j+1],u=b>a?(tt-a)/(b-a):0;u=Math.max(0,Math.min(1,u));y[i]=vs[j]+(vs[j+1]-vs[j])*u}
+  function ma(x,w){var h=w>>1,pre=[0],o=new Array(x.length),k;for(k=0;k<x.length;k++)pre.push(pre[k]+x[k]);for(k=0;k<x.length;k++){var lo=Math.max(0,k-h),hi=Math.min(x.length,k+h+1);o[k]=(pre[hi]-pre[lo])/(hi-lo)}return o}
+  var base=ma(y,31),d=y.map(function(v,k){return v-base[k]}),sm=ma(d,5),x=sm.map(function(v){return -v});
+  var sd=Math.sqrt(x.reduce(function(s,v){return s+v*v},0)/x.length)||1e-9;
+  /* picos */
+  var pk=[],W=6,minD=10;
+  for(i=W;i<N-W;i++){
+    var isMax=x[i]>0.25*sd,k2;
+    for(k2=1;k2<=W&&isMax;k2++){if(x[i-k2]>x[i]||x[i+k2]>=x[i])isMax=false}
+    if(!isMax)continue;
+    if(pk.length&&i-pk[pk.length-1]<minD){if(x[i]>x[pk[pk.length-1]])pk[pk.length-1]=i}else pk.push(i);
+  }
+  var ibi=[];for(i=1;i<pk.length;i++)ibi.push((pk[i]-pk[i-1])/fs);
+  var inr=ibi.filter(function(v){return v>=0.4&&v<=1.5}); if(inr.length<12)return {ok:false,n:inr.length};
+  var srt=inr.slice().sort(function(p,q){return p-q}),med=srt[srt.length>>1];
+  var flags=ibi.map(function(v){return v>=0.4&&v<=1.5&&Math.abs(v-med)<0.25*med});
+  var good=ibi.filter(function(v,k){return flags[k]}); if(good.length<12)return {ok:false,n:good.length};
+  var mean=good.reduce(function(s,v){return s+v},0)/good.length,sdv=Math.sqrt(good.reduce(function(s,v){return s+(v-mean)*(v-mean)},0)/good.length);
+  var bpm=60/mean,ss=0,np=0;
+  for(i=1;i<ibi.length;i++)if(flags[i]&&flags[i-1]){var df=(ibi[i]-ibi[i-1])*1000;ss+=df*df;np++}
+  var rmssd=np>=8?Math.sqrt(ss/np):null;
+  /* comprobación cruzada por frecuencia dominante (descarta dobles conteos y ruido) */
+  var best=0,bf=0,f,fr=[],pws=[];
+  for(f=0.7;f<=3.0;f+=0.01){var re=0,im=0;for(i=0;i<N;i++){var wv=0.5-0.5*Math.cos(2*Math.PI*i/(N-1)),ph=2*Math.PI*f*i/fs;re+=x[i]*wv*Math.cos(ph);im-=x[i]*wv*Math.sin(ph)}var pw=re*re+im*im;fr.push(f);pws.push(pw);if(pw>best){best=pw;bf=f}}
+  var tot=pws.reduce(function(s2,q){return s2+q},0)||1e-9,pk2=0;
+  fr.forEach(function(ff,k){if(Math.abs(ff-bf)<=0.12||Math.abs(ff-2*bf)<=0.15||Math.abs(ff-bf/2)<=0.08)pk2+=pws[k]});
+  var snr=pk2/tot,fb=bf*60,agree=Math.abs(fb-bpm)<=7,cv=sdv/mean;
+  var ok=agree&&cv<0.2&&snr>=SNR_MIN&&bpm>=45&&bpm<=150;
+  return {ok:ok,snr:Math.round(snr*100)/100,bpm:Math.round(bpm),rmssd:(rmssd==null||snr<0.7||rmssd>160)?null:Math.round(rmssd),n:good.length,fbpm:Math.round(fb),cv:cv};
+}
+
+/* --- aura: esfera con la paleta Neuro Cian. Más agitación = más rápida, más irregular y más oscura; calma = lenta, suave y clara --- */
+function hx(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function mixc(a,b,t,al){a=hx(a);b=hx(b);return "rgba("+[0,1,2].map(function(i){return Math.round(a[i]+(b[i]-a[i])*t)}).join(",")+","+(al==null?1:al)+")"}
+function agit(bpm){return bpm?Math.max(0,Math.min(1,(bpm-62)/45)):0.25}
+function drawAura(c,t,bpm,live){
+  var x=c.getContext("2d"),w=c.width,h=c.height,a=agit(bpm),cx=w/2,cy=h/2,base=Math.min(w,h)*0.27,s=t/1000;
+  x.clearRect(0,0,w,h);
+  var per=60/(bpm||70),ph=(s%per)/per,beat=live!=null?live:Math.pow(Math.max(0,Math.sin(Math.PI*ph)),3);
+  var r=base*(1+0.09*beat+0.025*Math.sin(s*0.9));
+  var g0=x.createRadialGradient(cx,cy,r*0.5,cx,cy,r*1.95);
+  g0.addColorStop(0,mixc("#86E2E5","#3E6D71",a,0.45));g0.addColorStop(1,mixc("#86E2E5","#3E6D71",a,0));
+  x.fillStyle=g0;x.fillRect(0,0,w,h);
+  var amp1=0.012+0.06*a,amp2=0.006+0.035*a,w1=1.2+5*a,w2=2+6*a,i,N=120;
+  function blob(scale,alpha,fill){
+    x.beginPath();
+    for(i=0;i<=N;i++){var th=i/N*Math.PI*2,rr=r*scale*(1+amp1*Math.sin(7*th+s*w1)+amp2*Math.sin(13*th-s*w2));var px=cx+rr*Math.cos(th),py=cy+rr*Math.sin(th);i?x.lineTo(px,py):x.moveTo(px,py)}
+    x.closePath();x.fillStyle=fill;x.globalAlpha=alpha;x.fill();x.globalAlpha=1;
+  }
+  blob(1.18,0.28,mixc("#7ABABD","#3E6D71",a));
+  var g=x.createRadialGradient(cx-r*0.3,cy-r*0.35,r*0.1,cx,cy,r*1.1);
+  g.addColorStop(0,"#E9EDE4");g.addColorStop(0.35,mixc("#86E2E5","#7ABABD",a));g.addColorStop(1,mixc("#48C0C7","#284D54",a));
+  blob(1,1,g);
+}
+
+/* --- panel de medición --- */
+var PU={before:null,after:null,ov:null,stream:null,track:null,vid:null,cv:null,ctx:null,run:0,anim:0,S:null,lastBpm:null};
+function pLabel(){var b=$("pulse");if(b)b.textContent=vx().pbtn}
+function pulsoInit(){
+  var b=$("pulse");if(!b)return;
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return;
+  b.hidden=false;b.addEventListener("click",pulseOpen);pLabel();
+}
+function pulseStop(){
+  PU.run++;cancelAnimationFrame(PU.anim);
+  try{if(PU.track&&PU.track.getCapabilities&&PU.track.getCapabilities().torch)PU.track.applyConstraints({advanced:[{torch:false}]})}catch(e){}
+  try{PU.stream&&PU.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+  PU.stream=null;PU.track=null;
+  if(PU.vid){try{PU.vid.pause();PU.vid.srcObject=null}catch(e){}PU.vid=null}
+}
+function pulseClose(){pulseStop();if(PU.ov&&PU.ov.parentNode)PU.ov.remove();PU.ov=null}
+function pfmt(s,a,b){return s.replace("{a}",a).replace("{b}",b)}
+function pulseOpen(){
+  if(PU.ov)return;
+  var E=vx(),ov=el("div","pz-ov");ov.setAttribute("role","dialog");ov.setAttribute("aria-label",E.pt);PU.ov=ov;
+  var top=el("div","pz-top");top.appendChild(el("h3",null,E.pt));
+  var cl=el("button","btn ghost",E.pclose);cl.type="button";cl.onclick=pulseClose;top.appendChild(cl);ov.appendChild(top);
+  var cv=document.createElement("canvas");cv.width=440;cv.height=440;cv.setAttribute("aria-hidden","true");ov.appendChild(cv);
+  var st=el("div","pz-st","");st.setAttribute("aria-live","polite");ov.appendChild(st);
+  var bar=el("div","pz-bar");var bi=document.createElement("i");bar.appendChild(bi);ov.appendChild(bar);
+  var ins=el("p","note",E.pi1+" "+E.pi2+" "+E.pcam);ov.appendChild(ins);
+  var act=el("div","actions");act.style.justifyContent="center";
+  var go=el("button","btn",E.pgo);go.type="button";act.appendChild(go);ov.appendChild(act);
+  var res=el("div","pz-res");ov.appendChild(res);
+  var msg=el("p","note","");ov.appendChild(msg);
+  ov.appendChild(el("p","note",E.pdis));
+  document.getElementById("appx").appendChild(ov);
+  PU.cv=cv;PU.st=st;PU.bar=bi;PU.res=res;PU.msg=msg;PU.go=go;
+  var t0=performance.now();
+  (function idle(){ if(!PU.ov)return; if(!PU.S||!PU.S.live)drawAura(cv,performance.now()-t0,PU.lastBpm,null); PU.idleAnim=requestAnimationFrame(idle)})();
+  renderPulseRes();
+  go.onclick=pulseStart;
+}
+function renderPulseRes(){
+  var E=vx(),r=PU.res;if(!r)return;r.innerHTML="";
+  function card(lbl,m){
+    var f=el("figure");var c=document.createElement("canvas");c.width=200;c.height=200;f.appendChild(c);
+    f.appendChild(el("figcaption",null,lbl));f.appendChild(el("strong",null,m.bpm+" "+E.pbpm));
+    if(m.rmssd!=null)f.appendChild(el("small",null,E.phrv+": "+m.rmssd+E.pms));
+    r.appendChild(f);var t0=performance.now();
+    (function loop(){ if(!c.isConnected)return; drawAura(c,performance.now()-t0,m.bpm,null); requestAnimationFrame(loop)})();
+  }
+  if(PU.before)card(E.pb,PU.before);
+  if(PU.after)card(E.pa,PU.after);
+  if(PU.before&&PU.after){
+    var d=PU.after.bpm-PU.before.bpm;
+    PU.msg.textContent=Math.abs(d)<=2?pfmt(E.psame,PU.before.bpm,PU.after.bpm):(d<0?pfmt(E.pdown,PU.before.bpm,PU.after.bpm):pfmt(E.pup,PU.before.bpm,PU.after.bpm));
+    PU.go.textContent=E.pagain;
+  } else if(PU.before){PU.msg.textContent=E.pfirst;PU.go.textContent=E.pgo}
+  else PU.msg.textContent="";
+}
+function pulseStart(){
+  var E=vx(),my=++PU.run;
+  PU.go.disabled=true;PU.msg.textContent="";PU.bar.style.width="0";PU.st.textContent=E.pcam;
+  navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:320},height:{ideal:240},frameRate:{ideal:30}},audio:false}).then(function(stream){
+    if(my!==PU.run){stream.getTracks().forEach(function(t){t.stop()});return}
+    PU.stream=stream;PU.track=stream.getVideoTracks()[0];
+    try{var caps=PU.track.getCapabilities&&PU.track.getCapabilities();if(caps&&caps.torch)PU.track.applyConstraints({advanced:[{torch:true}]}).catch(function(){})}catch(e){}
+    var v=document.createElement("video");v.muted=true;v.setAttribute("playsinline","");v.srcObject=stream;PU.vid=v;
+    var c=document.createElement("canvas");c.width=16;c.height=16;var cx=c.getContext("2d",{willReadFrequently:true});
+    var S=PU.S={live:true,state:"finger",t:[],r:[],g:[],since:0,recStart:0,envBeat:0,bpmNow:null};
+    var t0=performance.now(),SETTLE=2500,REC=30000;
+    v.play().catch(function(){});
+    function frame(){
+      if(my!==PU.run)return;
+      var now=performance.now();
+      if(v.readyState>=2){
+        cx.drawImage(v,0,0,16,16);var d=cx.getImageData(0,0,16,16).data,R=0,G=0,B=0,k,n=d.length/4;
+        for(k=0;k<d.length;k+=4){R+=d[k];G+=d[k+1];B+=d[k+2]}R/=n;G/=n;B/=n;
+        var fing=R>=60&&R>G*1.7&&R>B*1.7;
+        if(!fing){ if(S.state!=="finger"){S.state="finger";S.t=[];S.r=[];S.g=[]} S.since=0; PU.st.textContent=E.pfinger; PU.bar.style.width="0" }
+        else{
+          if(S.state==="finger"){ if(!S.since)S.since=now; if(now-S.since>1200){S.state="settle";S.settleStart=now;S.t=[];S.r=[];S.g=[]} else PU.st.textContent=E.pfinger }
+          if(S.state==="settle"){ PU.st.textContent=E.pstill; if(now-S.settleStart>SETTLE){S.state="rec";S.recStart=now;S.t=[];S.r=[];S.g=[]} }
+          if(S.state==="rec"){
+            S.t.push(now);S.r.push(R);S.g.push(G);
+            var left=Math.max(0,Math.ceil((REC-(now-S.recStart))/1000));PU.st.textContent=E.pmeas+left+E.ps;PU.bar.style.width=Math.min(100,(now-S.recStart)/REC*100)+"%";
+            /* latido en vivo para la esfera: señal reciente normalizada */
+            var m=S.r.length;if(m>20){var seg=S.r.slice(-45),mu=seg.reduce(function(s,q){return s+q},0)/seg.length,sd=Math.sqrt(seg.reduce(function(s,q){return s+(q-mu)*(q-mu)},0)/seg.length)||1;S.envBeat=Math.max(0,Math.min(1,0.5-(S.r[m-1]-mu)/sd*0.35))}
+            if(now-S.recStart>=REC){finish();return}
+          }
+        }
+      }
+      PU.anim=requestAnimationFrame(frame);
+    }
+    (function aura(){ if(my!==PU.run)return; drawAura(PU.cv,performance.now()-t0,S.bpmNow||PU.lastBpm,S.state==="rec"?S.envBeat:null); requestAnimationFrame(aura)})();
+    function finish(){
+      var meanR=S.r.reduce(function(s,q){return s+q},0)/S.r.length;
+      var sig=meanR>248?S.g:S.r;
+      var res=pulseAnalyze(S.t,sig);
+      pulseStop();PU.go.disabled=false;PU.bar.style.width="0";PU.st.textContent="";
+      if(!res.ok){PU.msg.textContent=E.pbad;PU.go.textContent=E.pgo;renderPulseRes();return}
+      if(!PU.before)PU.before=res;else PU.after=res;
+      PU.lastBpm=res.bpm;renderPulseRes();
+    }
+    frame();
+  }).catch(function(){PU.go.disabled=false;PU.st.textContent="";PU.msg.textContent=vx().pnocam});
+}
+window.addEventListener("pagehide",pulseStop);
 function gotoStage(i,silent){
   stage=i; renderStages(); renderDock();
-  if(silent&&i===3){showPaz();return}
-  if(i===3){add("bot",T().rehearsal);speak(T().rehearsal);showPaz();return}
+  if(silent&&i===2){showPaz();return}
+  if(i===2){add("bot",T().rehearsal);speak(T().rehearsal);showPaz();return}
   var m=STAGE_INTRO[lang][i]; add("bot",m); speak(m); hist.push({r:"assistant",c:m});
 }
 
 /* ---------------- Cerebro (Claude) ---------------- */
 function brain(){
-  var st=["DILO: solo escucha. Frases cortas ('te escucho', 'continúa'). Sin consejos, sin análisis, sin decir quién tiene razón.",
-          "MÍRALO: ayuda a separar qué ocurrió, qué pensó, qué sintió, qué hizo y qué necesitaba. No inventes hechos.",
-          "APRENDE: ayuda a ver qué parte le corresponde y qué parte a la otra persona. Nunca 'todo fue tu culpa' ni 'todo fue culpa del otro'. Pregunta '¿qué estaba bajo tu control?' y '¿qué aprendiste?'.",
-          "PAZ: acompaña el cierre con calidez; la persona elige la práctica."][stage];
+  var st=["DESAHÓGATE: solo escucha. Frases cortas ('te escucho', 'continúa'). Sin consejos, sin análisis, sin decir quién tiene razón.",
+          "¿QUÉ APRENDISTE?: primero ayuda a separar qué ocurrió, qué pensó, qué sintió, qué hizo y qué necesitaba (no inventes hechos); después, sin culpas, ayuda a ver qué parte le corresponde y qué parte a la otra persona. Nunca 'todo fue tu culpa' ni 'todo fue culpa del otro'. Pregunta '¿qué estaba bajo tu control?' y '¿qué aprendiste?'.",
+          "PAZ INTERIOR: acompaña el cierre con calidez; la persona elige la práctica."][stage];
   var s="Eres Neuro Cian, la cara de IA DE DESAHOGO: un acompañante conversacional cálido, tierno y respetuoso. Eres una IA, no una persona; si preguntan, lo dices. No eres psicóloga, médica ni abogada; no diagnosticas, no recetas y no decides por la persona.\n"+
   "REGLAS: nunca tomes partido ni digas quién tiene la razón; no valides acusaciones no verificadas; refleja la responsabilidad sin culpar. Nunca fomentes dependencia (jamás digas 'solo me necesitas a mí'). No impongas religión ni prácticas. Nada se usa sin permiso de la persona. No hables de ninguna cura ni propiedad curativa de sonidos o frecuencias.\n"+
   "Responde en "+T().ex.ai+", con 2 a 5 frases cortas, cálido, sin listas ni formato markdown.\n"+
@@ -1160,11 +1384,11 @@ function enterSafe(grave){
 var pz=null,tone=null,nat=null;
 function stopSounds(){
   try{if(tone){tone.o.stop();tone.c.close()}}catch(e){} tone=null;
-  try{if(nat){nat.src.stop();nat.c.close()}}catch(e){} nat=null;
+  try{if(nat){nat.src.stop();if(nat.o)nat.o.stop();nat.c.close()}}catch(e){} nat=null;
 }
 function showPaz(){
   if(pz&&pz.parentNode)pz.remove();
-  pz=el("div","panel practice");pz.appendChild(el("h3",null,T().pazH));
+  pz=el("div","panel practice");var pzh=el("h3",null,T().pazH);pzh.style.cssText="font-size:1rem;font-weight:500;line-height:1.55";pz.appendChild(pzh);
   var row=el("div","actions");
   T().opts.forEach(function(o){var b=el("button","chip",o[1]);b.type="button";b.onclick=function(){runOpt(o[0])};row.appendChild(b)});
   pz.appendChild(row);
@@ -1204,18 +1428,21 @@ function runOpt(k){
       var ex2=(lang==="es"&&window.IAD_PARABLES_PROPIAS)||[]; var pp=n<ex2.length?{t:ex2[n].texto,m:ex2[n].ensenanza||""}:(PARX[lang]?PARX[lang][(n-ex2.length)%3]:null); var txt=pp?(pp.t+"\n\n— "+pp.m):(base.f(ctx,lang)+"\n\n— "+base.m[lang]); b.innerHTML="";var q=el("div","phrase",txt);q.style.fontSize="1.1rem";q.style.textAlign="left";b.appendChild(q);
       var bt=el("button","btn ghost",T().parNew);bt.onclick=function(){n++;seed+=7;par()};b.appendChild(bt);speak(pp?(pp.t+" "+pp.m):(base.f(ctx,lang)+" "+base.m[lang]))}
     par();
+  }else if(k==="yt"){
+    var YT="https://youtu.be/AHpugVvAps0?si=chwhrifXvVO1854H";
+        var ya=el("a","btn",lang==="es"?"Abrir el video":"Open the video");ya.href=YT;ya.target="_blank";ya.rel="noopener";ya.style.display="inline-block";ya.style.textDecoration="none";b.appendChild(ya);try{ya.click()}catch(e){}
   }else if(k==="nature"){
+    /* sonidos de la naturaleza (agua/viento suave) afinados a 432 Hz: ruido suave + resonancia y tono sutil en 432 Hz */
     try{var AC=window.AudioContext||window.webkitAudioContext,c=new AC(),len=c.sampleRate*4,buf=c.createBuffer(1,len,c.sampleRate),d=buf.getChannelData(0),l=0;
-      for(var x=0;x<len;x++){var w=Math.random()*2-1;l=(l+0.02*w)/1.02;d[x]=l*3.2}
+      for(var x=0;x<len;x++){var w2=Math.random()*2-1;l=(l+0.02*w2)/1.02;d[x]=l*3.2}
       var src=c.createBufferSource();src.buffer=buf;src.loop=true;var f=c.createBiquadFilter();f.type="lowpass";f.frequency.value=900;
+      var pk=c.createBiquadFilter();pk.type="peaking";pk.frequency.value=432;pk.Q.value=6;pk.gain.value=9;
       var lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.12;lg.gain.value=.12;var g=c.createGain();g.gain.value=.35;
-      lfo.connect(lg);lg.connect(g.gain);src.connect(f);f.connect(g);g.connect(c.destination);src.start();lfo.start();nat={src:src,c:c};
+      var o=c.createOscillator(),og=c.createGain();o.type="sine";o.frequency.value=432;og.gain.value=.035;
+      lfo.connect(lg);lg.connect(g.gain);src.connect(f);f.connect(pk);pk.connect(g);g.connect(c.destination);o.connect(og);og.connect(c.destination);
+      src.start();lfo.start();o.start();nat={src:src,c:c,o:o};
+      b.appendChild(el("p","note",T().toneNote));
       var s=el("button","btn ghost",T().stop);s.onclick=function(){stopSounds();b.innerHTML=""};b.appendChild(s);}catch(e){}
-  }else if(k==="tone"){
-    try{var AC2=window.AudioContext||window.webkitAudioContext,c2=new AC2(),o=c2.createOscillator(),g2=c2.createGain();o.type="sine";o.frequency.value=432;g2.gain.value=.05;o.connect(g2);g2.connect(c2.destination);o.start();tone={o:o,c:c2};
-      b.appendChild(el("p","note",T().toneNote));var s2=el("button","btn ghost",T().stop);s2.onclick=function(){stopSounds();b.innerHTML=""};b.appendChild(s2);}catch(e){}
-  }else if(k==="silence"){
-    b.appendChild(el("p","phrase",T().ex.silence));
   }else if(k==="bye"){
     b.appendChild(el("p",null,T().saveQ));var r=el("div","actions");
     var sv=el("button","btn",T().save);sv.onclick=function(){lsSet("iad_saved",{day:today(),hist:hist});b.innerHTML="";b.appendChild(el("p",null,T().saved))};
@@ -1235,7 +1462,7 @@ function send(){
   var s=evalSafety(t);
   if(s.nivel==="ALTO_RIESGO"||s.nivel==="EMERGENCIA"){ enterSafe(s.grave); $("send").disabled=false; return; }
   if(s.ayuda){ showSos(false); }
-  if(timeUp()&&!safeMode){ add("sys",T().over); if(stage<3)gotoStage(3,true); return; }
+  if(timeUp()&&!safeMode){ add("sys",T().over); if(stage<2)gotoStage(2,true); return; }
   $("send").disabled=true; reply();
 }
 $("send").addEventListener("click",send);
@@ -1248,7 +1475,7 @@ function applyLang(){
   $("sub").textContent=t.sub; inp.placeholder=t.ph; $("send").textContent=t.send; $("foot").textContent=t.foot;
   $("timer").title=t.ex.timer;
   var g=t.gate; $("g-h").textContent=g.h;$("g-p").textContent=g.p;$("g-p2").textContent=g.p2;$("g-c1").textContent=g.c1;$("g-c2").textContent=g.c2;$("go").textContent=g.go;$("g-n").textContent=g.n;
-  renderStages(); renderDock(); if(typeof vLabel==="function")vLabel();
+  renderStages(); renderDock(); if(typeof vLabel==="function")vLabel();if(typeof pLabel==="function")pLabel();
 }
 $("voiceT").addEventListener("click",function(){voiceOn=!voiceOn;$("voiceT").setAttribute("aria-pressed",voiceOn);if(!voiceOn)stopSpeak();else{var h=hist.length?null:null}});
 $("sosT").addEventListener("click",function(){showSos(false)});
@@ -1271,8 +1498,8 @@ if(window.claude&&window.claude.use){
     mic.addEventListener("click",function(){ if(mic.textContent==="■"){d.stop().catch(function(){})} else {base=inp.value?inp.value+" ":"";d.start().catch(function(){})} });
   }).catch(function(){});
 }
-window.IAD={setLang:function(l){if(L[l]){lang=l;applyLang()}},stopAll:function(){endV();stopSpeak();stopSounds();try{vid.pause()}catch(e){}}};
-loadUsed(); renderTimer(); applyLang(); voiceInit();
+window.IAD={setLang:function(l){if(L[l]){lang=l;applyLang()}},stopAll:function(){endV();pulseStop();stopSpeak();stopSounds();try{vid.pause()}catch(e){}}};
+loadUsed(); renderTimer(); applyLang(); voiceInit(); pulsoInit();
 if(timeUp()){ $("go").addEventListener("click",function(){setTimeout(function(){add("sys",T().over);gotoStage(3,true)},50)}); }
 })();
 
@@ -1402,5 +1629,39 @@ var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"",AI_ENDPOINT:"https://ia-desahogo-i
   applyLang();
 })();
 
+/* Botón "Instalar app": Android/Chrome usa el aviso nativo; iPhone muestra cómo añadirla a la pantalla de inicio. */
+(function(){
+  var S={
+    es:{b:"📲 Instalar app",ios:"En iPhone: toca el botón Compartir de Safari y luego «Añadir a pantalla de inicio».",done:"¡Listo! Busca «IA Desahogo» en tu pantalla de inicio."},
+    en:{b:"📲 Install app",ios:"On iPhone: tap Safari's Share button, then “Add to Home Screen”.",done:"Done! Look for “IA Desahogo” on your home screen."},
+    zh:{b:"📲 安装应用",ios:"在 iPhone 上：点按 Safari 的“分享”按钮，然后选择“添加到主屏幕”。",done:"完成！请在主屏幕上找到“IA Desahogo”。"},
+    ar:{b:"📲 تثبيت التطبيق",ios:"على آيفون: اضغط زر المشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».",done:"تم! ابحث عن «IA Desahogo» في الشاشة الرئيسية."},
+    hi:{b:"📲 ऐप इंस्टॉल करें",ios:"iPhone पर: Safari का शेयर बटन दबाएँ, फिर «होम स्क्रीन में जोड़ें» चुनें।",done:"हो गया! होम स्क्रीन पर «IA Desahogo» ढूँढें।"},
+    ru:{b:"📲 Установить приложение",ios:"На iPhone: нажмите «Поделиться» в Safari, затем «На экран Домой».",done:"Готово! Ищите «IA Desahogo» на главном экране."}
+  };
+  var btn=document.getElementById("instbtn"),L="es",dp=null;
+  if(!btn)return;
+  var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+  if(standalone)return;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.MSStream;
+  function lab(){btn.textContent=S[L].b}
+  function note(t){var n=document.getElementById("instnote");if(!n){n=document.createElement("p");n.id="instnote";n.className="note";n.setAttribute("role","status");n.style.cssText="margin:6px 0 0;text-align:center";btn.parentNode.parentNode.insertBefore(n,btn.parentNode.nextSibling)}n.textContent=t}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;btn.hidden=false;lab()});
+  window.addEventListener("appinstalled",function(){btn.hidden=true;dp=null;note(S[L].done)});
+  if(ios){btn.hidden=false;lab()}
+  btn.addEventListener("click",function(){
+    if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;btn.hidden=true})}
+    else if(ios){note(S[L].ios)}
+  });
+  var lg=document.getElementById("langs");
+  if(lg)lg.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-l]");if(t&&S[t.getAttribute("data-l")]){L=t.getAttribute("data-l");lab();var n=document.getElementById("instnote");if(n&&ios)n.textContent=S[L].ios}});
+})();
+/* Títulos de la sección de redes en los 6 idiomas */
+(function(){
+  var H={es:"Sígueme",en:"Follow me",zh:"关注我",ar:"تابعني",hi:"मुझे फ़ॉलो करें",ru:"Подписывайтесь"},h=document.getElementById("soc-h"),lg=document.getElementById("langs");
+  if(!h||!lg)return;
+  lg.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-l]");if(t&&H[t.getAttribute("data-l")])h.textContent=H[t.getAttribute("data-l")]});
+})();
+
 </script>
-</body></html>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script></body></html>
