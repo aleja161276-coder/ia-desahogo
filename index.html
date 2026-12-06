@@ -738,11 +738,11 @@ function speakLocal(clean){
   if(voicesPending(clean))return;
   if(tts){ mouth(true); tts.speak(clean,{voice:"buttery",rate:0.92,language:lang}).catch(function(){}).then(function(){mouth(false)}); return; }
   if(window.speechSynthesis){
-    try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(clean); u.lang=T().lang; u.rate=.88; u.pitch=1.12;
+    try{ speakChunks(clean); return; var u=new SpeechSynthesisUtterance(clean); u.lang=T().lang; u.rate=.88; u.pitch=1.12;
       var pv=pickVoice(lang); if(pv)u.voice=pv; u.onstart=function(){mouth(true)}; u.onend=u.onerror=function(){mouth(false)}; speechSynthesis.speak(u);}catch(e){mouth(false)}
   } else {mouth(false)}
 }
-function stopSpeak(){cloneSeq++;try{cloneCtl&&cloneCtl.abort()}catch(e){}try{cloneAudio&&cloneAudio.pause()}catch(e){}try{tts&&tts.stop&&tts.stop()}catch(e){} try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){} mouth(false)}
+function stopSpeak(){cloneSeq++;localSeq++;try{cloneCtl&&cloneCtl.abort()}catch(e){}try{cloneAudio&&cloneAudio.pause()}catch(e){}try{tts&&tts.stop&&tts.stop()}catch(e){} try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){} mouth(false)}
 
 /* ---------------- Temporizador (1 hora al día) ---------------- */
 function loadUsed(){var d=lsGet("iad_time");used=(d&&d.day===today())?d.secs:0}
@@ -1050,6 +1050,32 @@ function voicesPending(clean){
   function go(){ if(done)return; done=true; speakLocal(clean) }
   speechSynthesis.onvoiceschanged=go; setTimeout(go,1500);
   return true;
+}
+
+/* --- voz del navegador por frases cortas: Chrome corta los textos largos a mitad de frase (límite de ~15 s / ~200 caracteres) --- */
+var localSeq=0;
+function splitForBrowser(t){
+  var sents=t.match(/[^.!?。！？…]+[.!?。！？…]*\s*/g)||[t], out=[], cur="";
+  function push(x){ if(x.trim())out.push(x.trim()) }
+  sents.forEach(function(x){
+    while(x.length>170){ var k=Math.max(x.lastIndexOf(", ",170),x.lastIndexOf("; ",170),x.lastIndexOf(" ",170)); if(k<60)k=170; if(cur){push(cur);cur=""} push(x.slice(0,k+1)); x=x.slice(k+1) }
+    if(cur&&(cur+x).length>170){push(cur);cur=x} else cur+=x;
+  });
+  push(cur); return out;
+}
+function speakChunks(clean){
+  try{
+    speechSynthesis.cancel();
+    var parts=splitForBrowser(clean), pv=pickVoice(lang), i=0, seq=++localSeq;
+    function next(){
+      if(seq!==localSeq)return;
+      if(i>=parts.length){mouth(false);return}
+      var u=new SpeechSynthesisUtterance(parts[i++]); u.lang=T().lang; u.rate=.88; u.pitch=1.12; if(pv)u.voice=pv;
+      u.onstart=function(){mouth(true)}; u.onend=next; u.onerror=function(){ if(seq===localSeq)mouth(false) };
+      speechSynthesis.speak(u);
+    }
+    next();
+  }catch(e){mouth(false)}
 }
 function gotoStage(i,silent){
   stage=i; renderStages(); renderDock();
