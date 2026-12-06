@@ -735,12 +735,11 @@ function speak(text){
   speakLocal(clean);
 }
 function speakLocal(clean){
+  if(voicesPending(clean))return;
   if(tts){ mouth(true); tts.speak(clean,{voice:"buttery",rate:0.92,language:lang}).catch(function(){}).then(function(){mouth(false)}); return; }
   if(window.speechSynthesis){
     try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(clean); u.lang=T().lang; u.rate=.88; u.pitch=1.12;
-      var vs=speechSynthesis.getVoices().filter(function(v){return v.lang.toLowerCase().indexOf(lang)===0});
-      vs.sort(function(a,b){return (/natural|neural|online|google/i.test(b.name)?1:0)-(/natural|neural|online|google/i.test(a.name)?1:0)});
-      if(vs[0])u.voice=vs[0]; u.onstart=function(){mouth(true)}; u.onend=u.onerror=function(){mouth(false)}; speechSynthesis.speak(u);}catch(e){mouth(false)}
+      var pv=pickVoice(lang); if(pv)u.voice=pv; u.onstart=function(){mouth(true)}; u.onend=u.onerror=function(){mouth(false)}; speechSynthesis.speak(u);}catch(e){mouth(false)}
   } else {mouth(false)}
 }
 function stopSpeak(){cloneSeq++;try{cloneCtl&&cloneCtl.abort()}catch(e){}try{cloneAudio&&cloneAudio.pause()}catch(e){}try{tts&&tts.stop&&tts.stop()}catch(e){} try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){} mouth(false)}
@@ -931,7 +930,7 @@ function trimVoice(t){
 }
 function proxyTts(url,text,l,signal){
   return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text,lang:l}),signal:signal})
-    .then(function(r){if(!r.ok)throw new Error("http");return r.blob()})
+    .then(function(r){if(!r.ok){var e=new Error("http");e.status=r.status;throw e}return r.blob()})
     .then(function(b){return URL.createObjectURL(b)});
 }
 function hfCall(text,l,signal){
@@ -947,17 +946,18 @@ function hfCall(text,l,signal){
     });
 }
 function playUrl(u){return new Promise(function(res,rej){var a=new Audio(u);cloneAudio=a;a.onended=res;a.onerror=rej;var p=a.play();if(p&&p.catch)p.catch(rej)})}
-/* UNA sola voz: si hay servidor de voz, SIEMPRE habla esa voz (un solo audio por respuesta).
-   Si falla, reintenta una vez; si vuelve a fallar, no cambia a otra voz: responde solo por escrito. */
+/* UNA sola voz: con servidor de voz, cada respuesta sale en un solo audio con la misma voz.
+   Si falla, reintenta una vez; si vuelve a fallar, esa respuesta y el resto de la sesión usan la voz del navegador (un solo cambio, sin ir y venir). */
+var voiceDown=false;
 function cloneSpeak(clean){
-  if(!CFG("TTS_ENDPOINT"))return false;
+  if(!CFG("TTS_ENDPOINT")||voiceDown)return false;
   var my=++cloneSeq, l=lang, text=trimVoice(clean), ctl=new AbortController(); cloneCtl=ctl;
   function attempt(ms){
     var tmo=setTimeout(function(){try{ctl.abort()}catch(e){}},ms);
     return hfCall(text,l,ctl.signal).then(function(u){clearTimeout(tmo);return u},function(e){clearTimeout(tmo);throw e});
   }
   attempt(60000).catch(function(e){
-    if(my!==cloneSeq)throw e;
+    if(my!==cloneSeq||(e&&e.status===429))throw e;
     ctl=new AbortController(); cloneCtl=ctl;
     return new Promise(function(r){setTimeout(r,1500)}).then(function(){return attempt(40000)});
   }).then(function(u){
@@ -966,8 +966,9 @@ function cloneSpeak(clean){
     return playUrl(u).catch(function(){}).then(function(){if(my===cloneSeq)mouth(false)});
   }).catch(function(){
     if(my!==cloneSeq)return;
-    mouth(false);
-    if(!failShown){failShown=true;add("sys",vx().vfail)}
+    /* el servidor de voz no respondió: para no ir cambiando de voz, el resto de la sesión se queda con la voz del navegador */
+    voiceDown=true;
+    speakLocal(clean);
   });
   return true;
 }
@@ -1022,6 +1023,34 @@ function voiceInit(){
   }
 }
 function vLabel(){var b=$("vchat");if(b)b.textContent=vOn?vx().vstop:vx().vbtn}
+
+/* --- voz del navegador: se elige UNA vez y siempre es la misma (sin saltar entre voces distintas) --- */
+var pickedVoice={}, voicesWaited=false;
+function pickVoice(l){
+  if(pickedVoice[l])return pickedVoice[l];
+  var vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
+  var best=null,bs=-99;
+  vs.forEach(function(v){
+    if(v.lang.toLowerCase().replace("_","-").indexOf(l)!==0)return;
+    var n=v.name||"", sc=0, lc=v.lang.toLowerCase().replace("_","-");
+    if(l==="es"){ if(/-co$/.test(lc))sc+=4; else if(/-(mx|us|419|ar|cl|pe)$/.test(lc))sc+=3; else if(/-es$/.test(lc))sc+=1; }
+    if(/google|natural|neural|online/i.test(n))sc+=2;
+    if(/sabina|helena|paulina|laura|monica|elena|sofia|dalia|salome|paloma|female|mujer|femenin/i.test(n))sc+=2;
+    if(/pablo|raul|jorge|diego|alvaro|male\b|hombre|masculin/i.test(n))sc-=3;
+    if(v.localService===false)sc+=0.5;
+    if(sc>bs){bs=sc;best=v}
+  });
+  if(best)pickedVoice[l]=best;
+  return best;
+}
+/* Si el navegador aún no cargó sus voces, espera un momento para no hablar con la voz por defecto (otra distinta) */
+function voicesPending(clean){
+  if(tts||!window.speechSynthesis||voicesWaited||speechSynthesis.getVoices().length)return false;
+  voicesWaited=true; var done=false;
+  function go(){ if(done)return; done=true; speakLocal(clean) }
+  speechSynthesis.onvoiceschanged=go; setTimeout(go,1500);
+  return true;
+}
 function gotoStage(i,silent){
   stage=i; renderStages(); renderDock();
   if(silent&&i===3){showPaz();return}
