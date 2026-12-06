@@ -192,6 +192,9 @@ section[id]{scroll-margin-top:84px}
 .post .note{color:inherit;opacity:.8}
 footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
 [dir=rtl] .about{direction:rtl}
+#appx .vrow{display:flex;margin:0 0 8px}
+#appx #x_vchat{font-size:.92rem;padding:9px 14px}
+#appx #x_vchat.on{background:var(--btn);color:var(--btn-fg);border-color:var(--btn)}
 @media (max-width:640px){header{position:static}}
 
 </style>
@@ -268,6 +271,7 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
       <div class="log" id="x_log" aria-live="polite"></div>
       <div>
         <div id="x_dock"></div>
+        <div class="vrow"><button class="btn ghost" id="x_vchat" hidden aria-pressed="false"></button></div>
         <div class="composer">
           <textarea id="x_inp" rows="1" maxlength="1500" placeholder="Escribe aquí…" aria-label="Tu mensaje"></textarea>
           <button class="btn ghost" id="x_mic" hidden aria-label="Dictar">🎤</button>
@@ -719,22 +723,27 @@ function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function T(){return L[lang]}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function add(role,text){var m=el("div","msg "+role,text);log.appendChild(m);log.scrollTop=log.scrollHeight;return m}
-function mouth(on){avatarBox.classList.toggle("speaking",on);try{if(on){var p=vid.play();p&&p.catch&&p.catch(function(){})}else vid.pause()}catch(e){}}
+function mouth(on){spkState(on);avatarBox.classList.toggle("speaking",on);try{if(on){var p=vid.play();p&&p.catch&&p.catch(function(){})}else vid.pause()}catch(e){}}
 
 /* ---------------- Voz ---------------- */
 function speak(text){
   if(!voiceOn)return;
   var clean=String(text).replace(/\s+/g," ").slice(0,1800);
+  spkBegin();
   if(typeof playClip==="function"&&playClip(clean))return;
+  if(cloneSpeak(clean))return;
+  speakLocal(clean);
+}
+function speakLocal(clean){
   if(tts){ mouth(true); tts.speak(clean,{voice:"buttery",rate:0.92,language:lang}).catch(function(){}).then(function(){mouth(false)}); return; }
   if(window.speechSynthesis){
     try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(clean); u.lang=T().lang; u.rate=.88; u.pitch=1.12;
       var vs=speechSynthesis.getVoices().filter(function(v){return v.lang.toLowerCase().indexOf(lang)===0});
       vs.sort(function(a,b){return (/natural|neural|online|google/i.test(b.name)?1:0)-(/natural|neural|online|google/i.test(a.name)?1:0)});
-      if(vs[0])u.voice=vs[0]; u.onstart=function(){mouth(true)}; u.onend=u.onerror=function(){mouth(false)}; speechSynthesis.speak(u);}catch(e){}
-  }
+      if(vs[0])u.voice=vs[0]; u.onstart=function(){mouth(true)}; u.onend=u.onerror=function(){mouth(false)}; speechSynthesis.speak(u);}catch(e){mouth(false)}
+  } else {mouth(false)}
 }
-function stopSpeak(){try{tts&&tts.stop&&tts.stop()}catch(e){} try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){} mouth(false)}
+function stopSpeak(){cloneSeq++;try{cloneCtl&&cloneCtl.abort()}catch(e){}try{cloneAudio&&cloneAudio.pause()}catch(e){}try{tts&&tts.stop&&tts.stop()}catch(e){} try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){} mouth(false)}
 
 /* ---------------- Temporizador (1 hora al día) ---------------- */
 function loadUsed(){var d=lsGet("iad_time");used=(d&&d.day===today())?d.secs:0}
@@ -890,6 +899,125 @@ function playClip(text){
   var m=window.IAD_VOICE_CLIPS;if(!m)return false;var u=m[fnv(text)];if(!u)return false;
   try{ if(clipA){clipA.pause()} clipA=new Audio(u); clipA.onplay=function(){mouth(true)}; clipA.onended=clipA.onerror=clipA.onpause=function(){mouth(false)}; var p=clipA.play(); if(p&&p.catch)p.catch(function(){mouth(false)}); return true }catch(e){return false}
 }
+/* ===== Modo voz: hablar con el micrófono (Web Speech API) + voz clonada de Neuro Cian (opcional) =====
+   - Micrófono: reconocimiento de voz del navegador (Chrome/Edge/Safari). No necesita servidor propio.
+   - Voz de respuesta: 1) clip oficial si existe, 2) voz clonada por CONFIG.TTS_ENDPOINT (Space de Hugging Face),
+     3) voz del navegador como respaldo. Si la voz clonada falla o tarda, se usa la del navegador sin cortar la charla. */
+var EXV={
+ es:{vbtn:"🎙 Hablar con voz",vstop:"■ Terminar voz",vnote:"Modo voz activado. Tu navegador convierte tu voz en texto (en Chrome lo procesa Google). Habla cuando el cuadro diga «Escuchando…». Puedes terminar cuando quieras.",vlisten:"Escuchando…",vdeny:"No pude usar el micrófono. Revisa el permiso del navegador o escribe.",vnone:"No te escuché. Toca «Hablar con voz» cuando quieras seguir."},
+ en:{vbtn:"🎙 Talk with voice",vstop:"■ End voice",vnote:"Voice mode is on. Your browser turns your voice into text (in Chrome, Google processes it). Speak when the box says “Listening…”. You can stop any time.",vlisten:"Listening…",vdeny:"I couldn't use the microphone. Check the browser permission or type instead.",vnone:"I didn't hear you. Tap “Talk with voice” whenever you want to continue."},
+ zh:{vbtn:"🎙 语音交流",vstop:"■ 结束语音",vnote:"语音模式已开启。你的浏览器会把语音转成文字（在 Chrome 中由 Google 处理）。当输入框显示“正在聆听…”时请说话。你可以随时结束。",vlisten:"正在聆听…",vdeny:"无法使用麦克风。请检查浏览器权限，或改用文字输入。",vnone:"没有听到你的声音。想继续时请点击“语音交流”。"},
+ ar:{vbtn:"🎙 تحدّث بالصوت",vstop:"■ إنهاء الصوت",vnote:"وضع الصوت مفعّل. يحوّل متصفحك صوتك إلى نص (في Chrome تتم المعالجة لدى Google). تحدّث عندما يظهر «أستمع…». يمكنك الإنهاء في أي وقت.",vlisten:"أستمع…",vdeny:"تعذّر استخدام الميكروفون. تحقق من إذن المتصفح أو اكتب.",vnone:"لم أسمعك. اضغط «تحدّث بالصوت» عندما تريد المتابعة."},
+ hi:{vbtn:"🎙 आवाज़ में बात करें",vstop:"■ आवाज़ बंद करें",vnote:"आवाज़ मोड चालू है। आपका ब्राउज़र आपकी आवाज़ को टेक्स्ट में बदलता है (Chrome में इसे Google प्रोसेस करता है)। जब बॉक्स में «सुन रही हूँ…» दिखे तब बोलें। आप कभी भी रोक सकते हैं।",vlisten:"सुन रही हूँ…",vdeny:"माइक्रोफ़ोन का उपयोग नहीं हो सका। ब्राउज़र की अनुमति जाँचें या टाइप करें।",vnone:"मैंने आपको नहीं सुना। जारी रखना हो तो «आवाज़ में बात करें» दबाएँ।"},
+ ru:{vbtn:"🎙 Говорить голосом",vstop:"■ Закончить голос",vnote:"Голосовой режим включён. Браузер превращает вашу речь в текст (в Chrome это делает Google). Говорите, когда в поле написано «Слушаю…». Можно остановить в любой момент.",vlisten:"Слушаю…",vdeny:"Не удалось использовать микрофон. Проверьте разрешение в браузере или напишите текстом.",vnone:"Я вас не услышала. Нажмите «Говорить голосом», когда захотите продолжить."}
+};
+Object.keys(EXV).forEach(function(k){Object.assign(EX[k],EXV[k])});
+
+var SRec=window.SpeechRecognition||window.webkitSpeechRecognition;
+var vOn=false, rec=null, listening=false, listenAuto=false, speaking=false, lastEnd=0, noHear=0, vWatch=null, spkDog=null;
+function vx(){return T().ex}
+function CFG(k){return (window.CONFIG&&window.CONFIG[k])||""}
+
+/* --- estado de "hablando" (lo avisa mouth()) --- */
+function spkBegin(){speaking=true;clearTimeout(spkDog);spkDog=setTimeout(function(){speaking=false},70000)}
+function spkState(on){ if(on){speaking=true;clearTimeout(spkDog)} else {speaking=false;lastEnd=Date.now();clearTimeout(spkDog)} }
+
+/* --- voz neuronal: proxy propio (/tts, Gemini) o Space de Hugging Face con voz clonada (API de Gradio) --- */
+var cloneSeq=0, cloneCtl=null, cloneAudio=null, cloneOffUntil=0;
+function splitChunks(t){
+  var s=t.match(/[^.!?。！？…]+[.!?。！？…]*\s*/g)||[t], out=[], cur="";
+  s.forEach(function(x){ if(cur&&(cur+x).length>240){out.push(cur.trim());cur=x} else cur+=x });
+  if(cur.trim())out.push(cur.trim());
+  return out.slice(0,3);
+}
+function proxyTts(url,text,l,signal){
+  return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text,lang:l}),signal:signal})
+    .then(function(r){if(!r.ok)throw new Error("http");return r.blob()})
+    .then(function(b){return URL.createObjectURL(b)});
+}
+function hfCall(text,l,signal){
+  var base=CFG("TTS_ENDPOINT").replace(/\/$/,"");
+  if(!/hf\.space/.test(base))return proxyTts(base,text,l,signal);   /* proxy propio (/tts) */
+  return fetch(base+"/gradio_api/call/tts",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:[text,l]}),signal:signal})
+    .then(function(r){if(!r.ok)throw new Error("http");return r.json()})
+    .then(function(j){return fetch(base+"/gradio_api/call/tts/"+j.event_id,{signal:signal})})
+    .then(function(r){if(!r.ok)throw new Error("http");return r.text()})
+    .then(function(txt){
+      var m=txt.match(/event: complete\s*\r?\ndata: (.*)/); if(!m)throw new Error("fail");
+      var f=JSON.parse(m[1])[0]; var u=f&&(f.url||(f.path&&base+"/gradio_api/file="+f.path)); if(!u)throw new Error("nofile"); return u;
+    });
+}
+function playUrl(u){return new Promise(function(res,rej){var a=new Audio(u);cloneAudio=a;a.onended=res;a.onerror=rej;var p=a.play();if(p&&p.catch)p.catch(rej)})}
+function cloneSpeak(clean){
+  if(!CFG("TTS_ENDPOINT")||Date.now()<cloneOffUntil)return false;
+  var my=++cloneSeq, chunks=splitChunks(clean), l=lang, ctl=new AbortController(); cloneCtl=ctl;
+  var tmo=setTimeout(function(){try{ctl.abort()}catch(e){}},45000);
+  var proms=chunks.map(function(c){return hfCall(c,l,ctl.signal)});
+  proms.forEach(function(p){p.catch(function(){})});
+  proms[0].then(function(u){
+    clearTimeout(tmo); if(my!==cloneSeq)return;
+    mouth(true);
+    var chain=playUrl(u);
+    proms.slice(1).forEach(function(p){chain=chain.then(function(){if(my!==cloneSeq)throw 0;return p}).then(function(u2){if(my!==cloneSeq)throw 0;return playUrl(u2)})});
+    return chain.catch(function(){}).then(function(){if(my===cloneSeq)mouth(false)});
+  }).catch(function(){
+    clearTimeout(tmo); if(my!==cloneSeq)return;
+    cloneOffUntil=Date.now()+300000;   /* 5 min con la voz del navegador antes de reintentar */
+    speakLocal(clean);
+  });
+  return true;
+}
+
+/* --- micrófono --- */
+function setListenUI(on){
+  inp.placeholder=on?vx().vlisten:T().ph;
+  var b=$("vchat"); b.classList.toggle("on",vOn);
+  var m=$("mic"); if(m&&!(window.claude&&window.claude.use))m.textContent=(on&&!listenAuto)?"■":"🎤";
+}
+function listen(auto){
+  if(!SRec||listening)return;
+  if(auto&&(!vOn||busy||speaking||safeNoVoice()))return;
+  var r=new SRec(); r.lang=T().lang; r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
+  var finalT=""; listening=true; listenAuto=!!auto; rec=r; setListenUI(true);
+  r.onresult=function(e){var s="";for(var i=e.resultIndex;i<e.results.length;i++){s+=e.results[i][0].transcript;if(e.results[i].isFinal)finalT+=e.results[i][0].transcript}inp.value=finalT||s};
+  r.onerror=function(e){ if(e&&(e.error==="not-allowed"||e.error==="service-not-allowed")){add("sys",vx().vdeny);endV()} };
+  r.onend=function(){
+    listening=false;rec=null;setListenUI(false);
+    var t=(finalT||"").trim();
+    if(auto){
+      if(vOn&&t){noHear=0;inp.value=t;send()}
+      else if(vOn){noHear++;inp.value="";if(noHear>=3){add("sys",vx().vnone);endV()}}
+    } else if(t){inp.value=t;inp.focus()}
+  };
+  try{r.start()}catch(e){listening=false;setListenUI(false)}
+}
+function safeNoVoice(){return false}
+function stopListen(hard){try{rec&&(hard?rec.abort():rec.stop())}catch(e){}}
+function endV(){
+  vOn=false; clearInterval(vWatch); vWatch=null;
+  stopListen(true); stopSpeak(); setListenUI(false);
+  var b=$("vchat"); b.textContent=vx().vbtn; b.setAttribute("aria-pressed","false");
+}
+function startV(){
+  if(!started||vOn)return;
+  vOn=true; voiceOn=true; noHear=0;
+  $("voiceT").setAttribute("aria-pressed","true");
+  var b=$("vchat"); b.textContent=vx().vstop; b.setAttribute("aria-pressed","true");
+  add("sys",vx().vnote);
+  /* vigía: cuando Neuro Cian termina de hablar y no hay nada pendiente, vuelve a escuchar */
+  vWatch=setInterval(function(){ if(vOn&&!listening&&!busy&&!speaking&&Date.now()-lastEnd>700&&!timeUp())listen(true) },700);
+  lastEnd=Date.now();
+}
+function voiceInit(){
+  var b=$("vchat"); if(!SRec)return;
+  b.hidden=false; b.textContent=vx().vbtn;
+  b.addEventListener("click",function(){ if(vOn)endV(); else startV() });
+  if(!(window.claude&&window.claude.use)){
+    var m=$("mic"); m.hidden=false;
+    m.addEventListener("click",function(){ if(listening&&!listenAuto)stopListen(false); else if(!listening)listen(false) });
+  }
+}
+function vLabel(){var b=$("vchat");if(b)b.textContent=vOn?vx().vstop:vx().vbtn}
 function gotoStage(i,silent){
   stage=i; renderStages(); renderDock();
   if(silent&&i===3){showPaz();return}
@@ -1047,7 +1175,7 @@ function applyLang(){
   $("sub").textContent=t.sub; inp.placeholder=t.ph; $("send").textContent=t.send; $("foot").textContent=t.foot;
   $("timer").title=t.ex.timer;
   var g=t.gate; $("g-h").textContent=g.h;$("g-p").textContent=g.p;$("g-p2").textContent=g.p2;$("g-c1").textContent=g.c1;$("g-c2").textContent=g.c2;$("go").textContent=g.go;$("g-n").textContent=g.n;
-  renderStages(); renderDock();
+  renderStages(); renderDock(); if(typeof vLabel==="function")vLabel();
 }
 $("voiceT").addEventListener("click",function(){voiceOn=!voiceOn;$("voiceT").setAttribute("aria-pressed",voiceOn);if(!voiceOn)stopSpeak();else{var h=hist.length?null:null}});
 $("sosT").addEventListener("click",function(){showSos(false)});
@@ -1070,14 +1198,14 @@ if(window.claude&&window.claude.use){
     mic.addEventListener("click",function(){ if(mic.textContent==="■"){d.stop().catch(function(){})} else {base=inp.value?inp.value+" ":"";d.start().catch(function(){})} });
   }).catch(function(){});
 }
-window.IAD={setLang:function(l){if(L[l]){lang=l;applyLang()}},stopAll:function(){stopSpeak();stopSounds();try{vid.pause()}catch(e){}}};
-loadUsed(); renderTimer(); applyLang();
+window.IAD={setLang:function(l){if(L[l]){lang=l;applyLang()}},stopAll:function(){endV();stopSpeak();stopSounds();try{vid.pause()}catch(e){}}};
+loadUsed(); renderTimer(); applyLang(); voiceInit();
 if(timeUp()){ $("go").addEventListener("click",function(){setTimeout(function(){add("sys",T().over);gotoStage(3,true)},50)}); }
 })();
 
 window.IAD_VOICE_CLIPS=window.IAD_VOICE_CLIPS||{};
 /* ===== Lógica de la página ===== */
-var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"",AI_ENDPOINT:"https://ia-desahogo-ia.onrender.com"}; /* FORM_ENDPOINT: URL de un servicio de formularios/correo (Brevo, Formspree, Google Apps Script). Vacío = usa la base de datos de esta página si está disponible. */
+var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"",AI_ENDPOINT:"https://ia-desahogo-ia.onrender.com",TTS_ENDPOINT:"https://ia-desahogo-ia.onrender.com/tts"}; /* FORM_ENDPOINT: URL de un servicio de formularios/correo (Brevo, Formspree, Google Apps Script). Vacío = usa la base de datos de esta página si está disponible. */
 (function(){
   var lang="es",country="CO",seq=[],pos=0,state="idle",cur=0,topicsSel=[];
   var $=function(i){return document.getElementById(i)};
