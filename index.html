@@ -904,12 +904,12 @@ function playClip(text){
    - Voz de respuesta: 1) clip oficial si existe, 2) voz clonada por CONFIG.TTS_ENDPOINT (Space de Hugging Face),
      3) voz del navegador como respaldo. Si la voz clonada falla o tarda, se usa la del navegador sin cortar la charla. */
 var EXV={
- es:{vbtn:"🎙 Hablar con voz",vstop:"■ Terminar voz",vnote:"Modo voz activado. Tu navegador convierte tu voz en texto (en Chrome lo procesa Google). Habla cuando el cuadro diga «Escuchando…». Puedes terminar cuando quieras.",vlisten:"Escuchando…",vdeny:"No pude usar el micrófono. Revisa el permiso del navegador o escribe.",vnone:"No te escuché. Toca «Hablar con voz» cuando quieras seguir."},
- en:{vbtn:"🎙 Talk with voice",vstop:"■ End voice",vnote:"Voice mode is on. Your browser turns your voice into text (in Chrome, Google processes it). Speak when the box says “Listening…”. You can stop any time.",vlisten:"Listening…",vdeny:"I couldn't use the microphone. Check the browser permission or type instead.",vnone:"I didn't hear you. Tap “Talk with voice” whenever you want to continue."},
- zh:{vbtn:"🎙 语音交流",vstop:"■ 结束语音",vnote:"语音模式已开启。你的浏览器会把语音转成文字（在 Chrome 中由 Google 处理）。当输入框显示“正在聆听…”时请说话。你可以随时结束。",vlisten:"正在聆听…",vdeny:"无法使用麦克风。请检查浏览器权限，或改用文字输入。",vnone:"没有听到你的声音。想继续时请点击“语音交流”。"},
- ar:{vbtn:"🎙 تحدّث بالصوت",vstop:"■ إنهاء الصوت",vnote:"وضع الصوت مفعّل. يحوّل متصفحك صوتك إلى نص (في Chrome تتم المعالجة لدى Google). تحدّث عندما يظهر «أستمع…». يمكنك الإنهاء في أي وقت.",vlisten:"أستمع…",vdeny:"تعذّر استخدام الميكروفون. تحقق من إذن المتصفح أو اكتب.",vnone:"لم أسمعك. اضغط «تحدّث بالصوت» عندما تريد المتابعة."},
- hi:{vbtn:"🎙 आवाज़ में बात करें",vstop:"■ आवाज़ बंद करें",vnote:"आवाज़ मोड चालू है। आपका ब्राउज़र आपकी आवाज़ को टेक्स्ट में बदलता है (Chrome में इसे Google प्रोसेस करता है)। जब बॉक्स में «सुन रही हूँ…» दिखे तब बोलें। आप कभी भी रोक सकते हैं।",vlisten:"सुन रही हूँ…",vdeny:"माइक्रोफ़ोन का उपयोग नहीं हो सका। ब्राउज़र की अनुमति जाँचें या टाइप करें।",vnone:"मैंने आपको नहीं सुना। जारी रखना हो तो «आवाज़ में बात करें» दबाएँ।"},
- ru:{vbtn:"🎙 Говорить голосом",vstop:"■ Закончить голос",vnote:"Голосовой режим включён. Браузер превращает вашу речь в текст (в Chrome это делает Google). Говорите, когда в поле написано «Слушаю…». Можно остановить в любой момент.",vlisten:"Слушаю…",vdeny:"Не удалось использовать микрофон. Проверьте разрешение в браузере или напишите текстом.",vnone:"Я вас не услышала. Нажмите «Говорить голосом», когда захотите продолжить."}
+ es:{vfail:"La voz no está disponible ahora. Te sigo respondiendo por escrito.",vbtn:"🎙 Hablar con voz",vstop:"■ Terminar voz",vnote:"Modo voz activado. Tu navegador convierte tu voz en texto (en Chrome lo procesa Google). Habla cuando el cuadro diga «Escuchando…». Puedes terminar cuando quieras.",vlisten:"Escuchando…",vdeny:"No pude usar el micrófono. Revisa el permiso del navegador o escribe.",vnone:"No te escuché. Toca «Hablar con voz» cuando quieras seguir."},
+ en:{vfail:"The voice is not available right now. I will keep answering in writing.",vbtn:"🎙 Talk with voice",vstop:"■ End voice",vnote:"Voice mode is on. Your browser turns your voice into text (in Chrome, Google processes it). Speak when the box says “Listening…”. You can stop any time.",vlisten:"Listening…",vdeny:"I couldn't use the microphone. Check the browser permission or type instead.",vnone:"I didn't hear you. Tap “Talk with voice” whenever you want to continue."},
+ zh:{vfail:"语音暂时不可用。我会继续用文字回复你。",vbtn:"🎙 语音交流",vstop:"■ 结束语音",vnote:"语音模式已开启。你的浏览器会把语音转成文字（在 Chrome 中由 Google 处理）。当输入框显示“正在聆听…”时请说话。你可以随时结束。",vlisten:"正在聆听…",vdeny:"无法使用麦克风。请检查浏览器权限，或改用文字输入。",vnone:"没有听到你的声音。想继续时请点击“语音交流”。"},
+ ar:{vfail:"الصوت غير متاح الآن. سأواصل الرد كتابةً.",vbtn:"🎙 تحدّث بالصوت",vstop:"■ إنهاء الصوت",vnote:"وضع الصوت مفعّل. يحوّل متصفحك صوتك إلى نص (في Chrome تتم المعالجة لدى Google). تحدّث عندما يظهر «أستمع…». يمكنك الإنهاء في أي وقت.",vlisten:"أستمع…",vdeny:"تعذّر استخدام الميكروفون. تحقق من إذن المتصفح أو اكتب.",vnone:"لم أسمعك. اضغط «تحدّث بالصوت» عندما تريد المتابعة."},
+ hi:{vfail:"अभी आवाज़ उपलब्ध नहीं है। मैं लिखकर जवाब देती रहूँगी।",vbtn:"🎙 आवाज़ में बात करें",vstop:"■ आवाज़ बंद करें",vnote:"आवाज़ मोड चालू है। आपका ब्राउज़र आपकी आवाज़ को टेक्स्ट में बदलता है (Chrome में इसे Google प्रोसेस करता है)। जब बॉक्स में «सुन रही हूँ…» दिखे तब बोलें। आप कभी भी रोक सकते हैं।",vlisten:"सुन रही हूँ…",vdeny:"माइक्रोफ़ोन का उपयोग नहीं हो सका। ब्राउज़र की अनुमति जाँचें या टाइप करें।",vnone:"मैंने आपको नहीं सुना। जारी रखना हो तो «आवाज़ में बात करें» दबाएँ।"},
+ ru:{vfail:"Голос сейчас недоступен. Я продолжу отвечать письменно.",vbtn:"🎙 Говорить голосом",vstop:"■ Закончить голос",vnote:"Голосовой режим включён. Браузер превращает вашу речь в текст (в Chrome это делает Google). Говорите, когда в поле написано «Слушаю…». Можно остановить в любой момент.",vlisten:"Слушаю…",vdeny:"Не удалось использовать микрофон. Проверьте разрешение в браузере или напишите текстом.",vnone:"Я вас не услышала. Нажмите «Говорить голосом», когда захотите продолжить."}
 };
 Object.keys(EXV).forEach(function(k){Object.assign(EX[k],EXV[k])});
 
@@ -923,12 +923,11 @@ function spkBegin(){speaking=true;clearTimeout(spkDog);spkDog=setTimeout(functio
 function spkState(on){ if(on){speaking=true;clearTimeout(spkDog)} else {speaking=false;lastEnd=Date.now();clearTimeout(spkDog)} }
 
 /* --- voz neuronal: proxy propio (/tts, Gemini) o Space de Hugging Face con voz clonada (API de Gradio) --- */
-var cloneSeq=0, cloneCtl=null, cloneAudio=null, cloneOffUntil=0;
-function splitChunks(t){
-  var s=t.match(/[^.!?。！？…]+[.!?。！？…]*\s*/g)||[t], out=[], cur="";
-  s.forEach(function(x){ if(cur&&(cur+x).length>240){out.push(cur.trim());cur=x} else cur+=x });
-  if(cur.trim())out.push(cur.trim());
-  return out.slice(0,3);
+var cloneSeq=0, cloneCtl=null, cloneAudio=null, failShown=false;
+function trimVoice(t){
+  if(t.length<=900)return t;
+  var c=t.slice(0,900), k=Math.max(c.lastIndexOf(". "),c.lastIndexOf("? "),c.lastIndexOf("! "),c.lastIndexOf("。"),c.lastIndexOf("… "));
+  return k>300?c.slice(0,k+1):c;
 }
 function proxyTts(url,text,l,signal){
   return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text,lang:l}),signal:signal})
@@ -948,22 +947,27 @@ function hfCall(text,l,signal){
     });
 }
 function playUrl(u){return new Promise(function(res,rej){var a=new Audio(u);cloneAudio=a;a.onended=res;a.onerror=rej;var p=a.play();if(p&&p.catch)p.catch(rej)})}
+/* UNA sola voz: si hay servidor de voz, SIEMPRE habla esa voz (un solo audio por respuesta).
+   Si falla, reintenta una vez; si vuelve a fallar, no cambia a otra voz: responde solo por escrito. */
 function cloneSpeak(clean){
-  if(!CFG("TTS_ENDPOINT")||Date.now()<cloneOffUntil)return false;
-  var my=++cloneSeq, chunks=splitChunks(clean), l=lang, ctl=new AbortController(); cloneCtl=ctl;
-  var tmo=setTimeout(function(){try{ctl.abort()}catch(e){}},45000);
-  var proms=chunks.map(function(c){return hfCall(c,l,ctl.signal)});
-  proms.forEach(function(p){p.catch(function(){})});
-  proms[0].then(function(u){
-    clearTimeout(tmo); if(my!==cloneSeq)return;
+  if(!CFG("TTS_ENDPOINT"))return false;
+  var my=++cloneSeq, l=lang, text=trimVoice(clean), ctl=new AbortController(); cloneCtl=ctl;
+  function attempt(ms){
+    var tmo=setTimeout(function(){try{ctl.abort()}catch(e){}},ms);
+    return hfCall(text,l,ctl.signal).then(function(u){clearTimeout(tmo);return u},function(e){clearTimeout(tmo);throw e});
+  }
+  attempt(60000).catch(function(e){
+    if(my!==cloneSeq)throw e;
+    ctl=new AbortController(); cloneCtl=ctl;
+    return new Promise(function(r){setTimeout(r,1500)}).then(function(){return attempt(40000)});
+  }).then(function(u){
+    if(my!==cloneSeq)return;
     mouth(true);
-    var chain=playUrl(u);
-    proms.slice(1).forEach(function(p){chain=chain.then(function(){if(my!==cloneSeq)throw 0;return p}).then(function(u2){if(my!==cloneSeq)throw 0;return playUrl(u2)})});
-    return chain.catch(function(){}).then(function(){if(my===cloneSeq)mouth(false)});
+    return playUrl(u).catch(function(){}).then(function(){if(my===cloneSeq)mouth(false)});
   }).catch(function(){
-    clearTimeout(tmo); if(my!==cloneSeq)return;
-    cloneOffUntil=Date.now()+300000;   /* 5 min con la voz del navegador antes de reintentar */
-    speakLocal(clean);
+    if(my!==cloneSeq)return;
+    mouth(false);
+    if(!failShown){failShown=true;add("sys",vx().vfail)}
   });
   return true;
 }
