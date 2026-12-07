@@ -201,7 +201,7 @@ section[id]{scroll-margin-top:84px}
 footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
 [dir=rtl] .about{direction:rtl}
 #appx .vrow{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
-#appx #x_pulse{font-size:.92rem;padding:9px 14px}
+#appx #x_pulse,#appx #x_voicem{font-size:.92rem;padding:9px 14px}
 #appx .pz-ov{position:absolute;inset:0;z-index:7;background:var(--bg);display:grid;align-content:start;justify-items:center;gap:10px;padding:16px;overflow:auto;color:var(--fg)}
 #appx .pz-top{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%}
 #appx .pz-top h3{margin:0}
@@ -291,7 +291,7 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
       <div class="log" id="x_log" aria-live="polite"></div>
       <div>
         <div id="x_dock"></div>
-        <div class="vrow"><button class="btn ghost" id="x_vchat" hidden aria-pressed="false"></button><button class="btn ghost" id="x_pulse" hidden></button></div>
+        <div class="vrow"><button class="btn ghost" id="x_vchat" hidden aria-pressed="false"></button><button class="btn ghost" id="x_pulse" hidden></button><button class="btn ghost" id="x_voicem" hidden></button></div>
         <div class="composer">
           <textarea id="x_inp" rows="1" maxlength="1500" placeholder="Escribe aquí…" aria-label="Tu mensaje"></textarea>
           <button class="btn ghost" id="x_mic" hidden aria-label="Dictar">🎤</button>
@@ -1334,6 +1334,158 @@ function pulseStart(){
   }).catch(function(){PU.go.disabled=false;PU.st.textContent="";PU.msg.textContent=vx().pnocam});
 }
 window.addEventListener("pagehide",pulseStop);
+/* ===== Medidor de voz (micrófono del celular) + esfera "aura" =====
+   Todo ocurre en el teléfono: solo se miden volumen, ritmo y tono mientras hablas; NO se graba ni se envía audio.
+   No detecta emociones ni diagnostica: compara el ritmo y el tono de tu voz contigo misma, antes y después de desahogarte. */
+var VM={
+ es:{b:"🎙️ Medir mi voz",t:"Medir mi voz",i1:"Cuéntame en voz alta cómo te sientes, con tus palabras, durante unos 20 segundos.",i2:"Busca un lugar tranquilo y habla con naturalidad. No se graba nada.",go:"Empezar",close:"Cerrar",perm:"Permite el micrófono cuando el navegador te lo pida.",nomic:"No pude abrir el micrófono. Revisa el permiso del navegador.",listen:"Te escucho… quedan ",s:" s",few:"Escuché muy poca voz. Repite hablando un poco más fuerte y más cerca del micrófono.",
+  before:"Antes",after:"Después",lvl:["Voz pausada","Voz con ritmo medio","Voz acelerada"],act:"Activación de la voz",
+  down:"Tu voz suena más pausada que al principio.",up:"Tu voz suena más acelerada que al principio.",same:"Tu voz suena parecida a la primera vez.",first:"Guardé esta primera medida como «Antes». Cuando termines de desahogarte, mide otra vez para comparar.",again:"Medir de nuevo",
+  how:"Cómo leerlo: mide qué tan rápido hablas, cuánto cambia tu volumen y tu tono, y cuántas pausas haces. Una voz pausada suele acompañar un cuerpo más calmado; una voz acelerada, más tensión o emoción intensa. Cambia mucho de persona a persona, así que compárala solo contigo.",
+  dis:"Es una estimación orientativa. No detecta emociones, no es un aparato médico ni un diagnóstico. El audio no se graba ni se envía a ningún lugar."},
+ en:{b:"🎙️ Measure my voice",t:"Measure my voice",i1:"Tell me out loud how you feel, in your own words, for about 20 seconds.",i2:"Find a quiet place and speak naturally. Nothing is recorded.",go:"Start",close:"Close",perm:"Allow the microphone when your browser asks.",nomic:"I couldn't open the microphone. Check your browser's permission.",listen:"I'm listening… left: ",s:" s",few:"I heard very little voice. Try again, speaking a bit louder and closer to the microphone.",
+  before:"Before",after:"After",lvl:["Slow, calm voice","Medium-paced voice","Fast, activated voice"],act:"Voice activation",
+  down:"Your voice sounds calmer than at the start.",up:"Your voice sounds more activated than at the start.",same:"Your voice sounds similar to the first time.",first:"I saved this first reading as “Before”. When you finish letting it out, measure again to compare.",again:"Measure again",
+  how:"How to read it: it measures how fast you speak, how much your volume and pitch change, and how many pauses you make. A slow voice usually goes with a calmer body; a fast voice, with more tension or intense emotion. It varies a lot between people, so compare it only with yourself.",
+  dis:"This is a rough estimate. It does not detect emotions, is not a medical device and is not a diagnosis. Audio is not recorded or sent anywhere."},
+ zh:{b:"🎙️ 测量我的声音",t:"测量我的声音",i1:"请用你自己的话，大声说出你现在的感受，大约 20 秒。",i2:"找一个安静的地方，自然地说话。不会录音。",go:"开始",close:"关闭",perm:"浏览器询问时，请允许使用麦克风。",nomic:"无法打开麦克风。请检查浏览器权限。",listen:"我在听……剩余 ",s:" 秒",few:"听到的声音太少。请再说一次，声音大一点、离麦克风近一点。",
+  before:"之前",after:"之后",lvl:["语速平缓","语速适中","语速较快"],act:"声音的激活程度",
+  down:"你的声音比一开始更平缓了。",up:"你的声音比一开始更急促了。",same:"你的声音和第一次差不多。",first:"我把第一次测量保存为“之前”。倾诉完之后，再测一次进行比较。",again:"再测一次",
+  how:"如何解读：它测量你说话的快慢、音量和音调的变化，以及停顿的多少。平缓的声音通常对应更放松的身体；急促的声音则可能意味着更紧张或情绪强烈。个体差异很大，只和你自己比较即可。",
+  dis:"这只是大致估计。它不能识别情绪，不是医疗设备，也不是诊断。音频不会被录制或发送到任何地方。"},
+ ar:{b:"🎙️ قِس صوتي",t:"قِس صوتي",i1:"قل بصوت عالٍ كيف تشعر بكلماتك أنت، لمدة 20 ثانية تقريبًا.",i2:"اختر مكانًا هادئًا وتحدّث بطبيعية. لا يتم تسجيل أي شيء.",go:"ابدأ",close:"إغلاق",perm:"اسمح بالميكروفون عندما يطلب المتصفح ذلك.",nomic:"تعذّر فتح الميكروفون. تحقّق من إذن المتصفح.",listen:"أنا أسمعك… تبقّى ",s:" ث",few:"سمعتُ صوتًا قليلًا جدًا. أعد المحاولة بصوت أعلى قليلًا وأقرب إلى الميكروفون.",
+  before:"قبل",after:"بعد",lvl:["صوت هادئ وبطيء","صوت متوسط الإيقاع","صوت سريع ومنفعل"],act:"درجة نشاط الصوت",
+  down:"صوتك الآن أهدأ مما كان في البداية.",up:"صوتك الآن أسرع مما كان في البداية.",same:"صوتك يشبه المرة الأولى.",first:"حفظتُ هذا القياس الأول كـ«قبل». عندما تنتهي من التفريغ، قِس مرة أخرى للمقارنة.",again:"قِس مرة أخرى",
+  how:"كيف تقرأه: يقيس سرعة كلامك ومقدار تغيّر شدة صوتك ونبرته وعدد توقفاتك. الصوت الهادئ يرافق عادةً جسدًا أهدأ، والصوت السريع توترًا أو انفعالًا أشد. يختلف كثيرًا من شخص لآخر، فقارنه بنفسك فقط.",
+  dis:"هذا تقدير تقريبي. لا يكشف المشاعر وليس جهازًا طبيًا ولا تشخيصًا. لا يُسجَّل الصوت ولا يُرسل إلى أي مكان."},
+ hi:{b:"🎙️ मेरी आवाज़ मापें",t:"मेरी आवाज़ मापें",i1:"अपने शब्दों में ज़ोर से बताइए कि आप कैसा महसूस कर रहे हैं, लगभग 20 सेकंड तक।",i2:"शांत जगह चुनें और सहजता से बोलें। कुछ भी रिकॉर्ड नहीं होता।",go:"शुरू करें",close:"बंद करें",perm:"ब्राउज़र पूछे तो माइक्रोफ़ोन की अनुमति दें।",nomic:"माइक्रोफ़ोन नहीं खुल सका। ब्राउज़र की अनुमति जाँचें।",listen:"मैं सुन रही हूँ… बाकी ",s:" से.",few:"आवाज़ बहुत कम सुनाई दी। थोड़ा ज़ोर से और माइक्रोफ़ोन के पास बोलकर फिर कोशिश करें।",
+  before:"पहले",after:"बाद में",lvl:["धीमी, शांत आवाज़","मध्यम गति की आवाज़","तेज़, उत्तेजित आवाज़"],act:"आवाज़ की सक्रियता",
+  down:"आपकी आवाज़ शुरुआत से ज़्यादा शांत लग रही है।",up:"आपकी आवाज़ शुरुआत से ज़्यादा तेज़ लग रही है।",same:"आपकी आवाज़ पहली बार जैसी ही लग रही है।",first:"मैंने यह पहली माप «पहले» के रूप में सहेजी है। मन हल्का करने के बाद तुलना के लिए फिर से मापें।",again:"फिर से मापें",
+  how:"कैसे समझें: यह मापता है कि आप कितनी तेज़ बोलते हैं, आपकी आवाज़ का volume और स्वर कितना बदलता है, और आप कितने विराम लेते हैं। धीमी आवाज़ अक्सर शांत शरीर के साथ होती है; तेज़ आवाज़ अधिक तनाव या तीव्र भावना के साथ। यह लोगों में बहुत अलग होती है, इसलिए सिर्फ़ अपने आप से तुलना करें।",
+  dis:"यह मोटा अनुमान है। यह भावनाओं को नहीं पहचानता, चिकित्सा उपकरण या निदान नहीं है। ऑडियो न रिकॉर्ड होता है न कहीं भेजा जाता।"},
+ ru:{b:"🎙️ Измерить голос",t:"Измерить голос",i1:"Расскажите вслух своими словами, как вы себя чувствуете, около 20 секунд.",i2:"Найдите тихое место и говорите естественно. Ничего не записывается.",go:"Начать",close:"Закрыть",perm:"Разрешите микрофон, когда браузер спросит.",nomic:"Не удалось открыть микрофон. Проверьте разрешение в браузере.",listen:"Я слушаю… осталось ",s:" с",few:"Слышно слишком мало голоса. Повторите, говоря громче и ближе к микрофону.",
+  before:"До",after:"После",lvl:["Спокойный, медленный голос","Голос среднего темпа","Быстрый, возбуждённый голос"],act:"Активация голоса",
+  down:"Ваш голос звучит спокойнее, чем в начале.",up:"Ваш голос звучит более возбуждённо, чем в начале.",same:"Ваш голос звучит так же, как в первый раз.",first:"Я сохранила это первое измерение как «До». Когда выговоритесь, измерьте снова для сравнения.",again:"Измерить снова",
+  how:"Как читать: измеряется, как быстро вы говорите, насколько меняются громкость и тон и сколько пауз вы делаете. Медленный голос обычно сопутствует более спокойному телу, быстрый — напряжению или сильной эмоции. У разных людей это сильно отличается, поэтому сравнивайте только с собой.",
+  dis:"Это приблизительная оценка. Она не определяет эмоции, не является медицинским прибором или диагнозом. Звук не записывается и никуда не отправляется."}
+};
+function vm(){return VM[lang]||VM.es}
+
+/* --- análisis (función pura): frames=[{rms,f0}] cada 50 ms. Devuelve activación 0..1 --- */
+function voiceAnalyze(fr){
+  var n=fr.length; if(n<60)return {ok:false};
+  var rs=fr.map(function(f){return f.rms}).sort(function(a,b){return a-b});
+  var floor=Math.max(rs[Math.floor(n*0.2)],0.0008), thr=Math.max(floor*3,0.006), i;
+  var act=fr.map(function(f){return f.rms>thr});
+  var nAct=act.filter(Boolean).length, voiced=fr.filter(function(f,k){return act[k]&&f.f0>0});
+  if(nAct<80||voiced.length<50)return {ok:false,speech:nAct*0.05};
+  /* ritmo: picos de la envolvente (≈ sílabas) por segundo hablado */
+  var env=[];for(i=0;i<n;i++){var a=(fr[Math.max(0,i-1)].rms+fr[i].rms+fr[Math.min(n-1,i+1)].rms)/3;env.push(a)}
+  var srt=env.slice().sort(function(a,b){return a-b}),p90=srt[Math.floor(n*0.9)],pk=0,last=-9;
+  for(i=2;i<n-2;i++){if(env[i]>thr*1.5&&env[i]>0.45*p90&&env[i]>=env[i-1]&&env[i]>env[i+1]&&env[i]>env[i-2]&&env[i]>=env[i+2]&&i-last>=3){pk++;last=i}}
+  var rate=pk/(nAct*0.05);
+  /* tono y volumen */
+  var st=voiced.map(function(f){return 12*Math.log(f.f0)/Math.LN2}),mu=st.reduce(function(s,v){return s+v},0)/st.length;
+  var pstd=Math.sqrt(st.reduce(function(s,v){return s+(v-mu)*(v-mu)},0)/st.length);
+  var db=fr.filter(function(f,k){return act[k]}).map(function(f){return 20*Math.log(f.rms)/Math.LN10}),md=db.reduce(function(s,v){return s+v},0)/db.length;
+  var dstd=Math.sqrt(db.reduce(function(s,v){return s+(v-md)*(v-md)},0)/db.length);
+  var pause=1-nAct/n;
+  function nm(x,a,b){return Math.max(0,Math.min(1,(x-a)/(b-a)))}
+  var A=0.45*nm(rate,2.5,6.5)+0.25*nm(pstd,1.5,5)+0.15*nm(dstd,3,9)+0.15*(1-nm(pause,0.1,0.5));
+  return {ok:true,a:Math.round(A*100)/100,rate:Math.round(rate*10)/10,pstd:Math.round(pstd*10)/10,pause:Math.round(pause*100)/100,speech:nAct*0.05};
+}
+/* tono fundamental por autocorrelación (80–400 Hz); 0 si no hay voz clara */
+function voiceF0(buf,sr){
+  var N=buf.length,minL=Math.floor(sr/400),maxL=Math.floor(sr/80),best=0,bl=0,e0=0,i,l;
+  for(i=0;i<N;i++)e0+=buf[i]*buf[i]; if(e0<1e-6)return 0;
+  var c=new Array(maxL+1);
+  for(l=minL-1;l<=maxL;l++){var s=0;for(i=0;i<N-l;i+=2)s+=buf[i]*buf[i+l];c[l]=s}
+  for(l=minL;l<maxL;l++){if(c[l]>c[l-1]&&c[l]>=c[l+1]&&c[l]>best){best=c[l];bl=l}}
+  return (best/(e0/2)>0.35&&bl)?sr/bl:0;
+}
+var VMS={before:null,after:null,ov:null,stream:null,ctx:null,run:0,timer:0,anim:0,live:0,lastA:null,res:null,msg:null,st:null,bar:null,go:null,cv:null};
+function vmLabel(){var b=$("voicem");if(b)b.textContent=vm().b}
+function vmInit(){
+  var b=$("voicem");if(!b)return;
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&(window.AudioContext||window.webkitAudioContext)))return;
+  b.hidden=false;b.addEventListener("click",vmOpen);vmLabel();
+}
+function vmStop(){
+  VMS.run++;clearInterval(VMS.timer);cancelAnimationFrame(VMS.anim);
+  try{VMS.stream&&VMS.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}
+  try{VMS.ctx&&VMS.ctx.close()}catch(e){}
+  VMS.stream=null;VMS.ctx=null;
+}
+function vmClose(){vmStop();if(VMS.ov&&VMS.ov.parentNode)VMS.ov.remove();VMS.ov=null}
+function vmOpen(){
+  if(VMS.ov)return;
+  var V=vm(),ov=el("div","pz-ov");ov.setAttribute("role","dialog");ov.setAttribute("aria-label",V.t);VMS.ov=ov;
+  var top=el("div","pz-top");top.appendChild(el("h3",null,V.t));
+  var cl=el("button","btn ghost",V.close);cl.type="button";cl.onclick=vmClose;top.appendChild(cl);ov.appendChild(top);
+  var cv=document.createElement("canvas");cv.width=440;cv.height=440;cv.setAttribute("aria-hidden","true");ov.appendChild(cv);
+  var st=el("div","pz-st","");st.setAttribute("aria-live","polite");ov.appendChild(st);
+  var bar=el("div","pz-bar");var bi=document.createElement("i");bar.appendChild(bi);ov.appendChild(bar);
+  ov.appendChild(el("p","note",V.i1+" "+V.i2+" "+V.perm));
+  var act=el("div","actions");act.style.justifyContent="center";
+  var go=el("button","btn",V.go);go.type="button";act.appendChild(go);ov.appendChild(act);
+  var res=el("div","pz-res");ov.appendChild(res);
+  var msg=el("p","note","");ov.appendChild(msg);
+  ov.appendChild(el("p","note",V.dis));
+  document.getElementById("appx").appendChild(ov);
+  VMS.cv=cv;VMS.st=st;VMS.bar=bi;VMS.res=res;VMS.msg=msg;VMS.go=go;
+  var t0=performance.now();
+  (function idle(){ if(!VMS.ov)return; if(!VMS.stream)drawAura(cv,performance.now()-t0,VMS.lastA==null?null:62+45*VMS.lastA,null); VMS.idle=requestAnimationFrame(idle)})();
+  vmRender();
+  go.onclick=vmStart;
+}
+function vmLevel(a){return a<0.35?0:(a<0.65?1:2)}
+function vmRender(){
+  var V=vm(),r=VMS.res;if(!r)return;r.innerHTML="";
+  function card(lbl,m){
+    var f=el("figure");var c=document.createElement("canvas");c.width=200;c.height=200;f.appendChild(c);
+    f.appendChild(el("figcaption",null,lbl));f.appendChild(el("strong",null,V.lvl[vmLevel(m.a)]));
+    f.appendChild(el("small",null,V.act+": "+Math.round(m.a*100)+" / 100"));
+    r.appendChild(f);var t0=performance.now();
+    (function loop(){ if(!c.isConnected)return; drawAura(c,performance.now()-t0,62+45*m.a,null); requestAnimationFrame(loop)})();
+  }
+  if(VMS.before)card(V.before,VMS.before);
+  if(VMS.after)card(V.after,VMS.after);
+  if(VMS.before||VMS.after){
+    var xp=el("div",null);xp.style.cssText="flex:1 1 100%;text-align:left;font-size:.92rem;line-height:1.5;margin:10px 0 0";xp.appendChild(el("p",null,V.how));r.appendChild(xp);
+  }
+  if(VMS.before&&VMS.after){
+    var d=VMS.after.a-VMS.before.a;
+    VMS.msg.textContent=Math.abs(d)<0.1?V.same:(d<0?V.down:V.up);VMS.go.textContent=V.again;
+  } else if(VMS.before){VMS.msg.textContent=V.first;VMS.go.textContent=V.go}
+  else VMS.msg.textContent="";
+}
+function vmStart(){
+  var V=vm(),my=++VMS.run;
+  VMS.go.disabled=true;VMS.msg.textContent="";VMS.bar.style.width="0";VMS.st.textContent=V.perm;
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false}).then(function(stream){
+    if(my!==VMS.run){stream.getTracks().forEach(function(t){t.stop()});return}
+    var AC=window.AudioContext||window.webkitAudioContext,ctx=new AC(),src=ctx.createMediaStreamSource(stream),an=ctx.createAnalyser();
+    an.fftSize=2048;src.connect(an);VMS.stream=stream;VMS.ctx=ctx;
+    var buf=new Float32Array(an.fftSize),fr=[],REC=20000,t0=performance.now(),sr=ctx.sampleRate;
+    VMS.timer=setInterval(function(){
+      if(my!==VMS.run)return;
+      an.getFloatTimeDomainData(buf);var s=0,i;for(i=0;i<buf.length;i++)s+=buf[i]*buf[i];var rms=Math.sqrt(s/buf.length);
+      fr.push({rms:rms,f0:rms>0.006?voiceF0(buf,sr):0});
+      VMS.live=Math.max(0,Math.min(1,rms*12));
+      var el_=performance.now()-t0;VMS.st.textContent=V.listen+Math.max(0,Math.ceil((REC-el_)/1000))+V.s;VMS.bar.style.width=Math.min(100,el_/REC*100)+"%";
+      if(el_>=REC)finish();
+    },50);
+    (function aura(){ if(my!==VMS.run)return; drawAura(VMS.cv,performance.now()-t0,VMS.lastA==null?70:62+45*VMS.lastA,VMS.live); VMS.anim=requestAnimationFrame(aura)})();
+    function finish(){
+      var res=voiceAnalyze(fr);
+      vmStop();VMS.go.disabled=false;VMS.bar.style.width="0";VMS.st.textContent="";
+      if(!res.ok){VMS.msg.textContent=V.few;VMS.go.textContent=V.go;vmRender();VMS.msg.textContent=V.few;return}
+      if(!VMS.before)VMS.before=res;else VMS.after=res;
+      VMS.lastA=res.a;vmRender();
+    }
+  }).catch(function(){VMS.go.disabled=false;VMS.st.textContent="";VMS.msg.textContent=vm().nomic});
+}
+window.addEventListener("pagehide",vmStop);
 function gotoStage(i,silent){
   stage=i; renderStages(); renderDock();
   if(silent&&i===2){showPaz();return}
@@ -1495,12 +1647,19 @@ inp.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.pr
 inp.addEventListener("input",function(){inp.style.height="auto";inp.style.height=Math.min(inp.scrollHeight,140)+"px"});
 
 /* ---------------- Controles superiores ---------------- */
+var AV_VID={es:"neuro-cian.mp4",en:"paso1-en.mp4",ar:"paso1-ar.mp4",ru:"paso1-ru.mp4",zh:"paso1-zh.mp4",hi:"neuro-cian.mp4"};
+function avatarLang(){
+  var want=AV_VID[lang]||AV_VID.es; if(vid.getAttribute("data-src")===want)return;
+  vid.setAttribute("data-src",want); vid.onerror=null;
+  if(want!==AV_VID.es)vid.onerror=function(){vid.onerror=null;vid.src=AV_VID.es+"#t=0.6";try{vid.load()}catch(e){}};   /* si falta el video del idioma, usa el original */
+  var was=!vid.paused; vid.src=want+"#t=0.6"; try{vid.load(); if(was){var p=vid.play();p&&p.catch&&p.catch(function(){})}}catch(e){}
+}
 function applyLang(){
-  var t=T();
+  avatarLang(); var t=T();
   $("sub").textContent=t.sub; inp.placeholder=t.ph; $("send").textContent=t.send; $("foot").textContent=t.foot;
   $("timer").title=t.ex.timer;
   var g=t.gate; $("g-h").textContent=g.h;$("g-p").textContent=g.p;$("g-p2").textContent=g.p2;$("g-c1").textContent=g.c1;$("g-c2").textContent=g.c2;$("go").textContent=g.go;$("g-n").textContent=g.n;
-  renderStages(); renderDock(); if(typeof vLabel==="function")vLabel();if(typeof pLabel==="function")pLabel();
+  renderStages(); renderDock(); if(typeof vLabel==="function")vLabel();if(typeof pLabel==="function")pLabel();if(typeof vmLabel==="function")vmLabel();
 }
 $("voiceT").addEventListener("click",function(){voiceOn=!voiceOn;$("voiceT").setAttribute("aria-pressed",voiceOn);if(!voiceOn)stopSpeak();else{var h=hist.length?null:null}});
 $("sosT").addEventListener("click",function(){showSos(false)});
@@ -1523,8 +1682,8 @@ if(window.claude&&window.claude.use){
     mic.addEventListener("click",function(){ if(mic.textContent==="■"){d.stop().catch(function(){})} else {base=inp.value?inp.value+" ":"";d.start().catch(function(){})} });
   }).catch(function(){});
 }
-window.IAD={setLang:function(l){if(L[l]){lang=l;applyLang()}},stopAll:function(){endV();pulseStop();stopSpeak();stopSounds();try{vid.pause()}catch(e){}}};
-loadUsed(); renderTimer(); applyLang(); voiceInit(); pulsoInit();
+window.IAD={setLang:function(l){if(L[l]){lang=l;applyLang()}},stopAll:function(){endV();pulseStop();vmStop();stopSpeak();stopSounds();try{vid.pause()}catch(e){}}};
+loadUsed(); renderTimer(); applyLang(); voiceInit(); pulsoInit(); vmInit();
 if(timeUp()){ $("go").addEventListener("click",function(){setTimeout(function(){add("sys",T().over);gotoStage(3,true)},50)}); }
 })();
 
