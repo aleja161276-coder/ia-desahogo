@@ -1589,7 +1589,16 @@ var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"",AI_ENDPOINT:"https://ia-desahogo-i
     $("f-consent-t").textContent=F.consent;$("f-privacy").textContent=F.privacy+(CONFIG.CONTACT_EMAIL?(" "+CONFIG.CONTACT_EMAIL):"");
     $("f-submit").textContent=F.submit;$("f-pdf").textContent=F.pdfOnly;
   }
+  var VID_ES=["neuro-cian.mp4","neuro-cian-2.mp4","neuro-cian-3.mp4"], VID_AR=["paso1-ar.mp4","paso3-ar.mp4","paso2-ar.mp4"];
+  function swapVideos(){
+    var set=lang==="ar"?"ar":"es";
+    if((vids[0].getAttribute("data-set")||"es")===set)return;
+    var was=state!=="idle", list=set==="ar"?VID_AR:VID_ES;
+    vids.forEach(function(v,i){v.pause();v.setAttribute("data-set",set);v.src=list[i]+"#t=0.6";try{v.load()}catch(e){}});
+    if(was){cur=0;vids.forEach(function(v,i){v.classList.toggle("on",i===0)});state="idle";pos=0}
+  }
   function applyLang(){
+    swapVideos();
     var t=T();var d=document.documentElement;d.lang=({zh:"zh-CN"})[lang]||lang;d.dir=t.dir;
     var n=$("name").value.trim().slice(0,30);var hi=t.hello(n);
     $("t-title").textContent=(hi?hi+" ":"")+t.title;$("t-lead").textContent=t.lead;$("t-name-l").textContent=t.nameL;$("name").placeholder=t.namePh;
