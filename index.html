@@ -1595,7 +1595,9 @@ var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"",AI_ENDPOINT:"https://ia-desahogo-i
     var set=VID_L[lang]?lang:"es";
     if((vids[0].getAttribute("data-set")||"es")===set)return;
     var was=state!=="idle", list=VID_L[set]||VID_ES;
-    vids.forEach(function(v,i){v.pause();v.setAttribute("data-set",set);v.src=list[i]+"#t=0.6";try{v.load()}catch(e){}});
+    vids.forEach(function(v,i){v.pause();v.setAttribute("data-set",set);v.onerror=null;
+      if(set!=="es")v.onerror=function(){v.onerror=null;v.src=VID_ES[i]+"#t=0.6";try{v.load()}catch(e){}};   /* si falta el video del idioma, se usa el original: nunca queda en blanco */
+      v.src=list[i]+"#t=0.6";try{v.load()}catch(e){}});
     if(was){cur=0;vids.forEach(function(v,i){v.classList.toggle("on",i===0)});state="idle";pos=0}
   }
   function applyLang(){
