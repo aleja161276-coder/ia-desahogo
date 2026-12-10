@@ -183,6 +183,7 @@ section[id]{scroll-margin-top:84px}
 .fmsg.bad{color:var(--fg);text-decoration:underline wavy var(--cian-vivo)}
 .btn[disabled]{opacity:.55;cursor:not-allowed}
 .posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.gcard{background:var(--surface);border-radius:22px;padding:12px;display:grid;gap:9px;align-content:start}.gcard img{width:100%;height:auto;border-radius:14px;display:block}.gcard h3{margin:0;font:700 1.15rem/1.25 var(--f-display)}.gcard .btn{text-decoration:none;text-align:center;display:block}.gcrisis{margin:0;font-size:.82rem;line-height:1.4;background:rgba(224,138,0,.15);border-radius:10px;padding:8px 10px}
 .post{border-radius:22px;padding:18px;display:grid;gap:10px;align-content:start;color:var(--qf)}
 .post.p1{background:var(--q1)}.post.p2{background:var(--q2)}.post.p3{background:var(--q3)}.post.p4{background:var(--q4)}
 .post h3{margin:0;font:700 1.2rem/1.25 var(--f-display)}
@@ -222,7 +223,7 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
 <div class="wrap">
   <header>
     <div class="brand">IA DESAHOGO <span>· con Neuro Cian</span></div>
-    <nav aria-label="Menu"><a href="#video" id="nav-vid">Video</a><a href="#hablar" id="nav-app">Hablar</a><a href="#suscribete" id="nav-news">Boletín</a><a href="#blog" id="nav-blog">Blog</a></nav>
+    <nav aria-label="Menu"><a href="#video" id="nav-vid">Video</a><a href="#hablar" id="nav-app">Hablar</a><a href="#guias" id="nav-guias">Guías</a><a href="#suscribete" id="nav-news">Boletín</a><a href="#blog" id="nav-blog">Blog</a></nav>
     <button class="chip" id="instbtn" type="button" hidden></button>
     <div id="langs" role="group" aria-label="Idioma / Language">
       <button class="chip" data-l="es" aria-pressed="true">Español</button><button class="chip" data-l="en" aria-pressed="false">English</button><button class="chip" data-l="zh" aria-pressed="false">中文</button><button class="chip" data-l="ar" aria-pressed="false">العربية</button><button class="chip" data-l="hi" aria-pressed="false">हिन्दी</button><button class="chip" data-l="ru" aria-pressed="false">Русский</button>
@@ -318,6 +319,22 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
     <p class="note" id="t-app-n"></p>
   </section>
 
+  <section id="guias">
+    <h2 id="g-h"></h2><p class="sub" id="g-s"></p>
+    <div class="gcards" id="g-cards"></div>
+    <div class="fcard" style="margin-top:16px">
+      <h3 id="g-rh" style="margin:0"></h3><p class="sub" id="g-rs" style="margin:0"></p>
+      <div class="fgrid">
+        <div><label class="l" for="g-name" id="g-name-l"></label><input id="g-name" type="text" maxlength="60" autocomplete="given-name"></div>
+        <div><label class="l" for="g-mail" id="g-mail-l"></label><input id="g-mail" type="email" maxlength="200" autocomplete="email" inputmode="email"></div>
+      </div>
+      <input id="g-web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <label class="chk"><input type="checkbox" id="g-consent"><span id="g-consent-t"></span></label>
+      <div class="row"><button class="btn" id="g-send" type="button"></button></div>
+      <div class="fmsg" id="g-msg" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
   <section id="suscribete">
     <div class="fcard">
       <h2 id="f-h"></h2><p class="sub" id="f-s" style="margin:0"></p>
@@ -378,7 +395,7 @@ TX.es={dir:"ltr",
   consent:"Autorizo el tratamiento de mi nombre y correo para enviarme artículos y guías de apoyo. Puedo pedir que los borren cuando quiera.",
   privacy:"Usaremos tus datos solo para este envío (Ley 1581 de 2012, Colombia). Tienes derecho a conocer, actualizar, rectificar y suprimir tus datos. No los compartimos con terceros.",
   submit:"Crear mi PDF y suscribirme",pdfOnly:"Solo descargar mi PDF (sin suscribirme)",ok:"¡Listo! Tu PDF se creó y se descargó. Tu suscripción quedó registrada.",okPdf:"¡Listo! Tu PDF se creó y se descargó.",noSave:"Tu PDF se descargó. El registro para el envío por correo todavía no está conectado en esta versión.",err:"Revisa tu nombre y un correo válido, y acepta la autorización.",pdfErr:"No pude crear el PDF ahora. Intenta de nuevo.",lang:"El PDF está disponible en español e inglés; usaremos español."},
- blog:{h:"Blog: información vital y guías de apoyo",s:"Datos de la OMS y del Ministerio de Salud de Colombia, y guías que puedes descargar.",dl:"Descargar guía",open:"Ver fuente oficial",src:"Fuente",lic:"Licencia CC BY-NC-SA 3.0 IGO (OMS). Se comparte tal cual, con atribución."},
+ blog:{h:"Blog: información vital y guías de apoyo",s:"Datos de la OMS y del Ministerio de Salud de Colombia, con enlaces a las fuentes oficiales.",dl:"Descargar guía",open:"Ver fuente oficial",src:"Fuente",lic:"Licencia CC BY-NC-SA 3.0 IGO (OMS). Se comparte tal cual, con atribución."},
  posts:[
   {h:"1 de cada 8 personas vive con un trastorno mental",t:"Según el Informe mundial sobre salud mental de la OMS, casi 1.000 millones de personas viven con un trastorno mental. Durante el primer año de la pandemia, la depresión y la ansiedad aumentaron un 25 %. La ansiedad y la depresión son los trastornos más frecuentes.",src:"OMS · Informe mundial sobre salud mental (panorama general)",g:[["guias/informe-mundial-salud-mental-panorama-OMS.pdf","Informe mundial (panorama) · PDF"],["guias/plan-accion-salud-mental-2013-2030-OMS.pdf","Plan de acción 2013-2030 · PDF"]]},
   {h:"La soledad también enferma",t:"Una de cada seis personas dijo sentirse sola entre 2014 y 2023, y se calcula que la soledad se asocia a más de 871.000 muertes al año. Conectar con otras personas es una forma de cuidarse.",src:"OMS · Comisión sobre Conexión Social",g:[["guias/loneliness-older-people-advocacy-brief-WHO.pdf","Soledad y aislamiento (inglés) · PDF"]]},
@@ -410,7 +427,7 @@ TX.en={dir:"ltr",
   consent:"I authorize the use of my name and email to send me articles and support guides. I can ask for them to be deleted at any time.",
   privacy:"We use your data only for this mailing (Colombian Law 1581 of 2012). You have the right to know, update, correct and delete your data. We don't share it with third parties.",
   submit:"Create my PDF and subscribe",pdfOnly:"Just download my PDF (no subscription)",ok:"Done! Your PDF was created and downloaded. Your subscription was recorded.",okPdf:"Done! Your PDF was created and downloaded.",noSave:"Your PDF was downloaded. Email delivery registration is not connected yet in this version.",err:"Check your name and a valid email, and accept the authorization.",pdfErr:"I couldn't create the PDF now. Please try again.",lang:""},
- blog:{h:"Blog: vital information and support guides",s:"Data from WHO and Colombia's Ministry of Health, and guides you can download.",dl:"Download guide",open:"See official source",src:"Source",lic:"License CC BY-NC-SA 3.0 IGO (WHO). Shared as is, with attribution."},
+ blog:{h:"Blog: vital information and support guides",s:"Data from WHO and Colombia's Ministry of Health, with links to the official sources.",dl:"Download guide",open:"See official source",src:"Source",lic:"License CC BY-NC-SA 3.0 IGO (WHO). Shared as is, with attribution."},
  posts:[
   {h:"1 in 8 people lives with a mental disorder",t:"According to WHO's World Mental Health Report, almost 1,000 million people live with a mental disorder. In the first year of the pandemic, depression and anxiety rose 25%. Anxiety and depression are the most common disorders.",src:"WHO · World Mental Health Report (overview)",g:[["guias/informe-mundial-salud-mental-panorama-OMS.pdf","World report (overview, Spanish) · PDF"],["guias/plan-accion-salud-mental-2013-2030-OMS.pdf","Action plan 2013-2030 (Spanish) · PDF"]]},
   {h:"Loneliness harms health too",t:"One in six people said they felt lonely between 2014 and 2023, and loneliness is linked to more than 871,000 deaths a year. Connecting with other people is a way of caring for yourself.",src:"WHO · Commission on Social Connection",g:[["guias/loneliness-older-people-advocacy-brief-WHO.pdf","Loneliness and isolation · PDF"]]},
@@ -442,7 +459,7 @@ TX.zh={dir:"ltr",
   consent:"我同意使用我的姓名和邮箱向我发送文章和支持指南。我可以随时要求删除。",
   privacy:"我们仅将你的数据用于此次发送（哥伦比亚 2012 年第 1581 号法）。你有权了解、更新、更正和删除你的数据。我们不会与第三方共享。",
   submit:"生成我的 PDF 并订阅",pdfOnly:"仅下载我的 PDF（不订阅）",ok:"完成！你的 PDF 已生成并下载，订阅已登记。",okPdf:"完成！你的 PDF 已生成并下载。",noSave:"你的 PDF 已下载。此版本尚未连接邮件发送登记。",err:"请检查姓名和有效邮箱，并勾选授权。",pdfErr:"暂时无法生成 PDF，请重试。",lang:"PDF 目前提供西班牙语和英语；将使用西班牙语。"},
- blog:{h:"博客：重要信息与支持指南",s:"来自世卫组织和哥伦比亚卫生部的数据，以及可下载的指南。",dl:"下载指南",open:"查看官方来源",src:"来源",lic:"CC BY-NC-SA 3.0 IGO 许可（世卫组织）。原样分享并注明出处。"},
+ blog:{h:"博客：重要信息与支持指南",s:"来自世卫组织和哥伦比亚卫生部的数据，并附官方来源链接。",dl:"下载指南",open:"查看官方来源",src:"来源",lic:"CC BY-NC-SA 3.0 IGO 许可（世卫组织）。原样分享并注明出处。"},
  posts:[
   {h:"每 8 人中就有 1 人患有精神障碍",t:"根据世卫组织《世界精神卫生报告》，近 10 亿人患有精神障碍。疫情第一年，抑郁和焦虑增加了 25%。焦虑和抑郁是最常见的障碍。",src:"世卫组织 · 世界精神卫生报告（概览）",g:[["guias/informe-mundial-salud-mental-panorama-OMS.pdf","世界报告（概览，西班牙语）· PDF"],["guias/plan-accion-salud-mental-2013-2030-OMS.pdf","行动计划 2013-2030（西班牙语）· PDF"]]},
   {h:"孤独也会损害健康",t:"2014 至 2023 年间，每 6 人中有 1 人表示感到孤独；孤独与每年超过 87.1 万人死亡有关。与他人建立联系是照顾自己的一种方式。",src:"世卫组织 · 社会联系委员会",g:[["guias/loneliness-older-people-advocacy-brief-WHO.pdf","孤独与社会隔离（英语）· PDF"]]},
@@ -474,7 +491,7 @@ TX.ar={dir:"rtl",
   consent:"أوافق على استخدام اسمي وبريدي لإرسال مقالات وأدلة دعم إليّ. يمكنني طلب حذفها في أي وقت.",
   privacy:"نستخدم بياناتك لهذا الإرسال فقط (القانون الكولومبي 1581 لسنة 2012). لك الحق في معرفة بياناتك وتحديثها وتصحيحها وحذفها. لا نشاركها مع أطراف ثالثة.",
   submit:"أنشئ ملف PDF واشترك",pdfOnly:"تنزيل ملف PDF فقط (دون اشتراك)",ok:"تم! أُنشئ ملف PDF ونُزّل وسُجّل اشتراكك.",okPdf:"تم! أُنشئ ملف PDF ونُزّل.",noSave:"نُزّل ملف PDF. تسجيل الإرسال بالبريد غير موصول بعد في هذه النسخة.",err:"تحقق من اسمك وبريد صالح ووافق على التفويض.",pdfErr:"تعذّر إنشاء الملف الآن. حاول مرة أخرى.",lang:"ملف PDF متاح بالإسبانية والإنجليزية؛ سنستخدم الإسبانية."},
- blog:{h:"المدوّنة: معلومات حيوية وأدلة دعم",s:"بيانات من منظمة الصحة العالمية ووزارة الصحة الكولومبية وأدلة يمكنك تنزيلها.",dl:"تنزيل الدليل",open:"المصدر الرسمي",src:"المصدر",lic:"ترخيص CC BY-NC-SA 3.0 IGO (منظمة الصحة العالمية). يُشارك كما هو مع الإسناد."},
+ blog:{h:"المدوّنة: معلومات حيوية وأدلة دعم",s:"بيانات من منظمة الصحة العالمية ووزارة الصحة الكولومبية، مع روابط المصادر الرسمية.",dl:"تنزيل الدليل",open:"المصدر الرسمي",src:"المصدر",lic:"ترخيص CC BY-NC-SA 3.0 IGO (منظمة الصحة العالمية). يُشارك كما هو مع الإسناد."},
  posts:[
   {h:"واحد من كل 8 أشخاص يعيش مع اضطراب نفسي",t:"وفق تقرير منظمة الصحة العالمية عن الصحة النفسية في العالم، يعيش قرابة مليار شخص مع اضطراب نفسي. وفي السنة الأولى من الجائحة ارتفع الاكتئاب والقلق بنسبة 25%. القلق والاكتئاب أكثر الاضطرابات شيوعًا.",src:"منظمة الصحة العالمية · تقرير الصحة النفسية في العالم (نظرة عامة)",g:[["guias/informe-mundial-salud-mental-panorama-OMS.pdf","التقرير العالمي (نظرة عامة، بالإسبانية) · PDF"],["guias/plan-accion-salud-mental-2013-2030-OMS.pdf","خطة العمل 2013-2030 (بالإسبانية) · PDF"]]},
   {h:"الوحدة تؤذي الصحة أيضًا",t:"قال شخص من كل ستة إنه شعر بالوحدة بين 2014 و2023، وترتبط الوحدة بأكثر من 871 ألف وفاة سنويًا. التواصل مع الآخرين طريقة للعناية بنفسك.",src:"منظمة الصحة العالمية · لجنة الترابط الاجتماعي",g:[["guias/loneliness-older-people-advocacy-brief-WHO.pdf","الوحدة والعزلة (بالإنجليزية) · PDF"]]},
@@ -506,7 +523,7 @@ TX.hi={dir:"ltr",
   consent:"मैं अपना नाम और ईमेल लेख और सहायता गाइड भेजने के लिए उपयोग करने की अनुमति देता/देती हूँ। मैं कभी भी इन्हें हटाने को कह सकता/सकती हूँ।",
   privacy:"हम आपका डेटा केवल इस मेल के लिए उपयोग करेंगे (कोलंबिया क़ानून 1581, 2012)। आपको अपना डेटा जानने, अपडेट, सुधारने और हटाने का अधिकार है। हम इसे किसी तीसरे पक्ष से साझा नहीं करते।",
   submit:"मेरा PDF बनाएँ और सदस्यता लें",pdfOnly:"सिर्फ़ मेरा PDF डाउनलोड करें (सदस्यता नहीं)",ok:"हो गया! आपका PDF बनकर डाउनलोड हो गया और सदस्यता दर्ज हो गई।",okPdf:"हो गया! आपका PDF बनकर डाउनलोड हो गया।",noSave:"आपका PDF डाउनलोड हो गया। ईमेल भेजने का पंजीकरण इस संस्करण में अभी जुड़ा नहीं है।",err:"अपना नाम, सही ईमेल जाँचें और अनुमति स्वीकार करें।",pdfErr:"अभी PDF नहीं बन सका। फिर से कोशिश करें।",lang:"PDF अभी स्पेनिश और अंग्रेज़ी में उपलब्ध है; स्पेनिश उपयोग होगी।"},
- blog:{h:"ब्लॉग: ज़रूरी जानकारी और सहायता गाइड",s:"WHO और कोलंबिया के स्वास्थ्य मंत्रालय के आँकड़े, और डाउनलोड करने योग्य गाइड।",dl:"गाइड डाउनलोड करें",open:"आधिकारिक स्रोत देखें",src:"स्रोत",lic:"CC BY-NC-SA 3.0 IGO लाइसेंस (WHO)। श्रेय के साथ जैसा है वैसा साझा।"},
+ blog:{h:"ब्लॉग: ज़रूरी जानकारी और सहायता गाइड",s:"WHO और कोलंबिया के स्वास्थ्य मंत्रालय के आँकड़े, और आधिकारिक स्रोतों के लिंक।",dl:"गाइड डाउनलोड करें",open:"आधिकारिक स्रोत देखें",src:"स्रोत",lic:"CC BY-NC-SA 3.0 IGO लाइसेंस (WHO)। श्रेय के साथ जैसा है वैसा साझा।"},
  posts:[
   {h:"हर 8 में से 1 व्यक्ति किसी मानसिक विकार के साथ जी रहा है",t:"WHO की विश्व मानसिक स्वास्थ्य रिपोर्ट के अनुसार लगभग 100 करोड़ लोग किसी मानसिक विकार के साथ जी रहे हैं। महामारी के पहले साल में अवसाद और चिंता 25% बढ़ीं। चिंता और अवसाद सबसे आम विकार हैं।",src:"WHO · विश्व मानसिक स्वास्थ्य रिपोर्ट (सारांश)",g:[["guias/informe-mundial-salud-mental-panorama-OMS.pdf","विश्व रिपोर्ट (सारांश, स्पेनिश) · PDF"],["guias/plan-accion-salud-mental-2013-2030-OMS.pdf","कार्य योजना 2013-2030 (स्पेनिश) · PDF"]]},
   {h:"अकेलापन भी सेहत बिगाड़ता है",t:"2014 से 2023 के बीच हर 6 में से 1 व्यक्ति ने अकेला महसूस किया, और अकेलापन हर साल 8,71,000 से अधिक मौतों से जुड़ा है। दूसरों से जुड़ना अपना ख़याल रखने का एक तरीका है।",src:"WHO · सामाजिक जुड़ाव आयोग",g:[["guias/loneliness-older-people-advocacy-brief-WHO.pdf","अकेलापन और अलगाव (अंग्रेज़ी) · PDF"]]},
@@ -538,7 +555,7 @@ TX.ru={dir:"ltr",
   consent:"Я разрешаю использовать моё имя и почту, чтобы присылать мне статьи и руководства. Я могу в любой момент попросить их удалить.",
   privacy:"Мы используем ваши данные только для этой рассылки (закон Колумбии 1581 от 2012 г.). Вы вправе знать, обновлять, исправлять и удалять свои данные. Мы не передаём их третьим лицам.",
   submit:"Создать мой PDF и подписаться",pdfOnly:"Только скачать мой PDF (без подписки)",ok:"Готово! Ваш PDF создан и скачан. Подписка зарегистрирована.",okPdf:"Готово! Ваш PDF создан и скачан.",noSave:"Ваш PDF скачан. Регистрация для отправки по почте в этой версии пока не подключена.",err:"Проверьте имя и корректную почту и подтвердите согласие.",pdfErr:"Сейчас не удалось создать PDF. Попробуйте ещё раз.",lang:"PDF пока доступен на испанском и английском; будет использован испанский."},
- blog:{h:"Блог: важная информация и руководства по поддержке",s:"Данные ВОЗ и Министерства здравоохранения Колумбии и руководства для скачивания.",dl:"Скачать руководство",open:"Официальный источник",src:"Источник",lic:"Лицензия CC BY-NC-SA 3.0 IGO (ВОЗ). Распространяется без изменений, с указанием авторства."},
+ blog:{h:"Блог: важная информация и руководства по поддержке",s:"Данные ВОЗ и Министерства здравоохранения Колумбии со ссылками на официальные источники.",dl:"Скачать руководство",open:"Официальный источник",src:"Источник",lic:"Лицензия CC BY-NC-SA 3.0 IGO (ВОЗ). Распространяется без изменений, с указанием авторства."},
  posts:[
   {h:"1 из 8 человек живёт с психическим расстройством",t:"По данным Всемирного доклада ВОЗ о психическом здоровье, почти 1 миллиард человек живёт с психическим расстройством. В первый год пандемии депрессия и тревога выросли на 25%. Тревога и депрессия — самые частые расстройства.",src:"ВОЗ · Всемирный доклад о психическом здоровье (обзор)",g:[["guias/informe-mundial-salud-mental-panorama-OMS.pdf","Всемирный доклад (обзор, на испанском) · PDF"],["guias/plan-accion-salud-mental-2013-2030-OMS.pdf","План действий 2013-2030 (на испанском) · PDF"]]},
   {h:"Одиночество тоже вредит здоровью",t:"Каждый шестой человек в 2014–2023 годах сообщил, что чувствует себя одиноким, а одиночество связывают с более чем 871 000 смертей в год. Общение с другими — способ заботы о себе.",src:"ВОЗ · Комиссия по социальным связям",g:[["guias/loneliness-older-people-advocacy-brief-WHO.pdf","Одиночество и изоляция (на английском) · PDF"]]},
@@ -1689,7 +1706,7 @@ if(timeUp()){ $("go").addEventListener("click",function(){setTimeout(function(){
 
 window.IAD_VOICE_CLIPS=window.IAD_VOICE_CLIPS||{};
 /* ===== Lógica de la página ===== */
-var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"",AI_ENDPOINT:"https://ia-desahogo-ia.onrender.com",TTS_ENDPOINT:"https://ia-desahogo-ia.onrender.com/tts"}; /* FORM_ENDPOINT: URL de un servicio de formularios/correo (Brevo, Formspree, Google Apps Script). Vacío = usa la base de datos de esta página si está disponible. */
+var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"iadesahogo@gmail.com",GUIAS_ENDPOINT:"",AI_ENDPOINT:"https://ia-desahogo-ia.onrender.com",TTS_ENDPOINT:"https://ia-desahogo-ia.onrender.com/tts"}; /* FORM_ENDPOINT: URL de un servicio de formularios/correo (Brevo, Formspree, Google Apps Script). Vacío = usa la base de datos de esta página si está disponible. */
 (function(){
   var lang="es",country="CO",seq=[],pos=0,state="idle",cur=0,topicsSel=[];
   var $=function(i){return document.getElementById(i)};
@@ -1731,10 +1748,10 @@ var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"",AI_ENDPOINT:"https://ia-desahogo-i
       a.appendChild(el("h3",null,p.h));a.appendChild(el("p",null,p.t));
       a.appendChild(el("p","src",B.src+": "+p.src));
       var row=el("div","row");
-      (p.g||[]).forEach(function(g){var l=el("a","btn dl",B.dl+" · "+g[1]);l.href=g[0];l.setAttribute("download","");l.target="_blank";l.rel="noopener";row.appendChild(l)});
+      
       (p.o||[]).forEach(function(g){var l=el("a","btn ghost",B.open+" · "+g[1]);l.href=g[0];l.target="_blank";l.rel="noopener noreferrer";row.appendChild(l)});
       a.appendChild(row);
-      if((p.g||[]).length)a.appendChild(el("p","note",B.lic));
+      
       box.appendChild(a);
     });
   }
@@ -1771,7 +1788,7 @@ var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"",AI_ENDPOINT:"https://ia-desahogo-i
     $("t-blog-h").textContent=t.blog.h;$("t-blog-s").textContent=t.blog.s;$("t-foot").textContent=t.foot;
     ["nav-vid","nav-app","nav-news","nav-blog"].forEach(function(id,i){$(id).textContent=t.nav[i]});
     document.querySelectorAll("#langs [data-l]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-l")===lang)});
-    renderChapters();renderLines();renderBlog();renderForm();setState(state);if(state==="idle")renderIdle();else summary(seq[pos]||0);
+    renderChapters();renderLines();renderBlog();renderForm();if(window.GUIAS)GUIAS.render(lang);setState(state);if(state==="idle")renderIdle();else summary(seq[pos]||0);
     if(window.IAD&&window.IAD.setLang)window.IAD.setLang(lang);
   }
   window.PAGE_setLang=function(l){if(TX[l]){lang=l;applyLang()}};
@@ -1823,6 +1840,56 @@ var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"",AI_ENDPOINT:"https://ia-desahogo-i
   $("f-submit").addEventListener("click",function(){submit(true)});
   $("f-pdf").addEventListener("click",function(){submit(false)});
   applyLang();
+})();
+
+/* Guías descargables (4) + solicitud por correo */
+(function(){
+var G=[{id:"ansiedad",f:"guias/guia-ansiedad.pdf",i:"guias/portada-ansiedad.jpg"},{id:"depresion",f:"guias/guia-depresion.pdf",i:"guias/portada-depresion.jpg"},{id:"ideas",f:"guias/guia-ideas-suicidas.pdf",i:"guias/portada-ideas-suicidas.jpg"},{id:"duelo",f:"guias/guia-duelo.pdf",i:"guias/portada-duelo.jpg"}];
+var S={
+es:{nav:"Guías",h:"Guías descargables",s:"Cuatro guías de Primeros Auxilios Psicológicos en 10 pasos. Descárgalas directo, o pídelas por correo.",n:{ansiedad:"Ansiedad",depresion:"Depresión",ideas:"Ideas suicidas",duelo:"Duelo"},dl:"Descargar PDF",pick:"Pedir por correo",rh:"Recibe las guías en tu correo",rs:"Elige las guías y te las enviamos automáticamente. Es opcional: también puedes descargarlas arriba sin dar ningún dato.",name:"Tu nombre (opcional)",mail:"Tu correo",consent:"Acepto que usen mi correo solo para enviarme estas guías. No recibiré más correos.",send:"Enviarme las guías",crisis:"Si piensas en hacerte daño, llama ya: Línea 106 (24 h) o 123 en Colombia; en otro país, a tu número de emergencias.",lang:"Las guías están en español.",ok:"¡Listo! Revisa tu correo (y la carpeta de spam) en unos minutos.",rep:"Ya te enviamos esas guías hace poco. Revisa tu correo o descárgalas arriba.",e_mail:"Escribe un correo válido.",e_g:"Elige al menos una guía.",e_c:"Marca la casilla de aceptación.",e_x:"No pude enviarlo ahora. Descarga la guía arriba y vuelve a intentarlo más tarde.",e_off:"El envío por correo se activará pronto. Mientras tanto, descarga las guías arriba.",sending:"Enviando…"},
+en:{nav:"Guides",h:"Downloadable guides",s:"Four Psychological First Aid guides in 10 steps. Download them directly or request them by email.",n:{ansiedad:"Anxiety",depresion:"Depression",ideas:"Suicidal thoughts",duelo:"Grief"},dl:"Download PDF",pick:"Request by email",rh:"Get the guides by email",rs:"Pick the guides and we'll send them automatically. It's optional: you can also download them above without giving any data.",name:"Your name (optional)",mail:"Your email",consent:"I agree you use my email only to send me these guides. I won't receive more emails.",send:"Send me the guides",crisis:"If you are thinking of harming yourself, call now: Line 106 (24 h) or 123 in Colombia; elsewhere, your local emergency number.",lang:"The guides are in Spanish.",ok:"Done! Check your email (and spam folder) in a few minutes.",rep:"We already sent you those guides recently. Check your email or download them above.",e_mail:"Enter a valid email.",e_g:"Pick at least one guide.",e_c:"Please tick the agreement box.",e_x:"I couldn't send it now. Download the guide above and try again later.",e_off:"Email delivery will be available soon. Meanwhile, download the guides above.",sending:"Sending…"},
+zh:{nav:"指南",h:"可下载指南",s:"四份“10 步心理急救”指南。可直接下载，也可通过邮件获取。",n:{ansiedad:"焦虑",depresion:"抑郁",ideas:"自杀念头",duelo:"哀伤"},dl:"下载 PDF",pick:"通过邮件获取",rh:"把指南发到你的邮箱",rs:"选择指南，我们会自动发送。这是可选的：你也可以在上方直接下载，无需提供任何信息。",name:"你的名字（可选）",mail:"你的邮箱",consent:"我同意仅将我的邮箱用于发送这些指南，之后不会再收到邮件。",send:"发送给我",crisis:"如果你想伤害自己，请立即求助：哥伦比亚 106（24 小时）或 123；其他国家请拨打当地急救电话。",lang:"指南为西班牙语。",ok:"完成！请在几分钟后查看邮箱（含垃圾邮件）。",rep:"这些指南刚刚已发送给你。请查看邮箱或在上方下载。",e_mail:"请输入有效邮箱。",e_g:"请至少选择一份指南。",e_c:"请勾选同意框。",e_x:"暂时无法发送。请先在上方下载，稍后再试。",e_off:"邮件发送功能即将开通。请先在上方下载指南。",sending:"发送中…"},
+ar:{nav:"الأدلة",h:"أدلة قابلة للتحميل",s:"أربعة أدلة للإسعافات النفسية الأولية في 10 خطوات. حمّلها مباشرة أو اطلبها عبر البريد.",n:{ansiedad:"القلق",depresion:"الاكتئاب",ideas:"أفكار انتحارية",duelo:"الحزن والفقد"},dl:"تحميل PDF",pick:"اطلبه بالبريد",rh:"استلم الأدلة على بريدك",rs:"اختر الأدلة وسنرسلها تلقائيًا. هذا اختياري: يمكنك أيضًا تحميلها أعلاه دون إعطاء أي بيانات.",name:"اسمك (اختياري)",mail:"بريدك الإلكتروني",consent:"أوافق على استخدام بريدي فقط لإرسال هذه الأدلة. لن أتلقى رسائل أخرى.",send:"أرسل لي الأدلة",crisis:"إذا كنت تفكر في إيذاء نفسك، اتصل الآن: الخط 106 (24 ساعة) أو 123 في كولومبيا؛ وفي بلد آخر اتصل برقم الطوارئ المحلي.",lang:"الأدلة باللغة الإسبانية.",ok:"تم! تحقق من بريدك (ومجلد البريد المزعج) خلال دقائق.",rep:"أرسلنا لك هذه الأدلة قبل قليل. تحقق من بريدك أو حمّلها أعلاه.",e_mail:"أدخل بريدًا صالحًا.",e_g:"اختر دليلًا واحدًا على الأقل.",e_c:"يرجى تحديد خانة الموافقة.",e_x:"تعذّر الإرسال الآن. حمّل الدليل أعلاه وحاول لاحقًا.",e_off:"سيتوفر الإرسال بالبريد قريبًا. حمّل الأدلة أعلاه في الوقت الحالي.",sending:"جارٍ الإرسال…"},
+hi:{nav:"गाइड",h:"डाउनलोड करने योग्य गाइड",s:"10 चरणों में मनोवैज्ञानिक प्राथमिक उपचार की चार गाइड। सीधे डाउनलोड करें या ईमेल से मँगवाएँ।",n:{ansiedad:"चिंता",depresion:"अवसाद",ideas:"आत्महत्या के विचार",duelo:"शोक"},dl:"PDF डाउनलोड करें",pick:"ईमेल से मँगवाएँ",rh:"गाइड अपने ईमेल पर पाएँ",rs:"गाइड चुनें, हम अपने-आप भेज देंगे। यह वैकल्पिक है: आप ऊपर से बिना कोई जानकारी दिए भी डाउनलोड कर सकते हैं।",name:"आपका नाम (वैकल्पिक)",mail:"आपका ईमेल",consent:"मैं सहमत हूँ कि मेरा ईमेल केवल ये गाइड भेजने के लिए उपयोग हो। मुझे और ईमेल नहीं मिलेंगे।",send:"मुझे गाइड भेजें",crisis:"यदि आप खुद को नुकसान पहुँचाने की सोच रहे हैं, तो अभी कॉल करें: कोलंबिया में लाइन 106 (24 घंटे) या 123; अन्यत्र अपना स्थानीय आपातकालीन नंबर।",lang:"गाइड स्पेनिश में हैं।",ok:"हो गया! कुछ मिनटों में अपना ईमेल (और स्पैम फ़ोल्डर) देखें।",rep:"ये गाइड हम अभी भेज चुके हैं। ईमेल देखें या ऊपर से डाउनलोड करें।",e_mail:"सही ईमेल लिखें।",e_g:"कम से कम एक गाइड चुनें।",e_c:"सहमति वाला बॉक्स चुनें।",e_x:"अभी भेज नहीं पाया। ऊपर से डाउनलोड करें और बाद में फिर कोशिश करें।",e_off:"ईमेल से भेजना जल्द शुरू होगा। तब तक ऊपर से डाउनलोड करें।",sending:"भेज रहे हैं…"},
+ru:{nav:"Руководства",h:"Руководства для скачивания",s:"Четыре руководства по психологической первой помощи в 10 шагов. Скачайте сразу или запросите по почте.",n:{ansiedad:"Тревога",depresion:"Депрессия",ideas:"Мысли о суициде",duelo:"Горе"},dl:"Скачать PDF",pick:"Запросить по почте",rh:"Получите руководства на почту",rs:"Выберите руководства, и мы отправим их автоматически. Это необязательно: можно скачать их выше, не оставляя данных.",name:"Ваше имя (необязательно)",mail:"Ваша почта",consent:"Я согласен(на), что мою почту используют только для отправки этих руководств. Других писем не будет.",send:"Отправить мне руководства",crisis:"Если вы думаете о том, чтобы причинить себе вред, позвоните сейчас: линия 106 (24 ч) или 123 в Колумбии; в другой стране — на местный номер экстренной помощи.",lang:"Руководства на испанском языке.",ok:"Готово! Проверьте почту (и папку «Спам») через несколько минут.",rep:"Мы уже отправили вам эти руководства. Проверьте почту или скачайте выше.",e_mail:"Введите корректную почту.",e_g:"Выберите хотя бы одно руководство.",e_c:"Отметьте согласие.",e_x:"Сейчас не удалось отправить. Скачайте руководство выше и попробуйте позже.",e_off:"Отправка по почте скоро заработает. А пока скачайте руководства выше.",sending:"Отправка…"}
+};
+var sel={ansiedad:0,depresion:0,ideas:0,duelo:0},L="es";
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function msg(t,bad){var m=$("g-msg");m.textContent=t||"";m.style.color=bad?"#b3261e":""}
+function render(lang){
+  L=S[lang]?lang:"es";var T=S[L];
+  $("g-h").textContent=T.h;$("g-s").textContent=T.s;$("g-rh").textContent=T.rh;$("g-rs").textContent=T.rs+(L!=="es"?" "+T.lang:"");
+  $("g-name-l").textContent=T.name;$("g-mail-l").textContent=T.mail;$("g-consent-t").textContent=T.consent;$("g-send").textContent=T.send;
+  var nv=$("nav-guias");if(nv)nv.textContent=T.nav;
+  var box=$("g-cards");box.innerHTML="";
+  G.forEach(function(g){
+    var c=el("article","gcard");var im=el("img");im.src=g.i;im.alt=T.n[g.id];im.loading="lazy";im.width=480;im.height=360;c.appendChild(im);
+    c.appendChild(el("h3",null,T.n[g.id]));
+    if(g.id==="ideas")c.appendChild(el("p","gcrisis",T.crisis));
+    var a=el("a","btn",T.dl);a.href=g.f;a.setAttribute("download","");a.target="_blank";a.rel="noopener";c.appendChild(a);
+    var l=el("label","chk");var k=document.createElement("input");k.type="checkbox";k.checked=!!sel[g.id];
+    k.addEventListener("change",function(){sel[g.id]=k.checked?1:0});l.appendChild(k);l.appendChild(el("span",null,T.pick));c.appendChild(l);
+    box.appendChild(c);
+  });
+  msg("");
+}
+function submit(){
+  var T=S[L],em=$("g-mail").value.trim(),ids=G.filter(function(g){return sel[g.id]}).map(function(g){return g.id});
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return msg(T.e_mail,1);
+  if(!ids.length)return msg(T.e_g,1);
+  if(!$("g-consent").checked)return msg(T.e_c,1);
+  var ep=(window.CONFIG&&CONFIG.GUIAS_ENDPOINT)||"";if(!ep)return msg(T.e_off,1);
+  var body=JSON.stringify({name:$("g-name").value.trim().slice(0,60),email:em,guides:ids,lang:L,consent:true,website:$("g-web").value});
+  var b=$("g-send");b.disabled=true;msg(T.sending);
+  function done(j){b.disabled=false;if(j&&j.ok){msg(j.repetido?T.rep:T.ok);}else msg(j&&j.error==="email"?T.e_mail:T.e_x,1)}
+  fetch(ep,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body}).then(function(r){return r.json()}).then(done)
+  .catch(function(){ /* si el navegador bloquea leer la respuesta, reintento ciego (el agente evita duplicados) */
+    fetch(ep,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body}).then(function(){done({ok:true})}).catch(function(){done(null)})});
+}
+window.GUIAS={render:render};
+document.addEventListener("DOMContentLoaded",function(){$("g-send").addEventListener("click",submit);render("es")});
+if(document.readyState!=="loading"){ $("g-send").addEventListener("click",submit);render("es") }
 })();
 
 /* Botón "Instalar app": Android/Chrome usa el aviso nativo; iPhone muestra cómo añadirla a la pantalla de inicio. */
