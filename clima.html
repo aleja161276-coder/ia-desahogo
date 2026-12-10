@@ -59,6 +59,7 @@ h2{font-size:1.15rem;margin:22px 0 8px;color:var(--teal)}
   <h2 id="h-chips"></h2><div class="chips" id="chips"></div>
   <div id="guide"></div>
   <a class="kidscta" id="kids" href="cuentos.html"></a>
+  <a class="kidscta" id="games" href="juegos.html"></a>
   <h2 id="h-chat"></h2>
   <div class="sel"><label for="hz" id="l-hz"></label><select id="hz"></select>
     <label for="cty" id="l-cty"></label><select id="cty"></select></div>
@@ -230,7 +231,7 @@ function techList(key,withAvoid){
 function render(){
   var s=S();document.documentElement.lang=({zh:"zh-CN"})[L]||L;document.documentElement.dir=s.dir;
   $("back").textContent=s.back;
-  $("h-chips").textContent=s.hChips;$("kids").textContent=({es:"🧸 Para niñas y niños: cuentos y canciones de cuna →",en:"🧸 For children: stories and lullabies →",zh:"🧸 给孩子：故事与摇篮曲 →",ar:"🧸 للأطفال: قصص وتهويدات ←",hi:"🧸 बच्चों के लिए: कहानियाँ और लोरियाँ →",ru:"🧸 Для детей: сказки и колыбельные →"})[L];$("h-chat").textContent=s.hChat;$("l-hz").textContent=s.hz;$("l-cty").textContent=s.cty;
+  $("h-chips").textContent=s.hChips;$("games").textContent=({es:"🎮 Juegos de calma →",en:"🎮 Calm games →",zh:"🎮 平静小游戏 →",ar:"🎮 ألعاب الهدوء ←",hi:"🎮 शांति के खेल →",ru:"🎮 Игры для спокойствия →"})[L]||"🎮 Juegos de calma →";$("kids").textContent=({es:"🧸 Para niñas y niños: cuentos y canciones de cuna →",en:"🧸 For children: stories and lullabies →",zh:"🧸 给孩子：故事与摇篮曲 →",ar:"🧸 للأطفال: قصص وتهويدات ←",hi:"🧸 बच्चों के लिए: कहानियाँ और लोरियाँ →",ru:"🧸 Для детей: сказки и колыбельные →"})[L];$("h-chat").textContent=s.hChat;$("l-hz").textContent=s.hz;$("l-cty").textContent=s.cty;
   var hz=$("hz"),hv=hz.value||"0";hz.innerHTML="";s.hzs.forEach(function(x,i){var o=el("option",null,x);o.value=i;hz.appendChild(o)});hz.value=hv;
   var cy=$("cty"),cv=cy.value||(L==="es"?"CO":"XX");cy.innerHTML="";[["CO",s.ctys[0]],["XX",s.ctys[1]]].forEach(function(x){var o=el("option",null,x[1]);o.value=x[0];cy.appendChild(o)});cy.value=cv;
   renderSos();
