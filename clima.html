@@ -41,7 +41,7 @@ h2{font-size:1.15rem;margin:22px 0 8px;color:var(--teal)}
 .m.a{justify-self:start;background:var(--surface);border:1px solid var(--line);border-end-start-radius:4px}
 .m .sp{display:block;margin-top:8px;border:0;background:var(--surface2);color:var(--fg);border-radius:8px;padding:4px 10px;font:inherit;font-size:.82rem;cursor:pointer}
 .m.crisis{background:var(--warn);border:1.5px solid var(--warnb)}
-.bar{margin:12px 0;background:var(--surface);border:2px solid var(--accent);border-radius:18px;padding:10px}
+.emb #back{display:none}.bar{margin:12px 0;background:var(--surface);border:2px solid var(--accent);border-radius:18px;padding:10px}
 .bar form{display:flex;gap:8px;align-items:stretch}
 .bar textarea{flex:1;resize:none;font:inherit;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:10px 12px;max-height:120px}
 .bar button{background:var(--teal);color:var(--bg);border:0;border-radius:14px;padding:0 20px;min-height:48px;font:inherit;font-weight:800;cursor:pointer}
@@ -283,17 +283,26 @@ $("f").addEventListener("submit",function(e){
   if(S().crisis.test(txt)){crisisCard()}
   hist.push({role:"user",text:txt});
   busy=true;$("s").disabled=true;var w=el("div","m a",S().think);$("log").appendChild(w);w.scrollIntoView({block:"end"});
-  var ctrl=new AbortController(),to=setTimeout(function(){ctrl.abort()},45000);
-  fetch(AI,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({mode:"clima",lang:L,hazard:S().hzs[+$("hz").value]||"",country:$("cty").value,messages:hist.slice(-10)})})
-  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
-    if(!j.text)throw 0;w.remove();hist.push({role:"model",text:j.text});addMsg("a",j.text);
-  }).catch(function(){w.remove();hist.pop();offlineReply(txt)}).then(function(){clearTimeout(to);busy=false;$("s").disabled=false;$("t").focus()});
+  var WAKE={es:"Neuro Cian está despertando, puede tardar hasta 1 minuto. Si necesitas algo urgente, usa los números de arriba.",en:"Neuro Cian is waking up, it can take up to 1 minute. If it is urgent, use the numbers above.",zh:"Neuro Cian 正在启动，最多需要 1 分钟。如有紧急情况，请使用上方号码。",ar:"Neuro Cian يستيقظ وقد يستغرق حتى دقيقة. إن كان الأمر عاجلًا فاستخدم الأرقام أعلاه.",hi:"Neuro Cian शुरू हो रही है, 1 मिनट तक लग सकता है। अगर ज़रूरी हो तो ऊपर के नंबर इस्तेमाल करें।",ru:"Neuro Cian просыпается, это может занять до минуты. Если срочно, используйте номера выше."};
+  var wt=setTimeout(function(){if(w.parentNode)w.textContent=WAKE[L]||WAKE.es},8000);
+  var body=JSON.stringify({mode:"clima",lang:L,hazard:S().hzs[+$("hz").value]||"",country:$("cty").value,messages:hist.slice(-10)});
+  function ask(n){
+    var ctrl=new AbortController(),to=setTimeout(function(){ctrl.abort()},80000);
+    return fetch(AI,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:body})
+    .then(function(r){clearTimeout(to);if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j.text)throw 0;return j})
+    .catch(function(){clearTimeout(to);if(n>0)return new Promise(function(r){setTimeout(r,2500)}).then(function(){return ask(n-1)});throw 0});
+  }
+  ask(1).then(function(j){
+    w.remove();hist.push({role:"model",text:j.text});addMsg("a",j.text);
+  }).catch(function(){w.remove();hist.pop();offlineReply(txt)}).then(function(){clearTimeout(wt);busy=false;$("s").disabled=false;$("t").focus()});
 });
 $("t").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("f").requestSubmit()}});
 $("t").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px"});
 $("new").addEventListener("click",function(){hist=[];$("log").innerHTML="";$("guide").innerHTML="";N.g=null;hello()});
 $("cty").addEventListener("change",function(){renderSos();if(N.g)showGuide(N.g,true)});
 if(!I[L])L="es";
+if(location.search.indexOf("embed=1")>=0)document.documentElement.className+=" emb";
+try{fetch(AI,{mode:"no-cors"}).catch(function(){})}catch(e){}
 render();hello();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 })();
