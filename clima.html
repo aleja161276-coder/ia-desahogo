@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IA Clima · Apoyo en emergencias climáticas · Neuro Cian</title>
+<meta name="description" content="Apoyo emocional inmediato y primeros auxilios psicológicos para personas afectadas por emergencias climáticas. Gratis.">
+<meta name="theme-color" content="#284D54">
+<style>
+:root{--bg:#f3f8f8;--fg:#1b2b31;--surface:#fff;--surface2:#eaf3f4;--teal:#284D54;--accent:#2a8a96;--warn:#fff1dc;--warnb:#d77a00;--red:#b3261e;--line:#cfe0e2;--r:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a1d;--fg:#e8f1f2;--surface:#162428;--surface2:#1c3036;--teal:#9fd3d8;--accent:#5cc0cc;--warn:#33270f;--warnb:#f0a53a;--red:#ff8a80;--line:#2b444a}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 120px}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;flex-wrap:wrap}
+.top a{color:var(--teal);font-weight:700;text-decoration:none}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:5px 11px;font:inherit;font-size:.85rem;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.hero{border-radius:var(--r);overflow:hidden;background:var(--teal)}
+.hero img{width:100%;height:auto;display:block}
+.sos{margin:12px 0;background:var(--warn);border-left:5px solid var(--warnb);border-radius:12px;padding:12px 14px}
+.sos b{display:block;margin-bottom:4px}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.nums a{background:var(--red);color:#fff;text-decoration:none;font-weight:800;border-radius:10px;padding:8px 12px;font-size:.95rem}
+.nums a.soft{background:var(--teal);color:var(--bg)}
+h2{font-size:1.15rem;margin:22px 0 8px;color:var(--teal)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:12px;text-align:start;font:inherit;cursor:pointer;font-weight:600}
+.chip:hover,.chip:focus-visible{border-color:var(--accent);outline:none}
+.kidscta{display:block;margin:14px 0 0;padding:14px 16px;border-radius:var(--r);background:linear-gradient(135deg,#284D54,#2a8a96);color:#fff;text-decoration:none;font-weight:800}
+.card{background:var(--surface);border-radius:var(--r);padding:16px;margin:12px 0;border:1px solid var(--line)}
+.card h3{margin:0 0 6px;color:var(--teal);font-size:1.1rem}
+.card ol{margin:8px 0 0;padding-inline-start:22px}.card li{margin:7px 0}
+.card .avoid{margin-top:10px;background:var(--surface2);border-radius:10px;padding:9px 11px;font-size:.93rem}
+.sel{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.sel select{font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg)}
+#log{display:grid;gap:10px;margin:10px 0}
+.m{max-width:92%;padding:11px 14px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word}
+.m.u{justify-self:end;background:var(--teal);color:var(--bg);border-end-end-radius:4px}
+.m.a{justify-self:start;background:var(--surface);border:1px solid var(--line);border-end-start-radius:4px}
+.m .sp{display:block;margin-top:8px;border:0;background:var(--surface2);color:var(--fg);border-radius:8px;padding:4px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+.m.crisis{background:var(--warn);border:1.5px solid var(--warnb)}
+.bar{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.bar form{max-width:820px;margin:0 auto;display:flex;gap:8px}
+.bar textarea{flex:1;resize:none;font:inherit;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:10px 12px;max-height:120px}
+.bar button{background:var(--teal);color:var(--bg);border:0;border-radius:14px;padding:0 18px;font:inherit;font-weight:800;cursor:pointer}
+.bar button:disabled{opacity:.5}
+.note{font-size:.82rem;opacity:.8}
+.tiny{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tiny button{background:none;border:0;color:var(--accent);font:inherit;font-size:.88rem;text-decoration:underline;cursor:pointer;padding:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="./" id="back"></a><div class="langs" id="langs"></div></div>
+  <div class="hero"><img src="clima-banner.jpg" alt="IA Clima con Neuro Cian: asistencia inmediata en emergencias climáticas" width="1200" height="675"></div>
+  <div class="sos" id="sos" role="alert"></div>
+  <h2 id="h-chips"></h2><div class="chips" id="chips"></div>
+  <div id="guide"></div>
+  <a class="kidscta" id="kids" href="cuentos.html"></a>
+  <h2 id="h-chat"></h2>
+  <div class="sel"><label for="hz" id="l-hz"></label><select id="hz"></select>
+    <label for="cty" id="l-cty"></label><select id="cty"></select></div>
+  <div id="log" aria-live="polite"></div>
+  <p class="note" id="disc"></p>
+  <div class="tiny"><button id="new" type="button"></button></div>
+</div>
+<div class="bar"><form id="f"><textarea id="t" rows="1" maxlength="700" aria-label="Mensaje"></textarea><button id="s" type="submit"></button></form></div>
+<script>
+(function(){
+"use strict";
+var AI="https://ia-desahogo-ia.onrender.com",TTS=AI+"/tts";
+var L="es",N={},hist=[],busy=false,audio=null;
+try{var q=new URLSearchParams(location.search).get("l");if(q)L=q}catch(e){}
+
+/* ===== Textos (6 idiomas) ===== */
+var I={
+es:{dir:"ltr",back:"← IA de Desahogo",
+ sosT:"¿Hay peligro ahora mismo?",sosB:"Primero tu seguridad: llama a emergencias y sigue las instrucciones de las autoridades de tu zona. Esta IA no es un servicio de rescate.",
+ hChips:"¿Qué necesitas ahora?",hChat:"Habla con Neuro Cian",hz:"Tipo de emergencia:",cty:"País:",
+ hzs:["No lo sé / otra","Inundación o lluvias","Deslizamiento","Incendio forestal","Tormenta o huracán","Sequía","Calor extremo"],
+ ctys:["Colombia","Otro país"],
+ ph:"Cuéntame qué está pasando…",send:"Enviar",think:"Neuro Cian está escribiendo…",listen:"🔊 Escuchar",stop:"⏹ Detener",newc:"Nueva conversación",
+ hi:"Hola, soy Neuro Cian. Estoy aquí contigo. Primero dime: ¿estás a salvo ahora mismo? Si hay peligro, llama a emergencias. Si ya estás a salvo, cuéntame cómo te sientes, sin prisa.",
+ disc:"Neuro Cian es una IA de apoyo emocional basada en primeros auxilios psicológicos de la OMS. No diagnostica, no receta y no reemplaza a un profesional ni a los equipos de rescate. No guardamos tu conversación. No escribas datos personales como cédula o contraseñas.",
+ err:"No pude conectarme con la IA ahora (a veces tarda en despertar). Mientras tanto, esto puede ayudarte:",
+ crT:"No estás solo/a. Tu vida importa.",crB:"Lo que dices me importa mucho. Por favor, habla ahora con alguien que pueda acompañarte:",crX:"Si puedes, no te quedes solo/a y aleja de ti cualquier cosa con la que puedas hacerte daño. Sigo aquí contigo si quieres escribirme.",
+ emerg:"Emergencias",mental:"Salud mental 24 h (Colombia)",generic:"Llama ya al número de emergencias de tu país o pide a alguien cercano que te acompañe.",
+ avoid:"Evita:",
+ T:{safe:"Seguridad primero: ve a un lugar seguro y pide ayuda. Sigue las indicaciones de las autoridades; no regreses a una zona de riesgo hasta que lo autoricen.",
+    breath:"Respira lento: pon una mano en la barriga, inhala por la nariz contando 1-2-3, pausa corta y exhala por la boca contando 1-2-3. Repite 3 a 5 minutos. Si te mareas, respira menos profundo.",
+    ground:"Vuelve al presente (5-4-3-2-1): nombra 5 cosas que ves, 3 sonidos que oyes, algo que hueles y algo que tocas.",
+    feet:"Pies en la tierra: presiona con fuerza las plantas de los pies contra el suelo 30 segundos y suelta los hombros.",
+    hand:"Mano cálida: pon una mano sobre tu pecho, siente su calor y dite: «esto es muy difícil, y estoy haciendo lo que puedo».",
+    name:"Ponle nombre a lo que sientes: «aquí hay miedo», «aquí hay tristeza». Dale espacio, sin pelear con ello; las emociones intensas pasan como una tormenta.",
+    needs:"Cubre lo básico: agua, algo de comer, abrigo, descanso y tus medicinas. Tener el celular cargado y los documentos a mano ayuda.",
+    people:"Busca a alguien de confianza: vecino, familia, voluntario o personal del albergue. No tienes que pasar esto solo/a.",
+    kids:"Con niños: mantén la calma, usa palabras simples y verdaderas, abrázalos, conserva rutinas (comida, juego, sueño) y no los expongas a noticias constantes.",
+    old:"Con personas mayores: pregunta qué necesitan, ayúdales con medicinas y movilidad, habla despacio y no los dejes solos/as.",
+    sleep:"Para dormir: acuéstate a la misma hora, evita pantallas y noticias antes de dormir, haz la respiración lenta en la cama y limita cafeína y alcohol.",
+    small:"Un paso pequeño cada vez: elige solo una tarea práctica de hoy (comer, cargar el celular, hablar con alguien) y hazla."},
+ A:{safe:"Evita volver por cosas a una zona peligrosa, cruzar agua en movimiento o ignorar las alertas oficiales.",calm:"Evita alcohol y otras drogas para calmarte, y no te obligues a contar lo ocurrido si no estás listo/a.",kid:"Evita separar a los niños de su familia, mentirles o dejarlos ver imágenes del desastre sin parar."},
+ C:{peligro:{t:"Estoy en peligro ahora",i:"Lo más importante ahora es tu seguridad.",s:["safe","breath","people"],a:"safe"},
+    perdida:{t:"Perdí mi casa o a alguien",i:"Lo que sientes es una reacción normal ante una pérdida enorme. No hay una forma «correcta» de vivirlo.",s:["needs","hand","name","people","small"],a:"calm"},
+    panico:{t:"Tengo mucha ansiedad o pánico",i:"Lo que sientes es una reacción del cuerpo ante el peligro: es incómoda, pero pasa.",s:["feet","breath","ground","name"],a:"calm"},
+    albergue:{t:"Estoy en un albergue o evacuado",i:"Vivir fuera de casa agota. Cuida lo básico y busca compañía.",s:["needs","people","small","sleep","hand"],a:"calm"},
+    cuidar:{t:"Cuido a niños o mayores",i:"Cuidar a otros también cansa. Tú también necesitas apoyo.",s:["kids","old","breath","people"],a:"kid"},
+    sueno:{t:"No puedo dormir ni parar de pensar",i:"Tras una emergencia, el sueño suele alterarse. Suele mejorar con los días.",s:["sleep","ground","breath","name"],a:"calm"}},
+ K:{peligro:["peligro","ahora mismo","atrapad","agua sube","creciente","incendio","derrumb","ayuda urgente"],perdida:["perd","murió","murio","falleci","mi casa","todo lo que tenía","duelo"],panico:["ansiedad","pánico","panico","miedo","taquicardia","no puedo respirar","temblando","angustia"],albergue:["albergue","evacuad","refugio","damnificad"],cuidar:["niñ","hij","abuel","mayor","bebé","bebe"],sueno:["dormir","sueño","insomnio","pesadilla"]},
+ crisis:/suicid|matarme|quitarme la vida|no quiero vivir|quiero morir|acabar con mi vida|hacerme daño|mejor muerto|mejor muerta/i},
+en:{dir:"ltr",back:"← IA de Desahogo",
+ sosT:"Is there danger right now?",sosB:"Your safety first: call emergency services and follow local authorities' instructions. This AI is not a rescue service.",
+ hChips:"What do you need now?",hChat:"Talk with Neuro Cian",hz:"Type of emergency:",cty:"Country:",
+ hzs:["Not sure / other","Flood or heavy rain","Landslide","Wildfire","Storm or hurricane","Drought","Extreme heat"],ctys:["Colombia","Other country"],
+ ph:"Tell me what is happening…",send:"Send",think:"Neuro Cian is typing…",listen:"🔊 Listen",stop:"⏹ Stop",newc:"New conversation",
+ hi:"Hi, I'm Neuro Cian. I'm here with you. First, tell me: are you safe right now? If you are in danger, call emergency services. If you are safe, tell me how you feel, no rush.",
+ disc:"Neuro Cian is an emotional-support AI based on WHO psychological first aid. It does not diagnose, prescribe, or replace a professional or rescue teams. We don't save your conversation. Don't write personal data such as ID numbers or passwords.",
+ err:"I couldn't reach the AI right now (it can be slow to wake up). Meanwhile, this may help:",
+ crT:"You are not alone. Your life matters.",crB:"What you say matters to me. Please talk now with someone who can be with you:",crX:"If you can, don't stay alone and put away anything you could hurt yourself with. I'm still here if you want to write to me.",
+ emerg:"Emergency",mental:"Mental health 24 h (Colombia)",generic:"Call your country's emergency number now, or ask someone nearby to stay with you.",
+ avoid:"Avoid:",
+ T:{safe:"Safety first: go to a safe place and ask for help. Follow the authorities' instructions; don't return to a risk area until it is cleared.",
+    breath:"Breathe slowly: one hand on your belly, inhale through the nose counting 1-2-3, short pause, exhale through the mouth counting 1-2-3. Repeat 3 to 5 minutes. If dizzy, breathe less deeply.",
+    ground:"Come back to now (5-4-3-2-1): name 5 things you see, 3 sounds you hear, something you smell and something you touch.",
+    feet:"Feet on the ground: press the soles of your feet firmly into the floor for 30 seconds and drop your shoulders.",
+    hand:"Warm hand: put a hand on your chest, feel its warmth and say: “this is very hard, and I'm doing what I can.”",
+    name:"Name what you feel: “here is fear”, “here is sadness”. Make room for it without fighting; intense emotions pass like a storm.",
+    needs:"Cover the basics: water, food, warmth, rest and your medicines. Keep your phone charged and documents at hand.",
+    people:"Reach someone you trust: a neighbor, family, a volunteer or shelter staff. You don't have to go through this alone.",
+    kids:"With children: stay calm, use simple true words, hug them, keep routines (food, play, sleep) and limit constant news.",
+    old:"With older adults: ask what they need, help with medicines and mobility, speak slowly and don't leave them alone.",
+    sleep:"For sleep: go to bed at the same time, avoid screens and news at night, do slow breathing in bed and limit caffeine and alcohol.",
+    small:"One small step at a time: pick just one practical task today (eat, charge your phone, talk to someone) and do it."},
+ A:{safe:"Avoid going back into a dangerous area for belongings, crossing moving water, or ignoring official alerts.",calm:"Avoid alcohol or other drugs to calm down, and don't force yourself to retell what happened before you are ready.",kid:"Avoid separating children from family, lying to them, or letting them watch disaster images nonstop."},
+ C:{peligro:{t:"I'm in danger now",i:"What matters most now is your safety.",s:["safe","breath","people"],a:"safe"},
+    perdida:{t:"I lost my home or someone",i:"What you feel is a normal reaction to a huge loss. There is no “right” way to go through it.",s:["needs","hand","name","people","small"],a:"calm"},
+    panico:{t:"I have intense anxiety or panic",i:"This is your body reacting to danger: uncomfortable, but it passes.",s:["feet","breath","ground","name"],a:"calm"},
+    albergue:{t:"I'm in a shelter or evacuated",i:"Living away from home is exhausting. Take care of the basics and seek company.",s:["needs","people","small","sleep","hand"],a:"calm"},
+    cuidar:{t:"I care for children or older adults",i:"Caring for others is tiring too. You need support as well.",s:["kids","old","breath","people"],a:"kid"},
+    sueno:{t:"I can't sleep or stop thinking",i:"After an emergency, sleep is often disrupted. It usually improves over days.",s:["sleep","ground","breath","name"],a:"calm"}},
+ K:{peligro:["danger","right now","trapped","water rising","fire","collapse","urgent"],perdida:["lost","died","passed away","my house","my home","everything","grief"],panico:["anxiety","panic","afraid","scared","heart racing","can't breathe","shaking"],albergue:["shelter","evacuat","refuge","displaced"],cuidar:["child","kid","my son","my daughter","grandm","grandf","elderly","baby"],sueno:["sleep","insomnia","nightmare"]},
+ crisis:/suicid|kill myself|end my life|don'?t want to live|want to die|hurt myself|better off dead/i},
+zh:{dir:"ltr",back:"← IA de Desahogo",
+ sosT:"现在有危险吗？",sosB:"安全第一：请拨打紧急电话，并遵循当地部门的指示。本 AI 不是救援服务。",
+ hChips:"你现在需要什么？",hChat:"和 Neuro Cian 聊聊",hz:"紧急情况类型：",cty:"国家：",
+ hzs:["不确定 / 其他","洪水或暴雨","山体滑坡","森林火灾","风暴或飓风","干旱","极端高温"],ctys:["哥伦比亚","其他国家"],
+ ph:"告诉我发生了什么…",send:"发送",think:"Neuro Cian 正在输入…",listen:"🔊 收听",stop:"⏹ 停止",newc:"新对话",
+ hi:"你好，我是 Neuro Cian，我在这里陪着你。先告诉我：你现在安全吗？如果有危险，请先拨打紧急电话。如果已经安全，慢慢告诉我你的感受。",
+ disc:"Neuro Cian 是基于世卫组织心理急救的情绪支持 AI。它不做诊断、不开药，也不能替代专业人员或救援队。我们不保存你的对话。请不要填写证件号或密码等个人信息。",
+ err:"暂时连不上 AI（有时需要一点时间启动）。先试试这些：",
+ crT:"你并不孤单，你的生命很重要。",crB:"你说的话对我很重要。请现在就联系可以陪伴你的人：",crX:"如果可以，请不要独自一人，并把可能伤害自己的物品放远。你想说话的话，我还在这里。",
+ emerg:"紧急电话",mental:"心理健康 24 小时（哥伦比亚）",generic:"请立即拨打你所在国家的紧急电话，或请身边的人来陪你。",
+ avoid:"避免：",
+ T:{safe:"安全第一：前往安全的地方并求助。听从当局指示，在获准之前不要返回危险区域。",breath:"慢呼吸：一只手放在肚子上，用鼻子吸气数 1-2-3，稍停，用嘴呼气数 1-2-3。重复 3 到 5 分钟。如果头晕，就吸得浅一点。",ground:"回到当下（5-4-3-2-1）：说出 5 样你看到的东西、3 种你听到的声音、一种气味和一种你能触摸的东西。",feet:"脚踩大地：用力把脚掌压向地面 30 秒，放松肩膀。",hand:"温暖的手：把手放在胸口，感受温度，对自己说：“这很难，我已经在尽力了。”",name:"给感受起个名字：“这里有恐惧”“这里有悲伤”。给它留点空间，不要对抗；强烈的情绪会像暴风雨一样过去。",needs:"先照顾基本需要：水、食物、保暖、休息和你的药。尽量保持手机有电，证件放在手边。",people:"找一个你信任的人：邻居、家人、志愿者或收容所工作人员。你不必独自承受。",kids:"面对孩子：保持平静，用简单真实的话，拥抱他们，保持作息（吃饭、玩耍、睡觉），少看持续的新闻。",old:"面对老人：问问他们需要什么，帮助用药和行动，慢慢说话，不要让他们独处。",sleep:"助眠：固定时间上床，睡前少看屏幕和新闻，在床上做慢呼吸，减少咖啡因和酒精。",small:"一次只做一小步：今天只选一件实际的事（吃东西、给手机充电、和人说话），然后去做。"},
+ A:{safe:"避免为取东西返回危险区域、涉过流动的水，或无视官方警报。",calm:"避免用酒精或其他药物来平静自己，没准备好时也不要勉强复述发生的事。",kid:"避免让孩子与家人分开、对他们撒谎，或让他们不停地看灾难画面。"},
+ C:{peligro:{t:"我现在有危险",i:"现在最重要的是你的安全。",s:["safe","breath","people"],a:"safe"},perdida:{t:"我失去了家或亲人",i:"你的感受是面对巨大失去时的正常反应，没有“正确”的方式。",s:["needs","hand","name","people","small"],a:"calm"},panico:{t:"我很焦虑或恐慌",i:"这是身体对危险的反应：不舒服，但会过去。",s:["feet","breath","ground","name"],a:"calm"},albergue:{t:"我在收容所或已被疏散",i:"离开家生活很耗人。照顾好基本需要，并寻找陪伴。",s:["needs","people","small","sleep","hand"],a:"calm"},cuidar:{t:"我在照顾孩子或老人",i:"照顾别人也会累。你同样需要支持。",s:["kids","old","breath","people"],a:"kid"},sueno:{t:"我睡不着、停不下来地想",i:"紧急事件后睡眠常被打乱，通常几天后会好转。",s:["sleep","ground","breath","name"],a:"calm"}},
+ K:{peligro:["危险","被困","水位","火","倒塌","紧急"],perdida:["失去","去世","死了","我的家","房子","悲伤"],panico:["焦虑","恐慌","害怕","心跳","喘不上气","发抖"],albergue:["收容","疏散","避难"],cuidar:["孩子","儿子","女儿","老人","奶奶","爷爷","婴儿"],sueno:["睡不着","失眠","噩梦"]},
+ crisis:/自杀|想死|不想活|结束生命|伤害自己|轻生/},
+ar:{dir:"rtl",back:"→ IA de Desahogo",
+ sosT:"هل هناك خطر الآن؟",sosB:"سلامتك أولًا: اتصل بالطوارئ واتبع تعليمات السلطات المحلية. هذا الذكاء الاصطناعي ليس خدمة إنقاذ.",
+ hChips:"ماذا تحتاج الآن؟",hChat:"تحدّث مع Neuro Cian",hz:"نوع الطارئ:",cty:"البلد:",
+ hzs:["لا أعرف / آخر","فيضان أو أمطار غزيرة","انهيار أرضي","حريق غابات","عاصفة أو إعصار","جفاف","حرارة شديدة"],ctys:["كولومبيا","بلد آخر"],
+ ph:"أخبرني بما يحدث…",send:"إرسال",think:"Neuro Cian يكتب…",listen:"🔊 استمع",stop:"⏹ إيقاف",newc:"محادثة جديدة",
+ hi:"مرحبًا، أنا Neuro Cian وأنا معك. أولًا أخبرني: هل أنت بأمان الآن؟ إن كنت في خطر فاتصل بالطوارئ. وإن كنت بأمان فأخبرني كيف تشعر دون استعجال.",
+ disc:"Neuro Cian ذكاء اصطناعي للدعم العاطفي مبني على الإسعافات النفسية الأولية لمنظمة الصحة العالمية. لا يشخّص ولا يصف أدوية ولا يحل محل مختص أو فرق الإنقاذ. لا نحفظ محادثتك. لا تكتب بيانات شخصية مثل أرقام الهوية أو كلمات المرور.",
+ err:"تعذّر الاتصال بالذكاء الاصطناعي الآن (قد يتأخر في الاستيقاظ). في الأثناء قد يفيدك هذا:",
+ crT:"لست وحدك. حياتك مهمة.",crB:"ما تقوله مهم لي. من فضلك تحدّث الآن مع شخص يستطيع مرافقتك:",crX:"إن استطعت فلا تبقَ وحدك وأبعد أي شيء قد تؤذي به نفسك. ما زلت هنا إن أردت أن تكتب لي.",
+ emerg:"الطوارئ",mental:"الصحة النفسية 24 ساعة (كولومبيا)",generic:"اتصل الآن برقم الطوارئ في بلدك أو اطلب من شخص قريب أن يبقى معك.",
+ avoid:"تجنّب:",
+ T:{safe:"السلامة أولًا: اذهب إلى مكان آمن واطلب المساعدة. اتبع تعليمات السلطات ولا تعد إلى منطقة الخطر قبل السماح بذلك.",breath:"تنفّس ببطء: ضع يدًا على بطنك، شهيق من الأنف مع العد 1-2-3، توقف قصير، ثم زفير من الفم مع العد 1-2-3. كرر 3 إلى 5 دقائق. وإن شعرت بدوار فخفّف عمق التنفس.",ground:"عد إلى اللحظة (5-4-3-2-1): سمِّ 5 أشياء تراها و3 أصوات تسمعها ورائحة ما وشيئًا تلمسه.",feet:"قدماك على الأرض: اضغط بباطن قدميك على الأرض 30 ثانية وأرخِ كتفيك.",hand:"يد دافئة: ضع يدك على صدرك واشعر بدفئها وقل لنفسك: «هذا صعب جدًا، وأنا أفعل ما أستطيع».",name:"سمِّ ما تشعر به: «هنا خوف»، «هنا حزن». اترك له مكانًا دون مقاومة؛ المشاعر القوية تمر كالعاصفة.",needs:"اهتم بالأساسيات: الماء والطعام والدفء والراحة وأدويتك. أبقِ هاتفك مشحونًا ووثائقك قريبة.",people:"اتصل بشخص تثق به: جار أو أسرة أو متطوع أو موظف في مركز الإيواء. لست مضطرًا لتحمّل هذا وحدك.",kids:"مع الأطفال: حافظ على هدوئك، واستخدم كلمات بسيطة وصادقة، واحضنهم، وحافظ على الروتين (الأكل واللعب والنوم) وقلّل متابعة الأخبار.",old:"مع كبار السن: اسأل عمّا يحتاجونه، وساعدهم في الأدوية والتنقل، وتحدث ببطء ولا تتركهم وحدهم.",sleep:"للنوم: نم في وقت ثابت، وابتعد عن الشاشات والأخبار ليلًا، وتنفّس ببطء في السرير، وقلّل الكافيين والكحول.",small:"خطوة صغيرة كل مرة: اختر مهمة عملية واحدة اليوم (الأكل، شحن الهاتف، الحديث مع أحد) ونفّذها."},
+ A:{safe:"تجنّب العودة إلى منطقة خطرة لأخذ أغراض، أو عبور مياه جارية، أو تجاهل التحذيرات الرسمية.",calm:"تجنّب الكحول والمخدرات للتهدئة، ولا تُجبر نفسك على سرد ما حدث قبل أن تكون مستعدًا.",kid:"تجنّب فصل الأطفال عن أسرهم أو الكذب عليهم أو تركهم يشاهدون صور الكارثة باستمرار."},
+ C:{peligro:{t:"أنا في خطر الآن",i:"الأهم الآن هو سلامتك.",s:["safe","breath","people"],a:"safe"},perdida:{t:"فقدت بيتي أو شخصًا عزيزًا",i:"ما تشعر به رد فعل طبيعي لخسارة كبيرة. ليست هناك طريقة «صحيحة» واحدة.",s:["needs","hand","name","people","small"],a:"calm"},panico:{t:"أشعر بقلق أو ذعر شديد",i:"هذا رد فعل جسدك على الخطر: مزعج لكنه يمر.",s:["feet","breath","ground","name"],a:"calm"},albergue:{t:"أنا في مركز إيواء أو تم إجلائي",i:"العيش بعيدًا عن البيت مُنهك. اعتنِ بالأساسيات وابحث عن رفقة.",s:["needs","people","small","sleep","hand"],a:"calm"},cuidar:{t:"أرعى أطفالًا أو كبار سن",i:"رعاية الآخرين متعبة أيضًا. وأنت تحتاج دعمًا كذلك.",s:["kids","old","breath","people"],a:"kid"},sueno:{t:"لا أستطيع النوم أو التوقف عن التفكير",i:"بعد الطوارئ يضطرب النوم غالبًا، ويتحسن عادة مع الأيام.",s:["sleep","ground","breath","name"],a:"calm"}},
+ K:{peligro:["خطر","محاصر","الماء يرتفع","حريق","انهيار","عاجل"],perdida:["فقدت","مات","توفي","بيتي","منزلي","حزن"],panico:["قلق","ذعر","خوف","خائف","خفقان","لا أستطيع التنفس","أرتجف"],albergue:["مأوى","إيواء","إجلاء","نازح"],cuidar:["طفل","ابني","ابنتي","جدي","جدتي","مسن","رضيع"],sueno:["النوم","أرق","كوابيس"]},
+ crisis:/انتحار|أقتل نفسي|أنهي حياتي|لا أريد أن أعيش|أريد أن أموت|أؤذي نفسي/},
+hi:{dir:"ltr",back:"← IA de Desahogo",
+ sosT:"क्या अभी खतरा है?",sosB:"पहले आपकी सुरक्षा: आपातकालीन सेवाओं को कॉल करें और स्थानीय अधिकारियों के निर्देश मानें। यह AI बचाव सेवा नहीं है।",
+ hChips:"अभी आपको क्या चाहिए?",hChat:"Neuro Cian से बात करें",hz:"आपदा का प्रकार:",cty:"देश:",
+ hzs:["पता नहीं / अन्य","बाढ़ या भारी बारिश","भूस्खलन","जंगल की आग","तूफ़ान या चक्रवात","सूखा","अत्यधिक गर्मी"],ctys:["कोलंबिया","अन्य देश"],
+ ph:"बताइए क्या हो रहा है…",send:"भेजें",think:"Neuro Cian लिख रही है…",listen:"🔊 सुनें",stop:"⏹ रोकें",newc:"नई बातचीत",
+ hi:"नमस्ते, मैं Neuro Cian हूँ। मैं आपके साथ हूँ। पहले बताइए: क्या आप अभी सुरक्षित हैं? खतरा हो तो आपातकालीन नंबर पर कॉल करें। सुरक्षित हैं तो बिना जल्दी के बताइए आप कैसा महसूस कर रहे हैं।",
+ disc:"Neuro Cian WHO के मनोवैज्ञानिक प्राथमिक उपचार पर आधारित भावनात्मक सहारे वाली AI है। यह निदान नहीं करती, दवा नहीं बताती और किसी विशेषज्ञ या बचाव दल की जगह नहीं लेती। हम आपकी बातचीत सहेजते नहीं। पहचान नंबर या पासवर्ड जैसी निजी जानकारी न लिखें।",
+ err:"अभी AI से जुड़ नहीं पाए (कभी-कभी जागने में समय लगता है)। तब तक यह मदद कर सकता है:",
+ crT:"आप अकेले नहीं हैं। आपकी जान कीमती है।",crB:"आप जो कह रहे हैं वह मेरे लिए मायने रखता है। कृपया अभी किसी ऐसे व्यक्ति से बात करें जो आपके साथ रह सके:",crX:"हो सके तो अकेले न रहें और ऐसी चीज़ें दूर रखें जिनसे आप खुद को नुकसान पहुँचा सकते हैं। आप लिखना चाहें तो मैं यहीं हूँ।",
+ emerg:"आपातकाल",mental:"मानसिक स्वास्थ्य 24 घंटे (कोलंबिया)",generic:"अभी अपने देश के आपातकालीन नंबर पर कॉल करें, या पास के किसी व्यक्ति से साथ रहने को कहें।",
+ avoid:"इनसे बचें:",
+ T:{safe:"पहले सुरक्षा: किसी सुरक्षित जगह जाएँ और मदद माँगें। अधिकारियों के निर्देश मानें; अनुमति मिलने तक खतरे वाले इलाके में न लौटें।",breath:"धीरे साँस लें: एक हाथ पेट पर रखें, नाक से साँस भीतर लेते हुए 1-2-3 गिनें, थोड़ा रुकें, फिर मुँह से छोड़ते हुए 1-2-3 गिनें। 3 से 5 मिनट दोहराएँ। चक्कर आए तो कम गहरी साँस लें।",ground:"वर्तमान में लौटें (5-4-3-2-1): 5 चीज़ें जो दिखती हैं, 3 आवाज़ें जो सुनाई देती हैं, एक गंध और एक चीज़ जिसे छू सकें — नाम लें।",feet:"पैर ज़मीन पर: तलवों को 30 सेकंड ज़ोर से फ़र्श पर दबाएँ और कंधे ढीले छोड़ें।",hand:"गर्म हाथ: हाथ अपने सीने पर रखें, उसकी गर्मी महसूस करें और खुद से कहें: «यह बहुत कठिन है, और मैं जो कर सकता/सकती हूँ कर रहा/रही हूँ।»",name:"जो महसूस हो उसे नाम दें: «यहाँ डर है», «यहाँ उदासी है»। उससे लड़ें नहीं, जगह दें; तेज़ भावनाएँ तूफ़ान की तरह गुज़र जाती हैं।",needs:"ज़रूरी बातें सँभालें: पानी, खाना, गर्माहट, आराम और अपनी दवाएँ। फ़ोन चार्ज रखें और दस्तावेज़ पास रखें।",people:"किसी भरोसेमंद से जुड़ें: पड़ोसी, परिवार, स्वयंसेवक या शिविर कर्मचारी। आपको यह अकेले नहीं सहना है।",kids:"बच्चों के साथ: शांत रहें, सरल और सच्चे शब्द बोलें, गले लगाएँ, दिनचर्या (खाना, खेल, नींद) बनाए रखें और लगातार खबरें दिखाने से बचें।",old:"बुज़ुर्गों के साथ: पूछें उन्हें क्या चाहिए, दवाओं और चलने में मदद करें, धीरे बोलें और उन्हें अकेला न छोड़ें।",sleep:"नींद के लिए: रोज़ एक ही समय सोएँ, रात में स्क्रीन और खबरों से बचें, बिस्तर पर धीमी साँसें लें और कैफ़ीन व शराब कम करें।",small:"एक बार में एक छोटा कदम: आज बस एक व्यावहारिक काम चुनें (खाना, फ़ोन चार्ज, किसी से बात) और उसे करें।"},
+ A:{safe:"सामान के लिए खतरे वाले इलाके में लौटने, बहते पानी को पार करने या सरकारी चेतावनियाँ अनदेखी करने से बचें।",calm:"शांत होने के लिए शराब या नशे से बचें, और तैयार होने से पहले जो हुआ उसे दोहराने को खुद पर न थोपें।",kid:"बच्चों को परिवार से अलग करने, उनसे झूठ बोलने या आपदा के दृश्य लगातार दिखाने से बचें।"},
+ C:{peligro:{t:"मैं अभी खतरे में हूँ",i:"अभी सबसे ज़रूरी आपकी सुरक्षा है।",s:["safe","breath","people"],a:"safe"},perdida:{t:"मैंने घर या किसी अपने को खोया",i:"आप जो महसूस कर रहे हैं वह बड़े नुकसान पर सामान्य प्रतिक्रिया है। इसे जीने का कोई «सही» तरीका नहीं।",s:["needs","hand","name","people","small"],a:"calm"},panico:{t:"मुझे बहुत घबराहट है",i:"यह खतरे पर आपके शरीर की प्रतिक्रिया है: असहज, पर गुज़र जाती है।",s:["feet","breath","ground","name"],a:"calm"},albergue:{t:"मैं शिविर में हूँ या निकाला गया",i:"घर से दूर रहना थका देता है। ज़रूरी बातें सँभालें और साथ ढूँढें।",s:["needs","people","small","sleep","hand"],a:"calm"},cuidar:{t:"मैं बच्चों या बुज़ुर्गों की देखभाल कर रहा/रही हूँ",i:"दूसरों की देखभाल भी थकाती है। आपको भी सहारा चाहिए।",s:["kids","old","breath","people"],a:"kid"},sueno:{t:"नींद नहीं आती, सोच नहीं रुकती",i:"आपदा के बाद नींद अक्सर बिगड़ती है; कुछ दिनों में आमतौर पर सुधरती है।",s:["sleep","ground","breath","name"],a:"calm"}},
+ K:{peligro:["खतरा","फँस","पानी बढ़","आग","ढह","तुरंत"],perdida:["खो दिया","मर गए","मृत्यु","मेरा घर","शोक"],panico:["घबराहट","चिंता","डर","धड़कन","साँस नहीं","काँप"],albergue:["शिविर","आश्रय","विस्थापित"],cuidar:["बच्चे","बेटा","बेटी","दादी","दादा","बुज़ुर्ग","शिशु"],sueno:["नींद","अनिद्रा","बुरे सपने"]},
+ crisis:/आत्महत्या|मरना चाहता|मरना चाहती|जीना नहीं चाहता|जीना नहीं चाहती|खुद को नुकसान/},
+ru:{dir:"ltr",back:"← IA de Desahogo",
+ sosT:"Есть ли опасность прямо сейчас?",sosB:"Сначала безопасность: позвоните в экстренные службы и следуйте указаниям местных властей. Этот ИИ — не спасательная служба.",
+ hChips:"Что вам нужно сейчас?",hChat:"Поговорить с Neuro Cian",hz:"Тип ЧС:",cty:"Страна:",
+ hzs:["Не знаю / другое","Наводнение или ливни","Оползень","Лесной пожар","Шторм или ураган","Засуха","Сильная жара"],ctys:["Колумбия","Другая страна"],
+ ph:"Расскажите, что происходит…",send:"Отправить",think:"Neuro Cian печатает…",listen:"🔊 Слушать",stop:"⏹ Стоп",newc:"Новый разговор",
+ hi:"Здравствуйте, я Neuro Cian. Я рядом. Сначала скажите: вы сейчас в безопасности? Если есть опасность, позвоните в экстренные службы. Если вы в безопасности, расскажите, как вы себя чувствуете, не торопясь.",
+ disc:"Neuro Cian — ИИ эмоциональной поддержки на основе психологической первой помощи ВОЗ. Он не ставит диагнозы, не назначает лекарства и не заменяет специалиста или спасателей. Мы не сохраняем ваш разговор. Не пишите личные данные: номера документов, пароли.",
+ err:"Сейчас не удалось связаться с ИИ (иногда он долго просыпается). А пока это может помочь:",
+ crT:"Вы не одни. Ваша жизнь важна.",crB:"То, что вы говорите, важно для меня. Пожалуйста, поговорите сейчас с тем, кто может быть рядом:",crX:"По возможности не оставайтесь одни и уберите всё, чем можно причинить себе вред. Я здесь, если хотите написать мне.",
+ emerg:"Экстренные службы",mental:"Психическое здоровье 24 ч (Колумбия)",generic:"Позвоните сейчас по номеру экстренных служб вашей страны или попросите кого-то из близких побыть с вами.",
+ avoid:"Избегайте:",
+ T:{safe:"Сначала безопасность: уйдите в безопасное место и просите помощи. Следуйте указаниям властей; не возвращайтесь в опасную зону, пока это не разрешено.",breath:"Дышите медленно: рука на животе, вдох носом на счёт 1-2-3, короткая пауза, выдох ртом на счёт 1-2-3. Повторяйте 3–5 минут. Если закружилась голова, дышите менее глубоко.",ground:"Вернитесь в «сейчас» (5-4-3-2-1): назовите 5 вещей, которые видите, 3 звука, один запах и то, к чему можно прикоснуться.",feet:"Ноги на земле: сильно прижмите стопы к полу на 30 секунд и расслабьте плечи.",hand:"Тёплая рука: положите руку на грудь, почувствуйте тепло и скажите себе: «Это очень тяжело, и я делаю, что могу».",name:"Назовите то, что чувствуете: «здесь страх», «здесь грусть». Дайте этому место, не борясь; сильные эмоции проходят, как буря.",needs:"Позаботьтесь об основном: вода, еда, тепло, отдых и ваши лекарства. Держите телефон заряженным, а документы под рукой.",people:"Обратитесь к тому, кому доверяете: сосед, семья, волонтёр, сотрудник пункта размещения. Вам не нужно проходить это в одиночку.",kids:"С детьми: сохраняйте спокойствие, говорите простыми правдивыми словами, обнимайте, держите режим (еда, игра, сон) и ограничьте новости.",old:"С пожилыми: спросите, что им нужно, помогите с лекарствами и передвижением, говорите медленно и не оставляйте одних.",sleep:"Для сна: ложитесь в одно время, избегайте экранов и новостей на ночь, дышите медленно в постели, меньше кофеина и алкоголя.",small:"Один маленький шаг за раз: выберите на сегодня одно практическое дело (поесть, зарядить телефон, поговорить с кем-то) и сделайте его."},
+ A:{safe:"Не возвращайтесь за вещами в опасную зону, не переходите движущуюся воду и не игнорируйте официальные предупреждения.",calm:"Не успокаивайтесь алкоголем или наркотиками и не заставляйте себя пересказывать случившееся, пока не готовы.",kid:"Не разлучайте детей с семьёй, не обманывайте их и не давайте без конца смотреть кадры катастрофы."},
+ C:{peligro:{t:"Я в опасности сейчас",i:"Самое важное сейчас — ваша безопасность.",s:["safe","breath","people"],a:"safe"},perdida:{t:"Я потерял(а) дом или близкого",i:"То, что вы чувствуете, — нормальная реакция на огромную потерю. «Правильного» способа пережить это нет.",s:["needs","hand","name","people","small"],a:"calm"},panico:{t:"У меня сильная тревога или паника",i:"Так тело реагирует на опасность: неприятно, но проходит.",s:["feet","breath","ground","name"],a:"calm"},albergue:{t:"Я в пункте размещения или эвакуирован(а)",i:"Жизнь вдали от дома изматывает. Позаботьтесь об основном и ищите поддержку.",s:["needs","people","small","sleep","hand"],a:"calm"},cuidar:{t:"Я забочусь о детях или пожилых",i:"Заботиться о других тоже утомительно. Вам тоже нужна поддержка.",s:["kids","old","breath","people"],a:"kid"},sueno:{t:"Не сплю и не могу перестать думать",i:"После ЧС сон часто нарушается; обычно за несколько дней становится лучше.",s:["sleep","ground","breath","name"],a:"calm"}},
+ K:{peligro:["опасн","в ловушке","вода поднима","пожар","обрушил","срочно"],perdida:["потерял","умер","погиб","мой дом","горе"],panico:["тревог","паник","страх","боюсь","сердце колотится","не могу дышать","трясёт"],albergue:["пункт размещения","эвакуир","убежище","беженц"],cuidar:["ребён","дети","сын","дочь","бабушк","дедушк","пожил","младен"],sueno:["не сплю","сон","бессонн","кошмар"]},
+ crisis:/суицид|покончить с собой|убить себя|не хочу жить|хочу умереть|причинить себе вред/i}
+};
+
+/* ===== Utilidades ===== */
+function $(i){return document.getElementById(i)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function S(){return I[L]||I.es}
+function isCO(){return $("cty").value==="CO"}
+function numsBox(){
+  var d=el("div","nums");
+  if(isCO()){
+    [["123","123",0],["119","119 · "+({es:"Bomberos",en:"Fire",zh:"消防",ar:"الإطفاء",hi:"दमकल",ru:"Пожарные"})[L],0],["132","132 · "+({es:"Cruz Roja",en:"Red Cross",zh:"红十字会",ar:"الصليب الأحمر",hi:"रेड क्रॉस",ru:"Красный Крест"})[L],0],["144","144 · "+({es:"Defensa Civil",en:"Civil Defense",zh:"民防",ar:"الدفاع المدني",hi:"नागरिक सुरक्षा",ru:"Гражданская оборона"})[L],0]].forEach(function(n){var a=el("a",null,n[1]);a.href="tel:"+n[0];d.appendChild(a)});
+    var m=el("a","soft","106 · "+S().mental);m.href="tel:106";d.appendChild(m);
+  }else{d.appendChild(el("p",null,S().generic))}
+  return d;
+}
+function techList(key,withAvoid){
+  var s=S(),c=s.C[key],o=el("ol");
+  c.s.forEach(function(k){o.appendChild(el("li",null,s.T[k]))});
+  var box=el("div","card");box.appendChild(el("h3",null,c.t));box.appendChild(el("div",null,c.i));box.appendChild(o);
+  if(withAvoid!==false)box.appendChild(el("div","avoid",s.avoid+" "+s.A[c.a]));
+  return box;
+}
+function render(){
+  var s=S();document.documentElement.lang=({zh:"zh-CN"})[L]||L;document.documentElement.dir=s.dir;
+  $("back").textContent=s.back;
+  $("h-chips").textContent=s.hChips;$("kids").textContent=({es:"🧸 Para niñas y niños: cuentos y canciones de cuna →",en:"🧸 For children: stories and lullabies →",zh:"🧸 给孩子：故事与摇篮曲 →",ar:"🧸 للأطفال: قصص وتهويدات ←",hi:"🧸 बच्चों के लिए: कहानियाँ और लोरियाँ →",ru:"🧸 Для детей: сказки и колыбельные →"})[L];$("h-chat").textContent=s.hChat;$("l-hz").textContent=s.hz;$("l-cty").textContent=s.cty;
+  var hz=$("hz"),hv=hz.value||"0";hz.innerHTML="";s.hzs.forEach(function(x,i){var o=el("option",null,x);o.value=i;hz.appendChild(o)});hz.value=hv;
+  var cy=$("cty"),cv=cy.value||(L==="es"?"CO":"XX");cy.innerHTML="";[["CO",s.ctys[0]],["XX",s.ctys[1]]].forEach(function(x){var o=el("option",null,x[1]);o.value=x[0];cy.appendChild(o)});cy.value=cv;
+  renderSos();
+  var ch=$("chips");ch.innerHTML="";Object.keys(s.C).forEach(function(k){var x=el("button","chip",s.C[k].t);x.type="button";x.addEventListener("click",function(){showGuide(k)});ch.appendChild(x)});
+  $("t").placeholder=s.ph;$("s").textContent=s.send;$("disc").textContent=s.disc;$("new").textContent=s.newc;
+  $("langs").innerHTML="";["es","en","zh","ar","hi","ru"].forEach(function(l){var x=el("button",null,({es:"ES",en:"EN",zh:"中文",ar:"العربية",hi:"हिन्दी",ru:"RU"})[l]);x.type="button";x.setAttribute("aria-pressed",l===L);x.addEventListener("click",function(){L=l;render();if(!hist.length){$("log").innerHTML="";hello()}});$("langs").appendChild(x)});
+  if(N.g)showGuide(N.g,true);
+}
+function renderSos(){var s=S();$("sos").innerHTML="";$("sos").appendChild(el("b",null,s.sosT));$("sos").appendChild(document.createTextNode(s.sosB));$("sos").appendChild(numsBox())}
+function showGuide(k,quiet){N.g=k;var g=$("guide");g.innerHTML="";g.appendChild(techList(k));if(k==="peligro")g.appendChild(numsBox());if(!quiet)g.scrollIntoView({behavior:"smooth",block:"start"})}
+function addMsg(who,text,cls){
+  var m=el("div","m "+who+(cls?" "+cls:""),text);$("log").appendChild(m);
+  if(who==="a"){var b=el("button","sp",S().listen);b.type="button";b.addEventListener("click",function(){speak(text,b)});m.appendChild(b)}
+  m.scrollIntoView({behavior:"smooth",block:"end"});return m;
+}
+function hello(){addMsg("a",S().hi)}
+function speak(text,btn){
+  if(audio){audio.pause();audio=null;document.querySelectorAll(".m .sp").forEach(function(x){x.textContent=S().listen});if(btn.dataset.on==="1"){btn.dataset.on="0";return}}
+  btn.dataset.on="1";btn.textContent="…";
+  fetch(TTS,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text.slice(0,880),lang:L})}).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(bl){
+    audio=new Audio(URL.createObjectURL(bl));btn.textContent=S().stop;audio.onended=function(){btn.textContent=S().listen;btn.dataset.on="0";audio=null};audio.play()}).catch(function(){btn.textContent=S().listen;btn.dataset.on="0";
+    try{if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(text);u.lang=({zh:"zh-CN",es:"es-CO",en:"en-US",ar:"ar-SA",hi:"hi-IN",ru:"ru-RU"})[L];speechSynthesis.cancel();speechSynthesis.speak(u)}}catch(e){}});
+}
+function crisisCard(){
+  var s=S(),m=el("div","m a crisis");m.appendChild(el("b",null,s.crT));m.appendChild(el("div",null,"\n"+s.crB));m.appendChild(numsBox());m.appendChild(el("div",null,"\n"+s.crX));$("log").appendChild(m);m.scrollIntoView({behavior:"smooth",block:"end"});
+}
+function pickGuide(txt){
+  var s=S(),t=txt.toLowerCase(),best=null,bn=0;
+  Object.keys(s.K).forEach(function(k){var n=0;s.K[k].forEach(function(w){if(t.indexOf(w)>=0)n++});if(n>bn){bn=n;best=k}});
+  return best||"panico";
+}
+function offlineReply(txt){
+  var m=el("div","m a");m.appendChild(el("div",null,S().err));var k=pickGuide(txt);m.appendChild(techList(k,false));$("log").appendChild(m);m.scrollIntoView({behavior:"smooth",block:"end"});
+}
+$("f").addEventListener("submit",function(e){
+  e.preventDefault();if(busy)return;var txt=$("t").value.trim();if(!txt)return;$("t").value="";
+  addMsg("u",txt);
+  if(S().crisis.test(txt)){crisisCard()}
+  hist.push({role:"user",text:txt});
+  busy=true;$("s").disabled=true;var w=el("div","m a",S().think);$("log").appendChild(w);w.scrollIntoView({block:"end"});
+  var ctrl=new AbortController(),to=setTimeout(function(){ctrl.abort()},45000);
+  fetch(AI,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({mode:"clima",lang:L,hazard:S().hzs[+$("hz").value]||"",country:$("cty").value,messages:hist.slice(-10)})})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    if(!j.text)throw 0;w.remove();hist.push({role:"model",text:j.text});addMsg("a",j.text);
+  }).catch(function(){w.remove();hist.pop();offlineReply(txt)}).then(function(){clearTimeout(to);busy=false;$("s").disabled=false;$("t").focus()});
+});
+$("t").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("f").requestSubmit()}});
+$("t").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px"});
+$("new").addEventListener("click",function(){hist=[];$("log").innerHTML="";$("guide").innerHTML="";N.g=null;hello()});
+$("cty").addEventListener("change",function(){renderSos();if(N.g)showGuide(N.g,true)});
+if(!I[L])L="es";
+render();hello();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+})();
+</script>
+</body>
+</html>
