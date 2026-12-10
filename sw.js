@@ -1,5 +1,5 @@
 // Service worker mínimo: deja instalar la app y abrir la pantalla aunque haya mala señal. No guarda videos ni conversaciones.
-const V='iad-v4', CORE=['./','index.html','clima.html','cuentos.html','juegos.html','clima-banner.jpg','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='iad-v5', CORE=['./','index.html','clima.html','cuentos.html','juegos.html','clima-banner.jpg','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
