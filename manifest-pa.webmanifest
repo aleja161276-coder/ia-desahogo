@@ -1,0 +1,19 @@
+{
+ "name": "Neuro Cian · Primeros auxilios",
+ "short_name": "Primeros auxilios",
+ "description": "Guías de primeros auxilios paso a paso, signos vitales orientativos con la cámara y herramientas del celular.",
+ "start_url": "primeros-auxilios.html?app=1",
+ "scope": "./",
+ "id": "primeros-auxilios.html",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0F4C81",
+ "theme_color": "#0F4C81",
+ "lang": "es",
+ "icons": [
+  {"src":"icon-pa-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"icon-pa-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+  {"src":"icon-pa-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ],
+ "categories":["health","medical"]
+}

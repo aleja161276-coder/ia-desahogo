@@ -72,9 +72,11 @@ details.chk input{margin-top:5px;width:18px;height:18px}
 .srcbox{margin-top:24px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);font-size:.92rem}
 .srcbox h2{margin:0 0 6px;font-size:1.05rem}
 .emb #back{display:none}
+.mnav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;background:var(--bg)}.mnav a{flex:none;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:7px 13px;font-weight:700;font-size:.88rem;text-decoration:none}.emb .mnav{display:none}
+#tools{scroll-margin-top:60px}
 @media(max-width:420px){.tile{min-height:88px;font-size:.86rem}}
 </style>
-<meta name="theme-color" content="#0F4C81"><link rel="icon" href="icon-192.png"></head>
+<meta name="theme-color" content="#0F4C81"><link rel="icon" href="icon-pa-192.png"><link rel="manifest" href="manifest-pa.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-pa.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Primeros auxilios"></head>
 <body>
 <div class="wrap">
   <div class="top"><a href="./" id="back"></a><div class="langs" id="langs"></div></div>
@@ -94,6 +96,9 @@ details.chk input{margin-top:5px;width:18px;height:18px}
     <div class="warn" id="vw" hidden></div><div class="src" id="vsrc"></div>
   </section>
 
+  <nav class="mnav" id="mnav"></nav>
+  <section id="tools"></section>
+  <button class="cta" id="instpa" type="button" hidden></button>
   <h2 id="h-vid"></h2>
   <div class="card"><video id="pv3" controls preload="none" playsinline poster="pa-video3-poster.jpg" style="width:100%;border-radius:12px;background:#000"><source src="pa-video3.mp4" type="video/mp4"></video><p class="note" id="pv3t" style="font-weight:700;margin:6px 0 14px"></p>
   <video id="pv1" controls preload="none" playsinline poster="pa-video1-poster.jpg" style="width:100%;border-radius:12px;background:#000"><source src="pa-video1.mp4" type="video/mp4"></video><p class="note" id="pv1t" style="font-weight:700;margin:6px 0 0"></p>
@@ -234,10 +239,22 @@ $("f").addEventListener("submit",function(e){
 $("t").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("f").requestSubmit()}});
 $("t").addEventListener("input",function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px"});
 $("new").addEventListener("click",function(){hist=[];$("log").innerHTML="";photo=null;$("pv").className=""});
+window.PA={K:K,L:function(){return L}};
+var NAV={es:["Guías","Signos vitales","Chat","Videos"],en:["Guides","Vital signs","Chat","Videos"]};
+function nav(){var n=NAV[K()],t=[["h-cards"],["tools"],["h-chat"],["h-vid"]];$("mnav").innerHTML="";t.forEach(function(x,i){var a=el("a",null,n[i]);a.href="#"+x[0];a.addEventListener("click",function(e){e.preventDefault();$(x[0]).scrollIntoView({behavior:"smooth",block:"start"})});$("mnav").appendChild(a)})}
+var dip=null,standalone=window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||navigator.standalone);
+var IT={es:["📲 Instalar app Primeros auxilios","Para instalar: en iPhone toca Compartir y «Agregar a inicio»; en Android abre el menú ⋮ y «Instalar aplicación»."],en:["📲 Install First aid app","To install: on iPhone tap Share then “Add to Home Screen”; on Android open the ⋮ menu and “Install app”."]};
+function instUi(){var b=$("instpa");if(standalone||/embed=1/.test(qs)){b.hidden=true;return}b.hidden=false;b.textContent=IT[K()][0]}
+$("instpa").addEventListener("click",function(){if(dip){dip.prompt();dip=null}else alert(IT[K()][1])});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dip=e});
+if(/instalar=1/.test(qs))setTimeout(function(){if(dip){dip.prompt();dip=null}},800);
+var _r=render;render=function(){_r();nav();instUi();if(window.PAT_render&&window.PAT_ready)window.PAT_render()};
 try{fetch(AI,{mode:"no-cors"}).catch(function(){})}catch(e){}
 render();
 var hm=/#(c-)?([a-z]+)/.exec(location.hash);if(hm&&D.cards.some(function(c){return c.id===hm[2]}))openCard(hm[2]);
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 })();
 </script>
+<script src="pa-tools.js"></script>
+<script>window.PAT_ready=1</script>
 </body></html>
