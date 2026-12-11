@@ -259,4 +259,23 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.a
 </script>
 <script src="pa-tools.js"></script>
 <script>window.PAT_ready=1</script>
+<script>
+/* oculta videos que no existan o no abran (evita cajas negras) */
+(function(){
+  function quitar(v){ try{ var n=v.nextElementSibling; v.pause&&v.pause(); v.parentNode.removeChild(v); if(n&&n.tagName==='P'&&n.className.indexOf('note')>-1) n.parentNode.removeChild(n); }catch(e){} }
+  function revisar(v){
+    var s=v.querySelector('source'); if(!s) return;
+    s.addEventListener('error',function(){quitar(v)});
+    v.addEventListener('error',function(){quitar(v)});
+    try{
+      fetch(s.getAttribute('src'),{method:'HEAD',cache:'no-store'}).then(function(r){
+        var t=(r.headers.get('content-type')||'');
+        if(!r.ok||t.indexOf('video')<0&&t.indexOf('octet')<0) quitar(v);
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function go(){ Array.prototype.forEach.call(document.querySelectorAll('video'),revisar); }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
+</script>
 </body></html>
