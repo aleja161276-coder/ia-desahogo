@@ -127,8 +127,8 @@ var D={"cards": [{"id": "cabcde", "icon": "🧭", "grp": "t", "src": "G pp.1-2 �
 var UI={
 es:{back:"← Volver",sosT:"Si hay peligro de muerte, llame primero a emergencias",sosB:"Esta IA es una guía, no un servicio de rescate ni reemplaza la atención médica. Ante sangrado grave, falta de respiración, inconsciencia, quemadura grande o sospecha de columna: llame ya.",ctyL:"País:",cty:["Colombia","Otro país"],
  other:"Llame al número local de emergencias de su país.",call:"Llamar",nums:[["123","Emergencias",1],["132","Cruz Roja",0],["119","Bomberos",0],["144","Defensa Civil",0]],
- photo:"📷 Subir foto de mi inmovilización o herida",hc:"¿Qué pasó? Elija y la guío paso a paso",hch:"Hable con Neuro Cian",hv:"Videos",v3:"¿Por qué es importante Neuro Cian de primeros auxilios? (1 min)",v1:"Conoce a Neuro Cian · Primeros auxilios",v2:"Cómo pedir ayuda y enviar la foto de tu inmovilización",
- step:"Paso",of:"de",prev:"← Anterior",next:"Siguiente →",done:"Listo ✔",listen:"🔊 Escuchar",stop:"⏹ Parar",all:"Ver todos los pasos",hide:"Ocultar pasos",vphoto:"📷 Revisar mi férula con foto",vchat:"💬 Preguntar a Neuro Cian",
+ photo:"📷 Enviar una foto (herida, quemadura, férula…)",hc:"¿Qué pasó? Elija y la guío paso a paso",hch:"Hable con Neuro Cian",hv:"Videos",v3:"¿Por qué es importante Neuro Cian de primeros auxilios? (1 min)",v1:"Conoce a Neuro Cian · Primeros auxilios",v2:"Cómo pedir ayuda y enviar la foto de tu inmovilización",
+ step:"Paso",of:"de",prev:"← Anterior",next:"Siguiente →",done:"Listo ✔",listen:"🔊 Escuchar",stop:"⏹ Parar",all:"Ver todos los pasos",hide:"Ocultar pasos",vphoto:"📷 Enviar foto a Neuro Cian",vchat:"💬 Preguntar a Neuro Cian",
  hi:"Hola, soy Neuro Cian de primeros auxilios. Cuénteme qué pasó y le guío paso a paso, con las guías de la OMS. Si hay peligro de muerte, llame primero a emergencias. También puede enviarme una foto de su férula o inmovilización y la reviso con usted.",
  ph:"Escriba qué pasó (por ejemplo: «mi hermano se cayó y le duele el brazo»)…",send:"Enviar",cam:"📷 Foto",rm:"Quitar foto",think:"Neuro Cian está pensando…",
  wake:"Neuro Cian está despertando, puede tardar hasta 1 minuto. Si es urgente, use los números de arriba y la tarjeta correspondiente.",err:"No pude conectarme ahora. Mientras tanto, esta es la guía que mejor coincide:",
@@ -141,8 +141,8 @@ es:{back:"← Volver",sosT:"Si hay peligro de muerte, llame primero a emergencia
  note:""},
 en:{back:"← Back",sosT:"If life is at risk, call emergency services first",sosB:"This AI is a guide, not a rescue service, and does not replace medical care. For severe bleeding, no breathing, unconsciousness, large burns or suspected spine injury: call now.",ctyL:"Country:",cty:["Colombia","Other country"],
  other:"Call your country's local emergency number.",call:"Call",nums:[["123","Emergencies",1],["132","Red Cross",0],["119","Fire dept.",0],["144","Civil Defense",0]],
- photo:"📷 Upload a photo of my splint or wound",hc:"What happened? Choose and I will guide you step by step",hch:"Talk to Neuro Cian",hv:"Videos",v3:"Why Neuro Cian first aid matters (1 min, Spanish)",v1:"Meet Neuro Cian · First aid (Spanish)",v2:"How to get help and send a photo of your splint (Spanish)",
- step:"Step",of:"of",prev:"← Back",next:"Next →",done:"Done ✔",listen:"🔊 Listen",stop:"⏹ Stop",all:"See all steps",hide:"Hide steps",vphoto:"📷 Check my splint with a photo",vchat:"💬 Ask Neuro Cian",
+ photo:"📷 Send a photo (wound, burn, splint…)",hc:"What happened? Choose and I will guide you step by step",hch:"Talk to Neuro Cian",hv:"Videos",v3:"Why Neuro Cian first aid matters (1 min, Spanish)",v1:"Meet Neuro Cian · First aid (Spanish)",v2:"How to get help and send a photo of your splint (Spanish)",
+ step:"Step",of:"of",prev:"← Back",next:"Next →",done:"Done ✔",listen:"🔊 Listen",stop:"⏹ Stop",all:"See all steps",hide:"Hide steps",vphoto:"📷 Send a photo to Neuro Cian",vchat:"💬 Ask Neuro Cian",
  hi:"Hi, I am Neuro Cian for first aid. Tell me what happened and I will guide you step by step, using WHO guides. If life is at risk, call emergency services first. You can also send me a photo of your splint or immobilisation and I will review it with you.",
  ph:"Tell me what happened (for example: “my brother fell and his arm hurts”)…",send:"Send",cam:"📷 Photo",rm:"Remove photo",think:"Neuro Cian is thinking…",
  wake:"Neuro Cian is waking up, it can take up to 1 minute. If it is urgent, use the numbers above and the matching card.",err:"I could not connect right now. Meanwhile, here is the best matching guide:",
@@ -188,7 +188,7 @@ function showStep(){
   $("vall-b").textContent=$("vall").hidden?u.all:u.hide;
   var w=$("vw");if(c.w&&idx===n-1){w.hidden=false;w.textContent="⚠ "+c.w}else w.hidden=true;
   $("vsrc").textContent=({es:"Fuente: ",en:"Source: "})[K()]+cur.src.replace("G ","Guía de bolsillo OMS ").replace("A ","Atención básica de emergencia ");
-  $("vphoto").hidden=!cur.photo;
+  $("vphoto").hidden=false;
   var ol=$("vall");ol.innerHTML="";c.s.forEach(function(t,i){var li=el("li",i===idx?"cur":null,t);ol.appendChild(li)});
   $("vlisten").textContent=u.listen;try{speechSynthesis.cancel()}catch(e){}
 }
@@ -205,7 +205,7 @@ $("cty").addEventListener("change",renderSos);
 $("cam").addEventListener("click",function(){$("file").click()});
 $("file").addEventListener("change",function(){var f=this.files&&this.files[0];this.value="";if(!f||!/^image\//.test(f.type))return;
   var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var M=1024,s=Math.min(1,M/Math.max(im.width,im.height)),cv=document.createElement("canvas");cv.width=Math.round(im.width*s);cv.height=Math.round(im.height*s);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
-    var q=0.82,d=cv.toDataURL("image/jpeg",q);while(d.length>1500000&&q>0.4){q-=0.1;d=cv.toDataURL("image/jpeg",q)}photo=d;$("pvi").src=d;$("pv").className="on";if(!$("t").value)$("t").value=({es:"Revise la foto de mi inmovilización, por favor.",en:"Please review the photo of my splint."})[K()]};im.onerror=function(){};im.src=r.result};r.readAsDataURL(f)});
+    var q=0.82,d=cv.toDataURL("image/jpeg",q);while(d.length>1500000&&q>0.4){q-=0.1;d=cv.toDataURL("image/jpeg",q)}photo=d;$("pvi").src=d;$("pv").className="on";if(!$("t").value)$("t").value=({es:"Revise esta foto y dígame qué hacer según los primeros auxilios.",en:"Please review this photo and tell me what to do according to first aid."})[K()]};im.onerror=function(){};im.src=r.result};r.readAsDataURL(f)});
 $("pvx").addEventListener("click",function(){photo=null;$("pv").className=""});
 // ---- chat ----
 function addMsg(who,text,cls,img){var m=el("div","m "+who+(cls?" "+cls:""));if(img){var i=el("img","ph");i.src=img;i.alt="";m.appendChild(i)}m.appendChild(document.createTextNode(text));$("log").appendChild(m);
