@@ -231,6 +231,13 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
     </div>
   </header>
 
+  <section id="apps-videos">
+    <h2>¿Para qué sirve cada app? · What is each app for?</h2>
+    <div class="vidcard"><video id="av1" src="app-desahogo.mp4" poster="app-desahogo-poster.jpg" controls playsinline preload="none"></video><p class="sub" style="margin-top:6px"><b>Neuro Cian · IA de Desahogo</b></p></div>
+    <div class="vidcard" style="margin-top:18px"><video id="av2" src="app-clima.mp4" poster="app-clima-poster.jpg" controls playsinline preload="none"></video><p class="sub" style="margin-top:6px"><b>Neuro Cian · Emergencias climáticas</b></p></div>
+    <div class="vidcard" style="margin-top:18px"><video id="av3" src="app-pa.mp4" poster="app-pa-poster.jpg" controls playsinline preload="none"></video><p class="sub" style="margin-top:6px"><b>Neuro Cian · Primeros auxilios</b></p></div>
+  </section>
+
   <section id="elige" aria-labelledby="elige-h">
     <h2 id="elige-h"></h2>
     <div class="choose">
@@ -285,13 +292,6 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
   <section id="video">
     <h2 id="t-vid-h"></h2><p class="sub" id="t-vid-s"></p>
     <div class="vidcard"><video id="cursoVid" src="video-curso.mp4" poster="poster.jpg" controls playsinline preload="none"></video></div>
-  </section>
-
-  <section id="apps-videos">
-    <h2>Conoce las 3 apps · Meet the 3 apps</h2>
-    <div class="vidcard"><video id="av1" src="app-desahogo.mp4" poster="app-desahogo-poster.jpg" controls playsinline preload="none"></video><p class="sub" style="margin-top:6px"><b>Neuro Cian · IA de Desahogo</b></p></div>
-    <div class="vidcard" style="margin-top:18px"><video id="av2" src="app-clima.mp4" poster="app-clima-poster.jpg" controls playsinline preload="none"></video><p class="sub" style="margin-top:6px"><b>Neuro Cian · Emergencias climáticas</b></p></div>
-    <div class="vidcard" style="margin-top:18px"><video id="av3" src="app-pa.mp4" poster="app-pa-poster.jpg" controls playsinline preload="none"></video><p class="sub" style="margin-top:6px"><b>Neuro Cian · Primeros auxilios</b></p></div>
   </section>
 
   <section id="hablar">
@@ -2016,4 +2016,4 @@ if(document.readyState!=="loading"){ $("g-send").addEventListener("click",submit
 })();
 
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script></body></html>
+<script>if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script><script>(function(){function q(v){try{var c=v.closest(".vidcard")||v;c.parentNode.removeChild(c)}catch(e){}}function r(v){var u=v.getAttribute("src");if(!u)return;v.addEventListener("error",function(){q(v)});try{fetch(u,{method:"HEAD",cache:"no-store"}).then(function(x){var t=x.headers.get("content-type")||"";if(!x.ok||(t.indexOf("video")<0&&t.indexOf("octet")<0))q(v)}).catch(function(){})}catch(e){}}function g(){["av1","av2","av3"].forEach(function(i){var v=document.getElementById(i);if(v)r(v)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",g);else g()})();</script></body></html>
