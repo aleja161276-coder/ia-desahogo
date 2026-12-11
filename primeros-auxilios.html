@@ -84,6 +84,7 @@ details.chk input{margin-top:5px;width:18px;height:18px}
   <div class="sos" id="sos" role="alert"></div>
   <div class="sel"><label for="cty" id="l-cty"></label><select id="cty"></select></div>
   <button class="cta red" id="gophoto" type="button"></button>
+  <a class="cta" id="alLnk" href="alertas.html" style="display:block;text-align:center;text-decoration:none;background:#8f1d1d;color:#fff;margin-top:8px"></a>
   <h2 id="h-cards"></h2>
   <div class="grid" id="grid"></div>
   <section class="card" id="viewer" hidden aria-live="polite">
@@ -100,7 +101,8 @@ details.chk input{margin-top:5px;width:18px;height:18px}
   <section id="tools"></section>
   <button class="cta" id="instpa" type="button" hidden></button>
   <h2 id="h-vid"></h2>
-  <div class="card"><video id="pv3" controls preload="none" playsinline poster="pa-video3-poster.jpg" style="width:100%;border-radius:12px;background:#000"><source src="pa-video3.mp4" type="video/mp4"></video><p class="note" id="pv3t" style="font-weight:700;margin:6px 0 14px"></p>
+  <div class="card"><video id="pv0" controls preload="none" playsinline poster="app-pa-poster.jpg" style="width:100%;border-radius:12px;background:#000"><source src="app-pa.mp4" type="video/mp4"></video><p class="note" style="font-weight:700;margin:6px 0 14px">Neuro Cian · Primeros auxilios</p>
+  <video id="pv3" controls preload="none" playsinline poster="pa-video3-poster.jpg" style="width:100%;border-radius:12px;background:#000"><source src="pa-video3.mp4" type="video/mp4"></video><p class="note" id="pv3t" style="font-weight:700;margin:6px 0 14px"></p>
   <video id="pv1" controls preload="none" playsinline poster="pa-video1-poster.jpg" style="width:100%;border-radius:12px;background:#000"><source src="pa-video1.mp4" type="video/mp4"></video><p class="note" id="pv1t" style="font-weight:700;margin:6px 0 0"></p>
   <video id="pv2" controls preload="none" playsinline poster="pa-video2-poster.jpg" style="width:100%;border-radius:12px;background:#000;margin-top:14px"><source src="pa-video2.mp4" type="video/mp4"></video><p class="note" id="pv2t" style="font-weight:700;margin:6px 0 0"></p></div>
   <h2 id="h-chat"></h2>
@@ -170,7 +172,7 @@ function renderSos(){var u=U(),s=$("sos");s.innerHTML="";s.appendChild(el("b",nu
 function render(){var u=U();
   $("back").textContent=u.back;$("l-cty").textContent=u.ctyL;
   var cv=$("cty").value||CTY;$("cty").innerHTML="";[["CO",u.cty[0]],["XX",u.cty[1]]].forEach(function(x){var o=el("option",null,x[1]);o.value=x[0];$("cty").appendChild(o)});$("cty").value=cv;
-  renderSos();$("gophoto").textContent=u.photo;$("h-cards").textContent=u.hc;$("h-chat").textContent=u.hch;$("h-vid").textContent=u.hv;$("pv3t").textContent=u.v3;$("pv1t").textContent=u.v1;$("pv2t").textContent=u.v2;
+  renderSos();$("alLnk").textContent=K()==="es"?"🚨 Alertas de desastres en tu zona →":"🚨 Disaster alerts in your area →";$("gophoto").textContent=u.photo;$("h-cards").textContent=u.hc;$("h-chat").textContent=u.hch;$("h-vid").textContent=u.hv;$("pv3t").textContent=u.v3;$("pv1t").textContent=u.v1;$("pv2t").textContent=u.v2;
   var g=$("grid");g.innerHTML="";D.cards.forEach(function(c){var b=el("button","tile"+(cur&&cur.id===c.id?" on":""));b.type="button";b.appendChild(el("i",null,c.icon));b.appendChild(document.createTextNode(c[K()].t));b.addEventListener("click",function(){openCard(c.id)});g.appendChild(b)});
   $("hi").textContent=u.hi+(NOTE[L]?"\n\n"+NOTE[L]:"");
   $("t").placeholder=u.ph;$("s").textContent=u.send;$("cam").textContent=u.cam;$("pvx").textContent=u.rm;$("phn").textContent=u.phn+(NOTE[L]?" "+NOTE[L]:"");$("disc").textContent=u.disc;$("new").textContent=u.newc;

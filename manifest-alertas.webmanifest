@@ -1,0 +1,19 @@
+{
+ "name": "Neuro Cian · Alertas de desastres",
+ "short_name": "Alertas",
+ "description": "Alertas rojas y naranjas cerca de ti, medidas de protección, mapa y rutas con Google Maps.",
+ "start_url": "alertas.html?app=1",
+ "scope": "./",
+ "id": "alertas.html",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#8F1D1D",
+ "theme_color": "#8F1D1D",
+ "lang": "es",
+ "icons": [
+  {"src":"icon-al-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"icon-al-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+  {"src":"icon-al-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ],
+ "categories":["weather","utilities"]
+}
