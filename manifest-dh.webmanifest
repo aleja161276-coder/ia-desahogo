@@ -1,0 +1,19 @@
+{
+ "name": "Neuro Cian · Derechos humanos",
+ "short_name": "Derechos",
+ "description": "Pregunta sobre derechos humanos con respuestas citadas de normas y prepara tutela, impugnación, desacato o derecho de petición en PDF.",
+ "start_url": "derechos-humanos.html?app=1",
+ "scope": "./",
+ "id": "derechos-humanos.html",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0B4F6E",
+ "theme_color": "#0B4F6E",
+ "lang": "es",
+ "icons": [
+  {"src":"icon-dh-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"icon-dh-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+  {"src":"icon-dh-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ],
+ "categories":["education","utilities"]
+}

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neuro Cian · Derechos humanos</title>
+<meta name="description" content="Pregunta sobre derechos humanos con respuestas citadas de las normas cargadas y prepara tutela, impugnación, desacato o derecho de petición en PDF. Gratis.">
+<meta name="theme-color" content="#0b4f6e"><link rel="icon" href="icon-dh-192.png"><link rel="manifest" href="manifest-dh.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-dh.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Derechos">
+<style>
+:root{--bg:#eef8fa;--fg:#10262e;--surface:#fff;--surface2:#dcf0f4;--main:#0b4f6e;--accent:#0b7a99;--line:#bfdde5;--ok:#1e7a46;--r:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#09181d;--fg:#e6f3f6;--surface:#12272e;--surface2:#1b3841;--main:#7fd6ea;--accent:#35b6d6;--line:#2c4b55;--ok:#69d392}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 90px}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;flex-wrap:wrap}.top a{color:var(--main);font-weight:700;text-decoration:none}
+.langs{display:flex;gap:6px;flex-wrap:wrap}.langs button{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}.langs button[aria-pressed=true]{background:var(--main);color:var(--bg);border-color:var(--main)}
+.hero{border-radius:var(--r);overflow:hidden;background:#7cc6cf;position:relative}
+.hero img{display:block;width:100%;height:auto}
+.hero .sr{position:absolute;left:-9999px}
+.vid{margin:14px 0;border-radius:var(--r);overflow:hidden;background:#000}.vid video{display:block;width:100%;max-height:420px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.box h2{margin:0 0 8px;font-size:1.12rem;color:var(--main)}
+.warn{background:#fff3cf;color:#3a2a00;border-left:6px solid #d99a00;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.95rem}
+@media(prefers-color-scheme:dark){.warn{background:#3a2d0d;color:#ffe8b0}}
+.btn{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;background:var(--accent);color:#fff;min-height:46px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+@media(prefers-color-scheme:dark){.btn{color:#05222b}}
+.btn.g{background:var(--surface2);color:var(--fg)}.btn:disabled{opacity:.5}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.quick button{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:12px;font:inherit;cursor:pointer;min-height:64px}
+.quick button b{display:block;color:var(--main)}.quick button span{font-size:.85rem;opacity:.85}
+.quick button[aria-pressed=true]{border-color:var(--accent);background:var(--surface2)}
+#log{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.m1{padding:10px 13px;border-radius:14px;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere}
+.m1.u{align-self:flex-end;background:var(--main);color:var(--bg)}.m1.a{align-self:flex-start;background:var(--surface);border:1px solid var(--line)}
+.m1.a.a2{border-left:5px solid var(--accent)}
+.src{margin-top:8px;font-size:.86rem;white-space:normal}.src summary{cursor:pointer;font-weight:700;color:var(--main)}
+.src ol{margin:6px 0 0;padding-left:0;list-style:none}.src li{margin:6px 0;padding:8px 10px;background:var(--surface2);border-radius:10px}
+.src li b{color:var(--main)}.src li q{display:block;margin-top:4px;opacity:.9;quotes:none;font-size:.82rem}
+.ficha{display:inline-block;font-size:.72rem;border-radius:99px;padding:1px 8px;background:#fff3cf;color:#3a2a00;margin-left:6px}
+.miss{margin-top:8px;font-size:.9rem;white-space:normal}.miss ul{margin:4px 0 0;padding-left:20px}
+.docard{margin-top:10px;border:2px solid var(--accent);border-radius:14px;padding:12px;background:var(--bg);white-space:normal}
+.docard h3{margin:0 0 6px;font-size:1rem;color:var(--main)}.docard ul{margin:6px 0;padding-left:20px;font-size:.9rem}
+.docard .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.prev{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;font:.85rem/1.5 Georgia,"Times New Roman",serif;background:var(--surface);white-space:pre-wrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+textarea{font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-height:84px;resize:vertical}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.chip{font-size:.8rem;border-radius:99px;padding:3px 6px 3px 12px;background:var(--surface2);display:inline-flex;gap:6px;align-items:center}.chip button{border:0;background:transparent;color:inherit;font:inherit;font-size:1rem;cursor:pointer;padding:0 6px}
+.st{font-size:.9rem;min-height:1.3em;opacity:.9}
+.tiny{font-size:.82rem;opacity:.85}
+.links a{color:var(--main);font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin:0 2px;animation:b 1s infinite}.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+[dir=rtl] .m1.u{align-self:flex-start}[dir=rtl] .m1.a{align-self:flex-end}
+</style></head><body>
+<div class="wrap" id="app">
+<div class="top"><a href="index.html" id="back">← Inicio</a><div class="langs" id="langs" role="group" aria-label="Idioma"></div></div>
+<div class="hero"><img src="dh-banner.jpg" alt="Derechos humanos. Conocimiento, justicia e igualdad para todos. Con Neuro Cian" width="1309" height="736" fetchpriority="high"></div>
+<div class="vid" id="vidbox"><video id="vid" controls playsinline preload="none" poster="neuro-dh-poster.jpg" onerror="document.getElementById('vidbox').style.display='none'"><source src="neuro-dh.mp4" type="video/mp4"></video></div>
+
+<div class="warn" id="warn"></div>
+
+<div class="box"><h2 id="h1"></h2>
+<div class="quick" id="quick"></div>
+</div>
+
+<div class="box"><h2 id="h2"></h2>
+<div id="log" aria-live="polite"></div>
+<div class="st" id="st"></div>
+<label for="t" class="tiny" id="lt"></label>
+<textarea id="t" rows="3"></textarea>
+<div class="chips" id="files"></div>
+<div class="row"><button class="btn g" id="inst" type="button" hidden></button></div>
+<div class="row">
+ <button class="btn g" id="att" type="button"></button>
+ <input type="file" id="fi" accept="image/*,application/pdf" multiple hidden>
+ <button class="btn" id="send" type="button"></button>
+ <button class="btn g" id="clr" type="button"></button>
+</div>
+<p class="tiny" id="priv"></p>
+</div>
+
+<div class="box links"><h2 id="h3"></h2><div id="help"></div></div>
+<p class="tiny" id="foot"></p>
+</div>
+
+<script src="jspdf.min.js" defer></script>
+<script>
+(function(){
+"use strict";
+var AI="https://ia-desahogo-ia.onrender.com";
+var $=function(i){return document.getElementById(i)};
+var TX={
+es:{dir:"ltr",inst:"📲 Instalar app Derechos humanos",instm:"Para instalar: en iPhone toca Compartir y «Agregar a inicio»; en Android abre el menú ⋮ y «Instalar aplicación».",back:"← Inicio",warn:"Neuro Cian te orienta con las normas que tiene cargadas y cita de dónde sale cada cosa. NO es abogada y esto NO reemplaza a un abogado ni a un juez. Si algo no está en sus normas, te lo dice y no lo inventa. Revisa siempre los datos y los plazos antes de presentar un escrito. Si tu vida, salud o libertad están en riesgo, acude ya a un juez, a la Defensoría del Pueblo o llama al 123.",h1:"¿Qué necesitas?",
+q:[["tutela","Acción de tutela","Cuando una autoridad o un particular vulnera un derecho fundamental"],["impugnacion","Impugnar un fallo de tutela","Si no estás de acuerdo con la decisión del juez"],["desacato","Desacato","Cuando no cumplieron lo que el juez ordenó"],["peticion","Derecho de petición","Pedir información o una respuesta a una entidad"],["pregunta","Preguntar sobre normas","Derechos humanos, Corte IDH, jurisprudencia"]],
+h2:"Conversa con Neuro Cian",lt:"Cuéntame qué te pasa o qué quieres saber",ph:"Escribe aquí. Puedes subir fotos o PDF de tus documentos (fallo, respuesta de la entidad, historia clínica, etc.).",send:"Enviar",att:"📎 Adjuntar documento",clr:"Empezar de nuevo",
+priv:"Privacidad: lo que escribes y subes se envía a un servidor y a Google Gemini para generar la respuesta. Esta página no guarda tu conversación. Sube solo lo necesario y evita compartir tu clave, contraseñas o datos bancarios.",
+hi:"Hola, soy Neuro Cian. Te ayudo a entender tus derechos con las normas que tengo cargadas y a preparar tu escrito (tutela, impugnación, desacato o derecho de petición). Elige una opción arriba o cuéntame qué te pasó.",
+starts:{tutela:"Quiero hacer una acción de tutela. ",impugnacion:"Quiero impugnar un fallo de tutela. ",desacato:"Quiero presentar un desacato porque no cumplieron el fallo. ",peticion:"Quiero hacer un derecho de petición. ",pregunta:"Quiero preguntar: "},
+thinking:"Neuro Cian está revisando las normas…",err:"No pude conectarme. Revisa tu internet e inténtalo otra vez (si el servidor estaba dormido, puede tardar un minuto).",big:"Ese archivo es muy pesado (máx. 2,5 MB para PDF). Súbelo como foto o dame el texto.",nofile:"Solo fotos o PDF.",
+src:"Fuentes citadas",ficha:"resumen",need:"Para armar tu documento aún necesito:",doc:"Borrador listo",pdf:"⬇ Descargar PDF",cp:"Copiar texto",pv:"Ver borrador",copied:"Copiado",rev:"Revisa antes de presentar:",
+h3:"Si necesitas ayuda de una persona",help:'<a href="https://www.defensoria.gov.co" target="_blank" rel="noopener">Defensoría del Pueblo</a> · <a href="https://www.ramajudicial.gov.co" target="_blank" rel="noopener">Rama Judicial</a> · Consultorios jurídicos de las universidades (gratis) · Personería de tu municipio.',
+foot:"Base de conocimiento: Convención Americana, Convenios de Ginebra, Opinión Consultiva OC-32/25 de la Corte IDH, Cartilla de tutela de la Defensoría del Pueblo, boletines del Consejo de Estado 2026, curso del Acuerdo de Escazú, y resúmenes del Decreto 2591 de 1991 y la Ley 1755 de 2015. Incluye la Convención Americana y los Convenios de Ginebra. Aún no tiene textos de la CIJ (La Haya) ni del Estatuto de Roma: si preguntas por eso, te lo dirá."},
+en:{dir:"ltr",inst:"📲 Install Human rights app",instm:"To install: on iPhone tap Share then “Add to Home Screen”; on Android open the ⋮ menu and “Install app”.",back:"← Home",warn:"Neuro Cian guides you using the norms loaded in her knowledge base and cites where each point comes from. She is NOT a lawyer and this does NOT replace a lawyer or a judge. If something is not in her norms she will say so, not invent it. Always check data and deadlines before filing. Documents are produced in Spanish (Colombian courts require it). If your life, health or freedom is at risk, go to a judge or the Ombudsman now or call 123.",h1:"What do you need?",
+q:[["tutela","Tutela action","When an authority or a private party violates a fundamental right"],["impugnacion","Appeal a tutela ruling","If you disagree with the judge's decision"],["desacato","Contempt (desacato)","When the judge's order was not obeyed"],["peticion","Right of petition","Ask an agency for information or an answer"],["pregunta","Ask about norms","Human rights, IACtHR, case law"]],
+h2:"Talk with Neuro Cian",lt:"Tell me what happened or what you want to know",ph:"Write here. You can upload photos or PDFs of your documents (ruling, agency reply, medical record, etc.).",send:"Send",att:"📎 Attach document",clr:"Start over",
+priv:"Privacy: what you write and upload is sent to a server and to Google Gemini to produce the answer. This page does not store your conversation. Upload only what is needed; never share passwords or bank data.",
+hi:"Hi, I'm Neuro Cian. I help you understand your rights using the norms I have loaded and prepare your filing (tutela, appeal, contempt or right of petition). Pick an option above or tell me what happened.",
+starts:{tutela:"I want to file a tutela action. ",impugnacion:"I want to appeal a tutela ruling. ",desacato:"I want to file a contempt motion because the ruling was not obeyed. ",peticion:"I want to make a right of petition. ",pregunta:"I want to ask: "},
+thinking:"Neuro Cian is checking the norms…",err:"I couldn't connect. Check your internet and try again (if the server was asleep it can take a minute).",big:"That file is too large (max 2.5 MB for PDF). Upload it as a photo or give me the text.",nofile:"Photos or PDF only.",
+src:"Sources cited",ficha:"summary",need:"To build your document I still need:",doc:"Draft ready",pdf:"⬇ Download PDF",cp:"Copy text",pv:"View draft",copied:"Copied",rev:"Check before filing:",
+h3:"If you need a person's help",help:'<a href="https://www.defensoria.gov.co" target="_blank" rel="noopener">Ombudsman (Defensoría del Pueblo)</a> · <a href="https://www.ramajudicial.gov.co" target="_blank" rel="noopener">Judicial Branch</a> · University legal clinics (free) · Your municipal Personería.',
+foot:"Knowledge base: American Convention, Geneva Conventions, IACtHR Advisory Opinion OC-32/25, Defensoría del Pueblo tutela booklet, Consejo de Estado 2026 bulletins, Escazú Agreement course, and summaries of Decree 2591/1991 and Law 1755/2015. It also includes the American Convention and the Geneva Conventions; it does not yet have ICJ or Rome Statute texts."},
+zh:{dir:"ltr",inst:"📲 安装人权应用",instm:"安装：iPhone 点“分享”→“添加到主屏幕”；Android 打开菜单 ⋮ →“安装应用”。",back:"← 首页",warn:"Neuro Cian 依据已载入的法律规范为你提供指引，并注明每一点的出处。她不是律师，不能替代律师或法官。若某事不在她的规范中，她会直说，不会编造。提交前请务必核对资料和期限。文书以西班牙语生成（哥伦比亚法院要求）。如生命、健康或自由受到威胁，请立即求助法官、人权监察署或拨打 123。",h1:"你需要什么？",
+q:[["tutela","保护令（tutela）","当当局或个人侵犯基本权利时"],["impugnacion","对判决提出异议","不同意法官的决定"],["desacato","藐视法庭（desacato）","对方未执行法官命令"],["peticion","请愿权","向机构申请信息或答复"],["pregunta","询问规范","人权、美洲人权法院、判例"]],
+h2:"与 Neuro Cian 对话",lt:"告诉我发生了什么或你想了解什么",ph:"在此输入。可上传文件照片或 PDF（判决、机构回复、病历等）。",send:"发送",att:"📎 添加文件",clr:"重新开始",
+priv:"隐私：你输入和上传的内容会发送到服务器和 Google Gemini 以生成回答。本页面不保存对话。仅上传必要内容，切勿分享密码或银行信息。",
+hi:"你好，我是 Neuro Cian。我依据已载入的规范帮你了解权利，并准备文书（保护令、异议、藐视法庭或请愿）。请在上方选择，或直接告诉我发生了什么。",
+starts:{tutela:"我想提起保护令。",impugnacion:"我想对保护令判决提出异议。",desacato:"判决没有被执行，我想提出藐视法庭申请。",peticion:"我想提出请愿。",pregunta:"我想问："},
+thinking:"Neuro Cian 正在查阅规范…",err:"无法连接。请检查网络后重试（服务器休眠时可能需要一分钟）。",big:"文件太大（PDF 最大 2.5 MB）。请上传照片或提供文字。",nofile:"仅限照片或 PDF。",
+src:"引用来源",ficha:"摘要",need:"要生成文书，我还需要：",doc:"草稿已就绪",pdf:"⬇ 下载 PDF",cp:"复制文本",pv:"查看草稿",copied:"已复制",rev:"提交前请核对：",
+h3:"需要真人帮助时",help:'<a href="https://www.defensoria.gov.co" target="_blank" rel="noopener">人权监察署</a> · <a href="https://www.ramajudicial.gov.co" target="_blank" rel="noopener">司法部门</a> · 大学法律诊所（免费）· 当地市政监察办公室。',
+foot:"知识库：《美洲人权公约》、日内瓦公约、美洲人权法院咨询意见 OC-32/25、人权监察署保护令手册、2026 年国务委员会公报、《埃斯卡苏协定》课程，以及第 2591/1991 号法令和第 1755/2015 号法律摘要。另含《美洲人权公约》和日内瓦公约；尚无国际法院或罗马规约文本。"},
+ar:{dir:"rtl",inst:"📲 تثبيت تطبيق حقوق الإنسان",instm:"للتثبيت: على آيفون اضغط مشاركة ثم «إضافة إلى الشاشة الرئيسية»؛ وعلى أندرويد افتح القائمة ⋮ ثم «تثبيت التطبيق».",back:"→ الرئيسية",warn:"تقدّم لك Neuro Cian إرشادًا استنادًا إلى القواعد المحمّلة في قاعدة معارفها وتذكر مصدر كل نقطة. هي ليست محامية ولا تُغني عن محامٍ أو قاضٍ. وإن لم يكن الأمر في قواعدها فستقول ذلك ولن تختلق. راجع البيانات والمواعيد قبل التقديم. تُحرَّر الوثائق بالإسبانية (تشترطها المحاكم الكولومبية). وإن كانت حياتك أو صحتك أو حريتك في خطر فتوجّه فورًا إلى قاضٍ أو إلى أمين المظالم أو اتصل بـ 123.",h1:"ماذا تحتاج؟",
+q:[["tutela","دعوى الحماية (tutela)","عندما تنتهك سلطة أو جهة خاصة حقًا أساسيًا"],["impugnacion","الطعن في حكم","إذا لم توافق على قرار القاضي"],["desacato","ازدراء المحكمة (desacato)","عندما لا يُنفَّذ أمر القاضي"],["peticion","حق التقدّم بطلب","طلب معلومات أو ردّ من جهة"],["pregunta","اسأل عن القواعد","حقوق الإنسان، المحكمة الأمريكية، السوابق"]],
+h2:"تحدّث مع Neuro Cian",lt:"أخبرني بما حدث أو بما تريد معرفته",ph:"اكتب هنا. يمكنك رفع صور أو ملفات PDF لوثائقك (الحكم، ردّ الجهة، التقرير الطبي...).",send:"إرسال",att:"📎 إرفاق وثيقة",clr:"ابدأ من جديد",
+priv:"الخصوصية: ما تكتبه وترفعه يُرسل إلى خادم وإلى Google Gemini لإنتاج الإجابة. لا تحفظ هذه الصفحة محادثتك. ارفع ما يلزم فقط ولا تشارك كلمات المرور أو بيانات البنك.",
+hi:"مرحبًا، أنا Neuro Cian. أساعدك على فهم حقوقك بالقواعد المحمّلة لديّ وعلى إعداد مذكرتك (حماية، طعن، ازدراء أو حق تقدّم بطلب). اختر خيارًا أعلاه أو أخبرني بما حدث.",
+starts:{tutela:"أريد رفع دعوى حماية. ",impugnacion:"أريد الطعن في حكم حماية. ",desacato:"أريد تقديم ازدراء لأن الحكم لم يُنفَّذ. ",peticion:"أريد تقديم حق طلب. ",pregunta:"أريد أن أسأل: "},
+thinking:"Neuro Cian تراجع القواعد…",err:"تعذّر الاتصال. تحقّق من الإنترنت وحاول مجددًا (قد يستغرق الخادم دقيقة إن كان نائمًا).",big:"الملف كبير (الحد الأقصى 2.5 ميغابايت لـ PDF). ارفعه كصورة أو أعطني النص.",nofile:"صور أو PDF فقط.",
+src:"المصادر المذكورة",ficha:"ملخص",need:"لإعداد وثيقتك ما زلت أحتاج:",doc:"المسودة جاهزة",pdf:"⬇ تنزيل PDF",cp:"نسخ النص",pv:"عرض المسودة",copied:"تم النسخ",rev:"راجع قبل التقديم:",
+h3:"إن احتجت مساعدة شخص",help:'<a href="https://www.defensoria.gov.co" target="_blank" rel="noopener">أمين المظالم</a> · <a href="https://www.ramajudicial.gov.co" target="_blank" rel="noopener">السلطة القضائية</a> · العيادات القانونية الجامعية (مجانًا) · مكتب المظالم البلدي.',
+foot:"قاعدة المعرفة: الاتفاقية الأمريكية، اتفاقيات جنيف، الرأي الاستشاري OC-32/25، كتيّب الحماية لأمين المظالم، نشرات مجلس الدولة 2026، دورة اتفاق إسكازو، وملخصات المرسوم 2591/1991 والقانون 1755/2015. وتتضمن الاتفاقية الأمريكية واتفاقيات جنيف؛ ولا تتضمن بعد نصوص محكمة العدل الدولية ولا نظام روما."},
+ru:{dir:"ltr",inst:"📲 Установить приложение «Права человека»",instm:"Установка: на iPhone — «Поделиться» → «На экран Домой»; на Android — меню ⋮ → «Установить приложение».",back:"← Главная",warn:"Neuro Cian даёт ориентиры по загруженным в её базу нормам и указывает источник каждого утверждения. Она НЕ юрист и НЕ заменяет адвоката или судью. Если чего-то нет в её нормах, она так и скажет, а не выдумает. Перед подачей проверьте данные и сроки. Документы составляются на испанском (этого требуют суды Колумбии). Если под угрозой жизнь, здоровье или свобода, немедленно обратитесь к судье, омбудсмену или позвоните 123.",h1:"Что вам нужно?",
+q:[["tutela","Иск тутела","Когда власть или частное лицо нарушает основное право"],["impugnacion","Обжаловать решение","Если вы не согласны с решением судьи"],["desacato","Неисполнение (desacato)","Когда приказ судьи не выполнен"],["peticion","Право петиции","Запросить информацию или ответ у органа"],["pregunta","Вопрос о нормах","Права человека, МАСПЧ, практика"]],
+h2:"Поговорите с Neuro Cian",lt:"Расскажите, что случилось или что хотите узнать",ph:"Пишите здесь. Можно загрузить фото или PDF документов (решение, ответ органа, медкарта и т. д.).",send:"Отправить",att:"📎 Прикрепить документ",clr:"Начать заново",
+priv:"Конфиденциальность: то, что вы пишете и загружаете, отправляется на сервер и в Google Gemini для ответа. Страница не хранит переписку. Загружайте только необходимое, не делитесь паролями и банковскими данными.",
+hi:"Здравствуйте, я Neuro Cian. Помогаю понять ваши права по загруженным нормам и подготовить документ (тутела, обжалование, desacato, право петиции). Выберите вариант выше или расскажите, что случилось.",
+starts:{tutela:"Хочу подать иск тутела. ",impugnacion:"Хочу обжаловать решение по тутеле. ",desacato:"Хочу подать desacato: решение не исполнено. ",peticion:"Хочу подать право петиции. ",pregunta:"Хочу спросить: "},
+thinking:"Neuro Cian проверяет нормы…",err:"Не удалось подключиться. Проверьте интернет и повторите (если сервер спал, это может занять минуту).",big:"Файл слишком большой (PDF до 2,5 МБ). Загрузите фото или дайте текст.",nofile:"Только фото или PDF.",
+src:"Источники",ficha:"резюме",need:"Для составления документа мне ещё нужно:",doc:"Черновик готов",pdf:"⬇ Скачать PDF",cp:"Копировать текст",pv:"Показать черновик",copied:"Скопировано",rev:"Проверьте перед подачей:",
+h3:"Если нужна помощь человека",help:'<a href="https://www.defensoria.gov.co" target="_blank" rel="noopener">Омбудсмен (Defensoría del Pueblo)</a> · <a href="https://www.ramajudicial.gov.co" target="_blank" rel="noopener">Судебная власть</a> · Юридические клиники университетов (бесплатно) · Персонерия вашего муниципалитета.',
+foot:"База знаний: Американская конвенция, Женевские конвенции, консультативное заключение OC-32/25, брошюра о тутеле, бюллетени Государственного совета 2026, курс по Соглашению Эскасу, краткие изложения Декрета 2591/1991 и Закона 1755/2015. Есть Американская конвенция и Женевские конвенции; текстов МС ООН и Римского статута пока нет."}
+};
+var L="es";try{var qs=new URLSearchParams(location.search).get("lang");var sv=localStorage.getItem("dhlang");L=TX[qs]?qs:(TX[sv]?sv:(TX[(navigator.language||"es").slice(0,2)]?(navigator.language||"es").slice(0,2):"es"))}catch(e){}
+var NAMES={es:"Español",en:"English",zh:"中文",ar:"العربية",ru:"Русский"};
+var hist=[],files=[],want=null,busy=false;
+function U(){return TX[L]}
+function setLang(l){L=l;try{localStorage.setItem("dhlang",l)}catch(e){}
+ document.documentElement.lang=l;document.documentElement.dir=U().dir;
+ var u=U();$("back").textContent=u.back;$("warn").textContent=u.warn;$("h1").textContent=u.h1;$("h2").textContent=u.h2;$("lt").textContent=u.lt;$("t").placeholder=u.ph;
+ $("inst").textContent=u.inst;$("send").textContent=u.send;$("att").textContent=u.att;$("clr").textContent=u.clr;$("priv").textContent=u.priv;$("h3").textContent=u.h3;$("help").innerHTML=u.help;$("foot").textContent=u.foot;
+ var lb=$("langs");lb.textContent="";Object.keys(NAMES).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=NAMES[k];b.setAttribute("aria-pressed",k===L);b.onclick=function(){setLang(k)};lb.appendChild(b)});
+ var q=$("quick");q.textContent="";u.q.forEach(function(x){var b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed",want===x[0]);var a=document.createElement("b");a.textContent=x[1];var s=document.createElement("span");s.textContent=x[2];b.appendChild(a);b.appendChild(s);b.onclick=function(){pickQ(x[0])};q.appendChild(b)});
+ if(!hist.length&&!$("log").children.length)bot(u.hi)}
+function pickQ(k){want=(k==="pregunta")?null:k;var t=$("t");if(!t.value.trim())t.value=U().starts[k];Array.prototype.forEach.call($("quick").children,function(b,i){b.setAttribute("aria-pressed",U().q[i][0]===k)});t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(e){}}
+function el(c,txt){var d=document.createElement("div");d.className=c;if(txt!=null)d.textContent=txt;return d}
+function user(t){var d=el("m1 u",t);$("log").appendChild(d);d.scrollIntoView({block:"nearest"})}
+function bot(t,extra){var d=el("m1 a",t);if(extra)d.appendChild(extra);$("log").appendChild(d);d.scrollIntoView({block:"nearest"});return d}
+function renderChips(){var c=$("files");c.textContent="";files.forEach(function(f,i){var s=document.createElement("span");s.className="chip";var n=document.createElement("span");n.textContent=f.name;var x=document.createElement("button");x.type="button";x.setAttribute("aria-label","x");x.textContent="×";x.onclick=function(){files.splice(i,1);renderChips()};s.appendChild(n);s.appendChild(x);c.appendChild(s)})}
+function addFile(f){
+ if(files.length>=4)return;
+ if(f.type==="application/pdf"){if(f.size>2500000){$("st").textContent=U().big;return}
+  var r=new FileReader();r.onload=function(){files.push({name:f.name,mime:"application/pdf",data:String(r.result).split(",")[1]});renderChips()};r.readAsDataURL(f)}
+ else if(/^image\//.test(f.type)){var im=new Image(),u=URL.createObjectURL(f);
+  im.onload=function(){var m=1500,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+   files.push({name:f.name||"foto.jpg",mime:"image/jpeg",data:c.toDataURL("image/jpeg",.8).split(",")[1]});renderChips()};
+  im.onerror=function(){$("st").textContent=U().nofile};im.src=u}
+ else $("st").textContent=U().nofile}
+$("att").onclick=function(){$("fi").click()};
+$("fi").onchange=function(){Array.prototype.forEach.call(this.files,addFile);this.value=""};
+$("clr").onclick=function(){hist=[];files=[];want=null;renderChips();$("log").textContent="";$("t").value="";$("st").textContent="";setLang(L)};
+function sources(list){
+ if(!list||!list.length)return null;var d=document.createElement("details");d.className="src";var s=document.createElement("summary");s.textContent=U().src+" ("+list.length+")";d.appendChild(s);var ol=document.createElement("ol");
+ list.forEach(function(f){var li=document.createElement("li");var b=document.createElement("b");b.textContent="["+f.n+"] "+f.doc;li.appendChild(b);var p=document.createElement("span");p.textContent=" · "+(f.f?"":"p. ")+f.p;li.appendChild(p);if(f.f){var k=document.createElement("span");k.className="ficha";k.textContent=U().ficha;li.appendChild(k)}
+  var q=document.createElement("q");q.textContent="“"+f.x.replace(/\s+/g," ")+"…”";li.appendChild(q);ol.appendChild(li)});
+ d.appendChild(ol);return d}
+function docText(d){var o=[];(d.destinatario||[]).forEach(function(x){o.push(x)});if(d.destinatario&&d.destinatario.length)o.push("");if(d.referencia){o.push("Ref.: "+d.referencia);o.push("")}o.push(d.titulo||"");o.push("");
+ (d.secciones||[]).forEach(function(s){o.push(s.titulo);o.push("");s.parrafos.forEach(function(p){o.push(p);o.push("")})});(d.firma||[]).forEach(function(x){o.push(x)});return o.join("\n")}
+function makePDF(d){
+ var J=window.jspdf&&window.jspdf.jsPDF;if(!J){alert("PDF no disponible: recarga la página.");return}
+ var pdf=new J({unit:"mm",format:"letter"}),W=215.9,H=279.4,ML=30,MR=25,MT=25,MB=25,w=W-ML-MR,y=MT,lh=6;
+ pdf.setFont("times","normal");pdf.setFontSize(12);
+ function need(n){if(y+n>H-MB){pdf.addPage();y=MT}}
+ function lines(t,o){o=o||{};pdf.setFont("times",o.b?"bold":"normal");var a=pdf.splitTextToSize(String(t),w);a.forEach(function(l){need(lh);if(o.c){pdf.text(l,W/2,y,{align:"center"})}else pdf.text(l,ML,y,o.j&&l!==a[a.length-1]?{maxWidth:w,align:"justify"}:undefined);y+=lh})}
+ (d.destinatario||[]).forEach(function(x){lines(x)});if(d.destinatario&&d.destinatario.length)y+=lh;
+ if(d.referencia){lines("Ref.: "+d.referencia,{b:true});y+=lh/2}
+ y+=lh/2;lines(d.titulo||"",{b:true,c:true});y+=lh;
+ (d.secciones||[]).forEach(function(s){need(lh*3);lines(s.titulo,{b:true,c:true});y+=lh/3;s.parrafos.forEach(function(p){lines(p,{j:true});y+=lh/2});y+=lh/2});
+ y+=lh;need(lh*(d.firma||[]).length+30);(d.firma||[]).forEach(function(x,i){if(i===1)y+=14;lines(x)});
+ var n=pdf.getNumberOfPages();for(var i=1;i<=n;i++){pdf.setPage(i);pdf.setFont("times","normal");pdf.setFontSize(10);pdf.text("Página "+i+" de "+n,W/2,H-12,{align:"center"});pdf.setFontSize(12)}
+ var dt=new Date().toISOString().slice(0,10);pdf.save((d.tipo||"documento")+"_"+dt+".pdf")}
+function docCard(d){
+ var c=el("docard");var h=document.createElement("h3");h.textContent="📄 "+U().doc+" · "+(d.titulo||d.tipo);c.appendChild(h);
+ if(d.revisar&&d.revisar.length){var p=el("tiny",U().rev);p.style.fontWeight="700";c.appendChild(p);var ul=document.createElement("ul");d.revisar.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});c.appendChild(ul)}
+ var r=el("row");var b1=document.createElement("button");b1.className="btn";b1.type="button";b1.textContent=U().pdf;b1.onclick=function(){makePDF(d)};
+ var b2=document.createElement("button");b2.className="btn g";b2.type="button";b2.textContent=U().cp;b2.onclick=function(){var t=docText(d);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b2.textContent=U().copied},function(){})};
+ var b3=document.createElement("button");b3.className="btn g";b3.type="button";b3.textContent=U().pv;var pv=null;b3.onclick=function(){if(pv){pv.remove();pv=null;return}pv=el("prev",docText(d));c.appendChild(pv)};
+ r.appendChild(b1);r.appendChild(b2);r.appendChild(b3);c.appendChild(r);return c}
+function post(body,n){var ac=new AbortController(),to=setTimeout(function(){ac.abort()},75000);
+ return fetch(AI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal}).then(function(r){clearTimeout(to);if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||typeof j.respuesta!=="string")throw 0;return j})
+ .catch(function(){clearTimeout(to);if(n>0)return new Promise(function(r){setTimeout(r,2500)}).then(function(){return post(body,n-1)});throw 0})}
+function send(){
+ if(busy)return;var t=$("t").value.trim();if(!t&&!files.length)return;if(!t)t="…";
+ busy=true;$("send").disabled=true;var fl=files.slice();
+ user(t+(fl.length?"\n📎 "+fl.map(function(f){return f.name}).join(", "):""));hist.push({role:"user",text:t});
+ var msgs=hist.slice(-14).map(function(m,i,a){var o={role:m.role,text:m.text};if(m.role==="user"&&i===a.length-1&&fl.length)o.files=fl.map(function(f){return{mime:f.mime,data:f.data}});return o});
+ $("t").value="";files=[];renderChips();
+ var wait=el("m1 a");wait.innerHTML='<span class="dot"></span><span class="dot"></span><span class="dot"></span>';wait.setAttribute("aria-label",U().thinking);$("log").appendChild(wait);$("st").textContent=U().thinking;wait.scrollIntoView({block:"nearest"});
+ post({mode:"dh",lang:L,country:"CO",want:want,messages:msgs},1).then(function(j){
+  wait.remove();$("st").textContent="";var extra=document.createElement("div");
+  var txt=j.respuesta||"";
+  if(j.faltan&&j.faltan.length){var m=el("miss");var s=document.createElement("b");s.textContent=U().need;m.appendChild(s);var ul=document.createElement("ul");j.faltan.forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li)});m.appendChild(ul);extra.appendChild(m)}
+  if(j.documento)extra.appendChild(docCard(j.documento));
+  var sc=sources(j.fuentes);if(sc)extra.appendChild(sc);
+  var d=bot(txt,extra);d.className="m1 a a2";
+  var h=txt;if(j.documento)h+="\n[BORRADOR ENTREGADO: "+JSON.stringify(j.documento).slice(0,4800)+"]";else if(j.faltan&&j.faltan.length)h+="\nFaltan: "+j.faltan.join("; ");
+  hist.push({role:"model",text:h});
+ }).catch(function(){wait.remove();$("st").textContent="";bot(U().err);hist.pop()}).then(function(){busy=false;$("send").disabled=false});
+}
+$("send").onclick=send;
+$("t").addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();send()}});
+setLang(L);
+var dip=null,qs=location.search,stand=window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||navigator.standalone);
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dip=e});
+if(!stand&&!/embed=1/.test(qs))$("inst").hidden=false;
+$("inst").addEventListener("click",function(){if(dip){dip.prompt();dip=null}else{var n=$("st");n.textContent=U().instm}});
+if(/instalar=1/.test(qs))setTimeout(function(){if(dip){dip.prompt();dip=null}},800);
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+})();
+</script>
+<script src="a11y.js" defer></script></body></html>

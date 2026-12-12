@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neuro Cian · Ciencia y descubrimientos</title>
+<meta name="description" content="Resúmenes de descubrimientos científicos revisados varias veces al día, con enlace y crédito al artículo original, y retos para desarrolladores de IA. Gratis.">
+<meta name="theme-color" content="#146e78"><link rel="icon" href="icon-ci-192.png"><link rel="manifest" href="manifest-ci.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-ci.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ciencia">
+<style>
+:root{--bg:#eef9f8;--fg:#10282b;--surface:#fff;--surface2:#d9f0ee;--main:#146e78;--accent:#0e8a96;--line:#bfe0de;--r:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1a1c;--fg:#e4f4f3;--surface:#12292c;--surface2:#1a3a3e;--main:#86e2e5;--accent:#48c0c7;--line:#2b4c50}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 90px}
+.top{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;flex-wrap:wrap}.top a{color:var(--main);font-weight:700;text-decoration:none}
+.langs{display:flex;gap:6px}.langs button{border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:99px;padding:5px 12px;font:inherit;font-size:.85rem;cursor:pointer}.langs button[aria-pressed=true]{background:var(--main);color:var(--bg);border-color:var(--main)}
+.hero img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.vid{margin:14px 0;border-radius:var(--r);overflow:hidden;background:#000}.vid video{display:block;width:100%;max-height:420px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.box h2{margin:0 0 8px;font-size:1.12rem;color:var(--main)}
+.note{background:#fff3cf;color:#3a2a00;border-left:6px solid #d99a00;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.93rem}
+@media(prefers-color-scheme:dark){.note{background:#3a2d0d;color:#ffe8b0}}
+.dev{background:linear-gradient(135deg,#0f5560,#1aa3b0);color:#fff;border:0}.dev h2{color:#fff}.dev a{color:#fff;font-weight:800}
+.btn{border:0;border-radius:12px;padding:11px 15px;font:inherit;font-weight:800;cursor:pointer;background:var(--accent);color:#fff;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+@media(prefers-color-scheme:dark){.btn{color:#04252a}}
+.btn.g{background:var(--surface2);color:var(--fg)}
+.card{background:var(--surface);border:1px solid var(--line);border-left:7px solid var(--accent);border-radius:14px;padding:14px 16px;margin:14px 0}
+.card h3{margin:0 0 2px;font-size:1.12rem;line-height:1.3}.card .orig{font-size:.84rem;opacity:.8;margin-bottom:6px}
+.badge{display:inline-block;font-size:.74rem;border-radius:99px;padding:2px 10px;background:var(--surface2);margin-right:6px}.badge.new{background:var(--accent);color:#fff}
+.card ul{margin:8px 0;padding-left:20px}
+details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:var(--main)}
+.ia{background:var(--surface2);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:.93rem}
+.attr{font-size:.8rem;opacity:.85;margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.st{font-size:.9rem;min-height:1.3em;opacity:.9}.tiny{font-size:.82rem;opacity:.85}
+[dir=rtl] body{direction:rtl}
+</style></head><body>
+<div class="wrap">
+<div class="top"><a href="index.html" id="back">← Inicio</a><div class="langs" id="langs" role="group" aria-label="Idioma"></div></div>
+<div class="hero"><img src="ci-banner.jpg" alt="Ciencia y descubrimientos. Los últimos avances e investigaciones científicas. Con Neuro Cian" width="1309" height="736" fetchpriority="high"></div>
+<div class="vid" id="vidbox"><video controls playsinline preload="none" poster="neuro-ci-poster.jpg" onerror="document.getElementById('vidbox').style.display='none'"><source src="neuro-ci.mp4" type="video/mp4"></video></div>
+<div class="note" id="warn"></div>
+<div class="box dev"><h2 id="dh"></h2><p id="dp"></p><div class="row"><a class="btn g" id="dm" href="mailto:iadesahogo@gmail.com?subject=Neuro%20Cian%20cient%C3%ADfica%3A%20quiero%20colaborar"></a></div></div>
+<div class="row"><button class="btn g" id="rf" type="button"></button><button class="btn g" id="inst" type="button" hidden></button></div>
+<div class="st" id="st" role="status"></div>
+<div id="list"></div>
+<div class="box"><h2 id="ah"></h2><p class="tiny" id="ap"></p></div>
+</div>
+<script>
+(function(){
+"use strict";
+var AI="https://ia-desahogo-ia.onrender.com",SRC="https://allatra.media/author/igor-danilov";
+var $=function(i){return document.getElementById(i)};
+var TX={
+es:{dir:"ltr",back:"← Inicio",warn:"Neuro Cian revisa todos los días, y únicamente, la página del autor Igor Danilov en ALLATRA MEDIA, y te trae un resumen en español con el enlace al artículo original. Son resúmenes hechos por IA de textos de divulgación escritos por otra persona: pueden contener errores y no son revisión científica. Antes de usar un dato, lee el original y busca el estudio citado en él.",
+dh:"Para desarrolladores de IA 🤖",dp:"Cada hallazgo deja problemas abiertos: analizar datos, simular, descubrir patrones, medir, comunicar. Si desarrollas tecnología de IA, te invitamos a crear herramientas abiertas que ayuden a estos descubrimientos científicos y a que lleguen a más personas. Mira «¿Cómo podría ayudar la IA?» en cada tarjeta y escríbenos para colaborar.",dm:"✉ Quiero colaborar",
+rf:"↻ Actualizar",loading:"Buscando los artículos más recientes…",upd:"Última revisión del servidor: ",nolist:"No pude leer la lista de la fuente ahora; muestro lo último que tenía guardado.",err:"No pude conectarme. Si el servidor estaba dormido, puede tardar un minuto: toca «Actualizar».",empty:"Aún no hay artículos listos. Vuelve en unos minutos.",
+orig:"Título original: ",read:"Leer el artículo original ↗",ia:"¿Cómo podría ayudar la IA?",reto:"Reto: ",ideas:"Ideas (propuestas de Neuro Cian, no del artículo):",pend:"Resumen en preparación. Mientras tanto, puedes leer el original.",
+attr:"Resumen y traducción por Neuro Cian (IA), con cambios, de un artículo de Igor Danilov publicado en ALLATRA MEDIA bajo licencia CC BY-NC 4.0. Fuente: ",
+ah:"Sobre la fuente y los créditos",ap:"Los artículos pertenecen a sus autores y a ALLATRA MEDIA, que los publica bajo licencia Creative Commons Atribución-NoComercial 4.0 (CC BY-NC 4.0). Aquí solo se muestra un resumen adaptado, con crédito y enlace al original; no se copia el texto completo. Esta sección es gratuita y sin publicidad. Neuro Cian no está afiliada a ALLATRA MEDIA ni su contenido implica que ellos respalden esta app. Fuente consultada: ",inst:"📲 Instalar app Ciencia",instm:"Para instalar: en iPhone toca Compartir y «Agregar a inicio»; en Android abre el menú ⋮ y «Instalar aplicación»."},
+en:{dir:"ltr",back:"← Home",warn:"Neuro Cian checks every day, and only, author Igor Danilov's page on ALLATRA MEDIA and brings you a summary in Spanish with a link to the original article. These are AI summaries of popular-science texts written by someone else: they may contain errors and are not scientific review. Before relying on a fact, read the original and find the study it cites.",
+dh:"For AI developers 🤖",dp:"Every finding leaves open problems: analyzing data, simulating, finding patterns, measuring, communicating. If you build AI technology, we invite you to create open tools that help these scientific discoveries and bring them to more people. See “How could AI help?” on each card and write to us to collaborate.",dm:"✉ I want to collaborate",
+rf:"↻ Refresh",loading:"Looking for the latest articles…",upd:"Last server check: ",nolist:"I couldn't read the source list right now; showing what I had saved.",err:"I couldn't connect. If the server was asleep it can take a minute: tap “Refresh”.",empty:"No articles ready yet. Come back in a few minutes.",
+orig:"Original title: ",read:"Read the original article ↗",ia:"How could AI help?",reto:"Challenge: ",ideas:"Ideas (Neuro Cian's proposals, not the article's):",pend:"Summary in progress. Meanwhile you can read the original.",
+attr:"Summary and translation (into Spanish) by Neuro Cian (AI), with changes, of an article by Igor Danilov published on ALLATRA MEDIA under CC BY-NC 4.0. Source: ",
+ah:"About the source and credits",ap:"Articles belong to their authors and ALLATRA MEDIA, which publishes them under Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0). Only an adapted summary is shown, with credit and a link to the original; the full text is not copied. This section is free and ad-free. Neuro Cian is not affiliated with ALLATRA MEDIA and its content does not imply their endorsement. Source consulted: ",inst:"📲 Install Science app",instm:"To install: on iPhone tap Share then “Add to Home Screen”; on Android open the ⋮ menu and “Install app”."}
+};
+var L="es";try{var qs0=new URLSearchParams(location.search).get("lang");var sv=localStorage.getItem("cilang");L=TX[qs0]?qs0:(TX[sv]?sv:"es")}catch(e){}
+var NAMES={es:"Español",en:"English"},data=null,failed=false;
+function U(){return TX[L]}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function safeUrl(u){return /^https:\/\/allatra\.media\//.test(u)?u:"https://allatra.media/author/igor-danilov"}
+function fmt(d){if(!d)return"";try{return new Date(d).toLocaleDateString(L==="en"?"en":"es-CO",{year:"numeric",month:"long",day:"numeric"})}catch(e){return d}}
+function render(){
+ var u=U(),box=$("list");box.textContent="";
+ if(!data||!data.items||!data.items.length){$("st").textContent=failed?u.err:u.empty;return}
+ var st=[];if(data.checked)st.push(u.upd+new Date(data.checked).toLocaleString(L==="en"?"en":"es-CO"));if(data.listOk===false)st.push(u.nolist);$("st").textContent=st.join(" · ");
+ data.items.forEach(function(it){
+  var c=el("article","card");var meta=el("div");var b=el("span","badge",it.section||"ciencia");meta.appendChild(b);
+  if(it.date){meta.appendChild(el("span","badge",fmt(it.date)))}
+  if(it.first&&Date.now()-new Date(it.first).getTime()<3*864e5){meta.appendChild(el("span","badge new","nuevo"))}
+  c.appendChild(meta);
+  var es=it.es;c.appendChild(el("h3",null,es&&es.titulo?es.titulo:it.title));
+  c.appendChild(el("div","orig",u.orig+it.title));
+  if(es){c.appendChild(el("p",null,es.resumen));
+   if(es.puntos&&es.puntos.length){var ul=el("ul");es.puntos.forEach(function(p){ul.appendChild(el("li",null,p))});c.appendChild(ul)}
+   if(es.reto||(es.ideas&&es.ideas.length)){var d=el("details");d.appendChild(el("summary",null,"🤖 "+u.ia));var ia=el("div","ia");if(es.reto){var p=el("p");var s=el("b",null,u.reto);p.appendChild(s);p.appendChild(document.createTextNode(es.reto));ia.appendChild(p)}
+    if(es.ideas&&es.ideas.length){ia.appendChild(el("b",null,u.ideas));var l=el("ul");es.ideas.forEach(function(x){l.appendChild(el("li",null,x))});ia.appendChild(l)}d.appendChild(ia);c.appendChild(d)}}
+  else{c.appendChild(el("p",null,it.desc||""));c.appendChild(el("p","tiny",u.pend))}
+  var r=el("div","row");var a=el("a","btn",u.read);a.href=safeUrl(it.url);a.target="_blank";a.rel="noopener";r.appendChild(a);c.appendChild(r);
+  var at=el("div","attr",u.attr);var a2=el("a",null,safeUrl(it.url));a2.href=safeUrl(it.url);a2.target="_blank";a2.rel="noopener";at.appendChild(a2);c.appendChild(at);
+  box.appendChild(c)})}
+function load(){
+ $("st").textContent=U().loading;failed=false;
+ var ac=new AbortController(),to=setTimeout(function(){ac.abort()},60000);
+ fetch(AI+"/science",{signal:ac.signal}).then(function(r){clearTimeout(to);if(!r.ok)throw 0;return r.json()}).then(function(j){data=j;try{localStorage.setItem("cidata",JSON.stringify(j))}catch(e){}render()})
+ .catch(function(){clearTimeout(to);failed=true;if(!data){try{data=JSON.parse(localStorage.getItem("cidata")||"null")}catch(e){}}render()})}
+function setLang(l){L=l;try{localStorage.setItem("cilang",l)}catch(e){}document.documentElement.lang=l;document.documentElement.dir=U().dir;var u=U();
+ $("back").textContent=u.back;$("warn").textContent=u.warn;$("dh").textContent=u.dh;$("dp").textContent=u.dp;$("dm").textContent=u.dm;$("rf").textContent=u.rf;$("inst").textContent=u.inst;$("ah").textContent=u.ah;
+ var ap=$("ap");ap.textContent=u.ap;var a=el("a",null,SRC);a.href=SRC;a.target="_blank";a.rel="noopener";ap.appendChild(a);
+ var lb=$("langs");lb.textContent="";Object.keys(NAMES).forEach(function(k){var b=el("button",null,NAMES[k]);b.type="button";b.setAttribute("aria-pressed",k===L);b.onclick=function(){setLang(k)};lb.appendChild(b)});render()}
+$("rf").onclick=load;
+var dip=null,stand=window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||navigator.standalone);
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dip=e});
+if(!stand&&!/embed=1/.test(location.search))$("inst").hidden=false;
+$("inst").onclick=function(){if(dip){dip.prompt();dip=null}else $("st").textContent=U().instm};
+if(/instalar=1/.test(location.search))setTimeout(function(){if(dip){dip.prompt();dip=null}},800);
+try{data=JSON.parse(localStorage.getItem("cidata")||"null")}catch(e){}
+setLang(L);load();
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+})();
+</script>
+<script src="a11y.js" defer></script></body></html>

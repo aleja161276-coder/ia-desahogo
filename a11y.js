@@ -116,11 +116,11 @@
     var n;while((n=w.nextNode())){out.push(n.nodeValue.trim());if(out.join(" ").length>9000)break}
     return out.join(". ")
   }
-  function nodeText(n){var c=n.cloneNode(true);var b=c.querySelectorAll("button,.sp");for(var i=0;i<b.length;i++)b[i].remove();return (c.textContent||"").trim()}
+  function nodeText(n){var c=n.cloneNode(true);var b=c.querySelectorAll("button,.sp,.src");for(var i=0;i<b.length;i++)b[i].remove();return (c.textContent||"").trim()}
 
   /* respuestas del chat: leer automáticamente */
   function isBot(n){if(!n.classList)return false;var c=n.classList;
-    return (c.contains("m")&&c.contains("a"))||(c.contains("msg")&&(c.contains("bot")||c.contains("a")))}
+    return (c.contains("m")&&c.contains("a"))||(c.contains("m1")&&c.contains("a"))||(c.contains("msg")&&(c.contains("bot")||c.contains("a")))}
   var mo=new MutationObserver(function(ms){
     if(!S.auto||S.deaf)return;
     ms.forEach(function(m){m.addedNodes&&m.addedNodes.forEach(function(n){
@@ -159,7 +159,7 @@
       if((cur+" "+w).trim().length>n){lines.push(cur);cur=w}else cur=(cur+" "+w).trim()});lines.push(cur)});return lines.join("\n")}
   function dl(name,content,mime){var b=new Blob([content],{type:mime||"text/plain;charset=utf-8"}),a=D.createElement("a");
     a.href=URL.createObjectURL(b);a.download=name;D.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
-  function lastBot(){var l=D.getElementById("log");if(!l)return"";var m=l.querySelectorAll(".m.a,.msg.bot");return m.length?nodeText(m[m.length-1]):""}
+  function lastBot(){var l=D.getElementById("log");if(!l)return"";var m=l.querySelectorAll(".m.a,.m1.a,.msg.bot");return m.length?nodeText(m[m.length-1]):""}
   function selText(){try{return String(getSelection()||"").trim()}catch(e){return""}}
 
   /* ---------- aviso con luz (sordos) ---------- */
