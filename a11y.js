@@ -175,7 +175,7 @@
   /* ---------- panel ---------- */
   var root,panel,fab;
   function pageKey(){var p=location.pathname.toLowerCase();
-    if(/clima/.test(p))return"clima";if(/primeros/.test(p))return"pa";if(/alertas/.test(p))return"alertas";
+    if(/derechos/.test(p))return"dh";if(/ciencia/.test(p))return"ciencia";if(/clima/.test(p))return"clima";if(/primeros/.test(p))return"pa";if(/alertas/.test(p))return"alertas";
     if(/cuentos|juegos/.test(p))return null;return"desahogo"}
   function el(tag,att,txt){var e=D.createElement(tag);if(att)for(var k in att)e.setAttribute(k,att[k]);if(txt!=null)e.textContent=txt;return e}
   function tog(label,key,after){
