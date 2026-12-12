@@ -1,0 +1,19 @@
+{
+ "name": "Neuro Cian · Ecológica",
+ "short_name": "Ecológica",
+ "description": "Pregunta sobre contaminación plástica y clima con respuestas citadas de fuentes como la OCDE y la ONU.",
+ "start_url": "ecologica.html?app=1",
+ "scope": "./",
+ "id": "ecologica.html",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#1E6E48",
+ "theme_color": "#1E6E48",
+ "lang": "es",
+ "icons": [
+  {"src":"icon-eco-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+  {"src":"icon-eco-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+  {"src":"icon-eco-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+ ],
+ "categories":["education","utilities"]
+}

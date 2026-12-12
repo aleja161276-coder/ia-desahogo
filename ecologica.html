@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Neuro Cian · Ecológica</title>
+<meta name="description" content="Cómo la contaminación plástica afecta el clima, con fuentes citadas, y un agente que responde tus preguntas solo con esas fuentes. Gratis.">
+<meta name="theme-color" content="#1e6e48"><link rel="icon" href="icon-eco-192.png"><link rel="manifest" href="manifest-eco.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon-eco.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#eef8f1;--fg:#10281a;--surface:#fff;--surface2:#dcf0e2;--main:#1e6e48;--accent:#1f8a57;--line:#bfdfca;--r:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1a11;--fg:#e6f5ec;--surface:#12281b;--surface2:#1b3a28;--main:#7fe0a8;--accent:#3fc481;--line:#2c5240}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 90px}
+.top{padding:10px 0}.top a{color:var(--main);font-weight:700;text-decoration:none}
+.hero{border-radius:var(--r);overflow:hidden;background:#7cc6a0}.hero img{display:block;width:100%;height:auto}
+.vid{margin:14px 0;border-radius:var(--r);overflow:hidden;background:#000}.vid video{display:block;width:100%;max-height:420px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0}
+.box h2{margin:0 0 8px;font-size:1.12rem;color:var(--main)}
+.warn{background:#fff3cf;color:#3a2a00;border-left:6px solid #d99a00;border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.95rem}
+@media(prefers-color-scheme:dark){.warn{background:#3a2d0d;color:#ffe8b0}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+.stat{background:var(--surface2);border-radius:14px;padding:12px}.stat b{display:block;font-size:1.7rem;line-height:1.1;color:var(--main)}.stat span{font-size:.88rem}
+.info p{margin:.6em 0}.cite{font-size:.78rem;vertical-align:super;font-weight:700;color:var(--main);text-decoration:none}
+.btn{border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;background:var(--accent);color:#fff;min-height:46px}
+@media(prefers-color-scheme:dark){.btn{color:#04210f}}
+.btn.g{background:var(--surface2);color:var(--fg)}.btn:disabled{opacity:.5}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.quick button{text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:14px;padding:12px;font:inherit;cursor:pointer;min-height:60px}
+#log{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.m1{padding:10px 13px;border-radius:14px;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere}
+.m1.u{align-self:flex-end;background:var(--main);color:var(--bg)}.m1.a{align-self:flex-start;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent)}
+.src{margin-top:8px;font-size:.86rem;white-space:normal}.src summary{cursor:pointer;font-weight:700;color:var(--main)}
+.src ol{margin:6px 0 0;padding-left:0;list-style:none}.src li{margin:6px 0;padding:8px 10px;background:var(--surface2);border-radius:10px}
+.src a{color:var(--main);font-weight:700}.src q{display:block;margin-top:4px;opacity:.9;quotes:none;font-size:.82rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+textarea{font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-height:84px;resize:vertical}
+.st{font-size:.9rem;min-height:1.3em}.tiny{font-size:.82rem;opacity:.85}
+.refs{margin:6px 0 0;padding-left:20px;font-size:.9rem}.refs a{color:var(--main);overflow-wrap:anywhere}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin:0 2px;animation:b 1s infinite}.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}}
+</style></head><body>
+<div class="wrap" id="app">
+<div class="top"><a href="index.html">← Inicio</a></div>
+<div class="hero"><img src="eco-banner.jpg" alt="Neuro Cian Ecológica. Protección ambiental, biodiversidad y sostenibilidad. Con Neuro Cian" width="1309" height="736" fetchpriority="high"></div>
+<div class="vid" id="vidbox"><video id="vid" controls playsinline preload="none" poster="neuro-eco-poster.jpg" onerror="document.getElementById('vidbox').style.display='none'"><source src="neuro-eco.mp4" type="video/mp4"></video></div>
+<div class="warn">Neuro Cian responde <b>solo con las fuentes que aparecen abajo</b>. Si algo no está en ellas, te lo dirá en vez de inventarlo. Las cifras son estimaciones de cada fuente, con su año.</div>
+
+<div class="box info" id="info"><h2>🌍 ¿Cómo afecta la contaminación plástica al clima?</h2>
+<div class="stats">
+ <div class="stat"><b>3,4%</b><span>de las emisiones globales de gases de efecto invernadero vino de los plásticos en 2019 (1.800 millones de t) <a class="cite" href="#r1">[1]</a></span></div>
+ <div class="stat"><b>~90%</b><span>de esas emisiones salió de producir plásticos a partir de combustibles fósiles <a class="cite" href="#r1">[1]</a></span></div>
+ <div class="stat"><b>hasta 19%</b><span>de las emisiones globales en 2040 si todo sigue igual <a class="cite" href="#r2">[2]</a></span></div>
+ <div class="stat"><b>9%</b><span>del residuo plástico se reciclaba finalmente en 2019 <a class="cite" href="#r1">[1]</a></span></div>
+</div>
+<p><b>1. Se fabrica con combustibles fósiles.</b> La OCDE calcula que en 2019 los plásticos generaron 1.800 millones de toneladas de gases de efecto invernadero (3,4% del total mundial) y que cerca del 90% vino de la producción y conversión a partir de combustibles fósiles. <a class="cite" href="#r1">[1]</a> Cambio Climático de la ONU habla de cerca del 4% y de la industria de plásticos como la fuente industrial de gases de efecto invernadero que más rápido crece. <a class="cite" href="#r2">[2]</a></p>
+<p><b>2. Produce cada vez más y se recicla poco.</b> La producción pasó de 234 a 460 millones de toneladas entre 2000 y 2019. De los residuos, solo 9% se recicló, 19% se incineró, casi 50% fue a rellenos y 22% terminó en vertidos incontrolados, quema abierta o fugas al ambiente. <a class="cite" href="#r1">[1]</a></p>
+<p><b>3. Al degradarse al sol libera gases.</b> Un estudio de 2018 en PLOS ONE encontró que plásticos comunes liberan metano y etileno al exponerse a la luz solar; el polietileno de baja densidad (el de las bolsas) emitió más. Las emisiones continuaron aun en la oscuridad, y los autores indican que esta fuente aún no está contabilizada en los ciclos globales de metano y etileno. <a class="cite" href="#r3">[3]</a> <a class="cite" href="#r4">[4]</a></p>
+<p><b>4. El calor acelera su fragmentación.</b> El calentamiento acelera la fotooxidación y fragmentación de los plásticos, y los autores indican que no es posible predecir de forma fiable cuánto persisten a escala global. <a class="cite" href="#r5">[5]</a></p>
+<p><b>5. Si todo sigue igual</b>, los plásticos podrían representar hasta 19% de las emisiones globales en 2040, lo que haría inalcanzable la meta de 1,5 °C del Acuerdo de París. <a class="cite" href="#r2">[2]</a></p>
+<h2 style="margin-top:14px">Fuentes</h2>
+<ol class="refs">
+<li id="r1">OCDE (2022). <i>Perspectivas globales de los plásticos</i> (Global Plastics Outlook), resumen ejecutivo (datos de 2019). <a href="https://read.oecd.org/10.1787/de747aef-en" target="_blank" rel="noopener">read.oecd.org/10.1787/de747aef-en</a></li>
+<li id="r2">Cambio Climático de la ONU / CMNUCC (6 mar 2024). <i>A New Plastics Economy is Needed to Protect the Climate</i>. <a href="https://unfccc.int/node/637280" target="_blank" rel="noopener">unfccc.int/node/637280</a></li>
+<li id="r3">Royer, Ferrón, Wilson y Karl (2018). <i>Production of methane and ethylene from plastic in the environment</i>. PLOS ONE 13(8): e0200574. <a href="https://doi.org/10.1371/journal.pone.0200574" target="_blank" rel="noopener">doi.org/10.1371/journal.pone.0200574</a></li>
+<li id="r4">Universidad de Hawái en Mānoa (1 ago 2018). <i>Degrading plastics revealed as source of greenhouse gases</i>. <a href="https://www.hawaii.edu/news/article.php?aId=9407" target="_blank" rel="noopener">hawaii.edu/news/article.php?aId=9407</a></li>
+<li id="r5">Andrady et al. (2022). <i>Oxidation and fragmentation of plastics in a changing environment; from UV-radiation to biological degradation</i>. Science of the Total Environment. <a href="https://doi.org/10.1016/j.scitotenv.2022.158022" target="_blank" rel="noopener">doi.org/10.1016/j.scitotenv.2022.158022</a></li>
+</ol>
+<p class="tiny">Información educativa. Los datos son globales; no incluyen cifras específicas de Colombia.</p>
+</div>
+
+<div class="box"><h2>Pregúntale a Neuro Cian</h2>
+<div class="quick" id="quick"></div></div>
+
+<div class="box"><h2>Conversa con Neuro Cian</h2>
+<div id="log" aria-live="polite"></div>
+<div class="st" id="st"></div>
+<label for="t" class="tiny">Escribe tu pregunta sobre plásticos, clima y ambiente</label>
+<textarea id="t" rows="3" placeholder="Ej.: ¿Cuánto plástico se recicla en el mundo?"></textarea>
+<div class="row"><button class="btn" id="send" type="button">Enviar</button><button class="btn g" id="clr" type="button">Empezar de nuevo</button><button class="btn g" id="inst" type="button" hidden>📲 Instalar app Ecológica</button></div>
+<p class="tiny">Privacidad: lo que escribes se envía a un servidor y a Google Gemini para generar la respuesta. Esta página no guarda tu conversación. No compartas contraseñas ni datos bancarios.</p>
+</div>
+<p class="tiny">Base de conocimiento actual: OCDE (2022), Cambio Climático de la ONU (2024), Royer et al. (2018), Universidad de Hawái (2018) y Andrady et al. (2022). Se puede ampliar con más fuentes.</p>
+</div>
+<script>
+(function(){
+"use strict";
+var AI="https://ia-desahogo-ia.onrender.com";
+var $=function(i){return document.getElementById(i)};
+var Q=["¿Qué porcentaje de las emisiones viene de los plásticos?","¿Cuánto plástico se recicla en el mundo?","¿Los plásticos emiten gases al sol?","¿Qué pasa con el plástico que se escapa al ambiente?","¿Cómo podrían cambiar las emisiones para 2040?","¿Qué no saben aún los científicos?"];
+var HI="Hola, soy Neuro Cian Ecológica. Puedo contarte cómo la contaminación plástica afecta el clima, siempre con las fuentes que tengo cargadas. ¿Qué quieres saber?";
+var hist=[],busy=false;
+function el(c,t){var d=document.createElement("div");d.className=c;if(t!=null)d.textContent=t;return d}
+function bot(t,x){var d=el("m1 a",t);if(x)d.appendChild(x);$("log").appendChild(d);d.scrollIntoView({block:"nearest"});return d}
+function user(t){var d=el("m1 u",t);$("log").appendChild(d);d.scrollIntoView({block:"nearest"})}
+function srcs(l){if(!l||!l.length)return null;var d=document.createElement("details");d.className="src";var s=document.createElement("summary");s.textContent="Fuentes citadas ("+l.length+")";d.appendChild(s);var ol=document.createElement("ol");
+ l.forEach(function(f){var li=document.createElement("li");var b=document.createElement("b");b.textContent="["+f.n+"] ";li.appendChild(b);
+  if(/^https:\/\//.test(f.u||"")){var a=document.createElement("a");a.href=f.u;a.target="_blank";a.rel="noopener";a.textContent=f.doc;li.appendChild(a)}else li.appendChild(document.createTextNode(f.doc));
+  var q=document.createElement("q");q.textContent="“"+String(f.x||"").replace(/\s+/g," ")+"…”";li.appendChild(q);ol.appendChild(li)});d.appendChild(ol);return d}
+function post(body,n){var ac=new AbortController(),to=setTimeout(function(){ac.abort()},75000);
+ return fetch(AI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body),signal:ac.signal}).then(function(r){clearTimeout(to);if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j||typeof j.respuesta!=="string")throw 0;return j})
+ .catch(function(){clearTimeout(to);if(n>0)return new Promise(function(r){setTimeout(r,2500)}).then(function(){return post(body,n-1)});throw 0})}
+function ask(t){
+ if(busy)return;t=(t||"").trim();if(!t)return;busy=true;$("send").disabled=true;
+ user(t);hist.push({role:"user",text:t});$("t").value="";
+ var w=el("m1 a");w.innerHTML='<span class="dot"></span><span class="dot"></span><span class="dot"></span>';w.setAttribute("aria-label","Pensando");$("log").appendChild(w);$("st").textContent="Neuro Cian está revisando las fuentes…";
+ post({mode:"eco",lang:"es",messages:hist.slice(-12)},1).then(function(j){w.remove();$("st").textContent="";bot(j.respuesta,srcs(j.fuentes));hist.push({role:"model",text:j.respuesta})})
+ .catch(function(){w.remove();$("st").textContent="";bot("No pude conectarme. Revisa tu internet e inténtalo otra vez (si el servidor estaba dormido, puede tardar un minuto). Mientras tanto, lee la sección de arriba con las fuentes.");hist.pop()}).then(function(){busy=false;$("send").disabled=false});
+}
+var qb=$("quick");Q.forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q;b.onclick=function(){ask(q)};qb.appendChild(b)});
+$("send").onclick=function(){ask($("t").value)};
+$("t").addEventListener("keydown",function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();ask($("t").value)}});
+$("clr").onclick=function(){hist=[];$("log").textContent="";bot(HI)};
+bot(HI);
+var dip=null,qs=location.search,stand=window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||navigator.standalone);
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dip=e});
+if(!stand&&!/embed=1/.test(qs))$("inst").hidden=false;
+$("inst").addEventListener("click",function(){if(dip){dip.prompt();dip=null}else{$("st").textContent="Para instalar: en iPhone toca Compartir y «Agregar a inicio»; en Android abre el menú ⋮ y «Instalar aplicación»."}});
+if(/instalar=1/.test(qs))setTimeout(function(){if(dip){dip.prompt();dip=null}},800);
+if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+})();
+</script>
+<script src="a11y.js" defer></script></body></html>
