@@ -271,7 +271,7 @@ if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){window.a
     try{
       fetch(s.getAttribute('src'),{method:'HEAD',cache:'no-store'}).then(function(r){
         var t=(r.headers.get('content-type')||'');
-        if(!r.ok||t.indexOf('video')<0&&t.indexOf('octet')<0) quitar(v);
+        if(r.status===404||+(r.headers.get('content-length')||1e6)<5000) quitar(v);
       }).catch(function(){});
     }catch(e){}
   }
