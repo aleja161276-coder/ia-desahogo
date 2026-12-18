@@ -1801,8 +1801,17 @@ var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"iadesahogo@gmail.com",GUIAS_ENDPOINT
       v.src=list[i]+"#t=0.6";try{v.load()}catch(e){}});
     if(was){cur=0;vids.forEach(function(v,i){v.classList.toggle("on",i===0)});state="idle";pos=0}
   }
+  function swapCourse(){
+    var cv=$("cursoVid");if(!cv)return;
+    var set=VID_L[lang]?lang:"es";
+    if((cv.getAttribute("data-set")||"es")===set)return;
+    try{cv.pause()}catch(e){}
+    cv.setAttribute("data-set",set);cv.onerror=null;
+    if(set!=="es")cv.onerror=function(){cv.onerror=null;cv.setAttribute("data-set","es");cv.src="video-curso.mp4";try{cv.load()}catch(e){}};   /* si falta, vuelve al video en español */
+    cv.src=set==="es"?"video-curso.mp4":"video-curso-"+set+".mp4";try{cv.load()}catch(e){}
+  }
   function applyLang(){
-    swapVideos();
+    swapVideos();swapCourse();
     var t=T();var d=document.documentElement;d.lang=({zh:"zh-CN"})[lang]||lang;d.dir=t.dir;
     var n=$("name").value.trim().slice(0,30);var hi=t.hello(n);
     $("t-title").textContent=(hi?hi+" ":"")+t.title;$("t-lead").textContent=t.lead;$("t-name-l").textContent=t.nameL;$("name").placeholder=t.namePh;
