@@ -287,7 +287,7 @@ footer{font-size:.85rem;color:var(--muted);text-align:center;padding:8px 0}
 
   <section id="video">
     <h2 id="t-vid-h"></h2><p class="sub" id="t-vid-s"></p>
-    <div class="vidcard"><video id="cursoVid" src="video-curso.mp4" poster="poster.jpg" controls playsinline preload="none"></video></div>
+    <div class="vidcard"><video id="cursoVid" src="video-curso-es.mp4" poster="poster.jpg" controls playsinline preload="none"></video></div>
   </section>
 
   <section id="hablar">
@@ -1807,8 +1807,8 @@ var CONFIG={FORM_ENDPOINT:"",CONTACT_EMAIL:"iadesahogo@gmail.com",GUIAS_ENDPOINT
     if((cv.getAttribute("data-set")||"es")===set)return;
     try{cv.pause()}catch(e){}
     cv.setAttribute("data-set",set);cv.onerror=null;
-    if(set!=="es")cv.onerror=function(){cv.onerror=null;cv.setAttribute("data-set","es");cv.src="video-curso.mp4";try{cv.load()}catch(e){}};   /* si falta, vuelve al video en español */
-    cv.src=set==="es"?"video-curso.mp4":"video-curso-"+set+".mp4";try{cv.load()}catch(e){}
+    if(set!=="es")cv.onerror=function(){cv.onerror=null;cv.setAttribute("data-set","es");cv.src="video-curso-es.mp4";try{cv.load()}catch(e){}};   /* si falta, vuelve al video en español */
+    cv.src=set==="es"?"video-curso-es.mp4":"video-curso-"+set+".mp4";try{cv.load()}catch(e){}
   }
   function applyLang(){
     swapVideos();swapCourse();
