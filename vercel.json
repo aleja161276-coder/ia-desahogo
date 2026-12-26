@@ -1,1 +1,5 @@
-{}
+{
+  "routes": [
+    { "src": "/(.*)", "dest": "/mantenimiento.html" }
+  ]
+}
